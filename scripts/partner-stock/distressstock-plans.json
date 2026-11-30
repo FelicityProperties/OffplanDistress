@@ -2274,6 +2274,48 @@
    "totalCosts": 2133761,
    "notes": "All checks pass: seller+remaining=unit price, 4 instalments sum to 972 798, transfer rows sum to 1 160 963, transfer+remaining=2 133 761; two post-completion milestones are undated."
   },
+  "ZfnqJi": {
+   "image": "https://distressonly.deals/media/units/458/283ae0878103.webp",
+   "transcribedAt": "2026-11-30",
+   "legible": true,
+   "unitPrice": 3749760,
+   "paymentToSeller": 1410644,
+   "dldFee": 161358,
+   "trusteeFee": 5250,
+   "commission": 78745,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "15-JAN-2027",
+     "dueDate": "2027-01-15",
+     "amount": 80659
+    },
+    {
+     "label": "15-FEB-2027",
+     "dueDate": "2027-02-15",
+     "amount": 80659
+    },
+    {
+     "label": "15-MAR-2027",
+     "dueDate": "2027-03-15",
+     "amount": 80659
+    },
+    {
+     "label": "15-APR-2027",
+     "dueDate": "2027-04-15",
+     "amount": 80659
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 2016480
+    }
+   ],
+   "totalOnTransfer": 1655997,
+   "totalRemaining": 2339116,
+   "totalCosts": 3995113,
+   "notes": "Four 2% instalments (80,659, 15-JAN to 15-APR-2027) and 50% on handover (2,016,480) of an original price of 4,032,960 (the page's Original Price + DLD 4% 4,194,278 / 1.04; the DLD line 161,358 is 4% of it + 40). The page names the project 'Canal Heights'; DLD registers Canal Heights 1 (31 Dec 2026) and Canal Heights 2 (31 Mar 2027), both earlier than the page's Q2 2027, which stands. All checks pass."
+  },
   "Zgw7g9": {
    "image": "https://distressonly.deals/media/units/413/5ae170d56a0c.webp",
    "transcribedAt": "2026-10-27",
@@ -2636,6 +2678,33 @@
    "totalRemaining": 0,
    "totalCosts": 7724707,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). Payment to seller equals the unit price. 7277490 + 289140 + 5250 + 152827 = 7724707, which matches both totals. There is no Title Deed Fee row and the trustee fee is 5250. The DLD fee of 289140 is 4% of 7,227,500 + 40, not 4% of the 7,277,490 unit price (that would give about 291140). This fits the label '4% of OP', meaning the original price, so it is not a misprint. The commission of 152827 is 2.1% of 7,277,490."
+  },
+  "fEnagz": {
+   "image": "https://distressonly.deals/media/units/457/665f1bfa023f.webp",
+   "transcribedAt": "2026-11-30",
+   "legible": true,
+   "unitPrice": 1900000,
+   "paymentToSeller": 1270934,
+   "dldFee": 83916,
+   "trusteeFee": 5250,
+   "commission": 39900,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "MAR 2028",
+     "dueDate": null,
+     "amount": 209689
+    },
+    {
+     "label": "On Handover (JAN 2029)",
+     "dueDate": null,
+     "amount": 419377
+    }
+   ],
+   "totalOnTransfer": 1400000,
+   "totalRemaining": 629066,
+   "totalCosts": 2029066,
+   "notes": "10% in March 2028 (209,689) and 20% on handover in January 2029 (419,377) of an original price of 2,096,888 (the page's Original Price + DLD 4% 2,180,764 / 1.04; the DLD line 83,916 is 4% of it + 40). The rows give a month only, so no due date is set. DLD registers Address Residences (Dubai Creek Harbour) for completion on 31 Jan 2029 (50% built); the page's Q1 2029 stands. All checks pass."
   },
   "fR3GyL": {
    "image": "https://distressonly.deals/media/units/421/85172cb39898.webp",
@@ -3387,6 +3456,38 @@
    "totalRemaining": 1668702,
    "totalCosts": 3029140,
    "notes": "All checks pass: seller + remaining = unit price; 12 × 26 915 + 1 345 722 = 1 668 702; transfer rows sum to 1 360 438; total costs = 1 360 438 + 1 668 702."
+  },
+  "s3BdEe": {
+   "image": "https://distressonly.deals/media/units/456/30886bc28fca.webp",
+   "transcribedAt": "2026-11-30",
+   "legible": true,
+   "unitPrice": 1435000,
+   "paymentToSeller": 758400,
+   "dldFee": 79640,
+   "trusteeFee": 5250,
+   "commission": 30135,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "80% Construction",
+     "dueDate": null,
+     "amount": 39800
+    },
+    {
+     "label": "90% Construction",
+     "dueDate": null,
+     "amount": 39800
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 597000
+    }
+   ],
+   "totalOnTransfer": 873425,
+   "totalRemaining": 676600,
+   "totalCosts": 1550025,
+   "notes": "2% at 80% construction (39,800), 2% at 90% construction (39,800) and 30% on handover (597,000) of an original price of 1,990,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). Corner unit. DLD's register gives no completion date for Lagoon Views 7 - Tower A (45% built); the page's Jan 2027 stands. All checks pass."
   },
   "sEX15J": {
    "image": "https://distressonly.deals/media/units/297/5a3397c7e4fc.webp",
