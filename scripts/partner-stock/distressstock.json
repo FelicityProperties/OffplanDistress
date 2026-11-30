@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-11-27T16:35:53Z",
+ "generatedAt": "2026-11-30T01:40:47Z",
  "units": [
   {
    "ref": "0G2Q5c",
@@ -4209,6 +4209,80 @@
    "notes": "Posted on DistressStock September 03, 2026: DISTRESS DEAL: 1-BR IN ANWA ARIA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 2,248,243; selling price AED 2,000,000."
   },
   {
+   "ref": "ZfnqJi",
+   "url": "https://distressonly.deals/u/ZfnqJi",
+   "posted": "2026-11-29",
+   "listing": {
+    "projectName": "Canal Heights",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Business Bay",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1409,
+    "floor": "35-40",
+    "view": "Canal",
+    "originalPrice": 4032960,
+    "amountPaid": 1693844,
+    "askingPrice": 1410644,
+    "handoverDate": "2027-06-30",
+    "nextInstalmentDate": "2027-01-15",
+    "nextInstalmentAmount": 80659,
+    "paymentPlan": [
+     {
+      "label": "15-JAN-2027",
+      "dueDate": "2027-01-15",
+      "amount": 80659
+     },
+     {
+      "label": "15-FEB-2027",
+      "dueDate": "2027-02-15",
+      "amount": 80659
+     },
+     {
+      "label": "15-MAR-2027",
+      "dueDate": "2027-03-15",
+      "amount": 80659
+     },
+     {
+      "label": "15-APR-2027",
+      "dueDate": "2027-04-15",
+      "amount": 80659
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 2016480
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "ZfnqJi-6860c809.webp",
+     "url": "https://distressonly.deals/media/units/458/fee886fe0b8f.webp"
+    },
+    {
+     "filename": "ZfnqJi-81487cd9.webp",
+     "url": "https://distressonly.deals/media/units/458/aef49524c685.webp"
+    },
+    {
+     "filename": "ZfnqJi-16895ad7.webp",
+     "url": "https://distressonly.deals/media/units/458/2660a258665c.webp"
+    },
+    {
+     "filename": "ZfnqJi-5fe668f3.webp",
+     "url": "https://distressonly.deals/media/units/458/7a652acb47f3.webp"
+    },
+    {
+     "filename": "ZfnqJi-k0.webp",
+     "url": "https://distressonly.deals/media/units/458/cd3580d0ef15.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 29, 2026: DISTRESS DEAL: 2-BR IN CANAL HEIGHTS. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Four 2% instalments (80,659, 15-JAN to 15-APR-2027) and 50% on handover (2,016,480) of an original price of 4,032,960 (the page's Original Price + DLD 4% 4,194,278 / 1.04; the DLD line 161,358 is 4% of it + 40). The page names the project 'Canal Heights'; DLD registers Canal Heights 1 (31 Dec 2026) and Canal Heights 2 (31 Mar 2027), both earlier than the page's Q2 2027, which stands. All checks pass. Source: original price + DLD 4% = AED 4,194,278; selling price AED 3,749,760."
+  },
+  {
    "ref": "Zgw7g9",
    "url": "https://distressonly.deals/u/Zgw7g9",
    "posted": "2026-10-19",
@@ -5021,6 +5095,65 @@
     }
    ],
    "notes": "Posted on DistressStock June 30, 2026: DISTRESS DEAL: 2-BR IN SLS RESIDENCES THE PALM. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 7,516,590; selling price AED 7,277,490."
+  },
+  {
+   "ref": "fEnagz",
+   "url": "https://distressonly.deals/u/fEnagz",
+   "posted": "2026-11-29",
+   "listing": {
+    "projectName": "Address Residences",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Dubai Creek Harbour",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 809,
+    "floor": "10-15",
+    "view": "Community",
+    "originalPrice": 2096888,
+    "amountPaid": 1467822,
+    "askingPrice": 1270934,
+    "handoverDate": "2029-03-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "MAR 2028",
+      "dueDate": null,
+      "amount": 209689
+     },
+     {
+      "label": "On Handover (JAN 2029)",
+      "dueDate": null,
+      "amount": 419377
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "fEnagz-27d28709.webp",
+     "url": "https://distressonly.deals/media/units/457/ade3651b18e5.webp"
+    },
+    {
+     "filename": "fEnagz-87ba4634.webp",
+     "url": "https://distressonly.deals/media/units/457/982a17dfae4d.webp"
+    },
+    {
+     "filename": "fEnagz-d765f44f.webp",
+     "url": "https://distressonly.deals/media/units/457/e29d1c295757.webp"
+    },
+    {
+     "filename": "fEnagz-4ced725a.webp",
+     "url": "https://distressonly.deals/media/units/457/7d56556d1d7a.webp"
+    },
+    {
+     "filename": "fEnagz-k0.webp",
+     "url": "https://distressonly.deals/media/units/457/abd77ef12cfe.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 29, 2026: DISTRESS DEAL: 1-BR IN ADDRESS RESIDENCES. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% in March 2028 (209,689) and 20% on handover in January 2029 (419,377) of an original price of 2,096,888 (the page's Original Price + DLD 4% 2,180,764 / 1.04; the DLD line 83,916 is 4% of it + 40). The rows give a month only, so no due date is set. DLD registers Address Residences (Dubai Creek Harbour) for completion on 31 Jan 2029 (50% built); the page's Q1 2029 stands. All checks pass. Source: original price + DLD 4% = AED 2,180,764; selling price AED 1,900,000."
   },
   {
    "ref": "fR3GyL",
@@ -6294,6 +6427,70 @@
    "notes": "Posted on DistressStock August 03, 2026: HOT LOT: 2-BR+STUDY IN AGUA 2. Figures are as posted — check the current statement of account with the listing broker before approval. 1 instalment(s) in the posted plan fall before today (17.11.2026): confirm whether they were paid."
   },
   {
+   "ref": "s3BdEe",
+   "url": "https://distressonly.deals/u/s3BdEe",
+   "posted": "2026-11-28",
+   "listing": {
+    "projectName": "Lagoon Views 7 - Tower A",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Damac Lagoons",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1125,
+    "floor": "LOW",
+    "view": "Lagoon",
+    "originalPrice": 1990000,
+    "amountPaid": 1313400,
+    "askingPrice": 758400,
+    "handoverDate": "2027-01-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "80% Construction",
+      "dueDate": null,
+      "amount": 39800
+     },
+     {
+      "label": "90% Construction",
+      "dueDate": null,
+      "amount": 39800
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 597000
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "s3BdEe-36febea6.webp",
+     "url": "https://distressonly.deals/media/units/456/dd6996a2d177.webp"
+    },
+    {
+     "filename": "s3BdEe-a07e95fa.webp",
+     "url": "https://distressonly.deals/media/units/456/3dce8ef6a92b.webp"
+    },
+    {
+     "filename": "s3BdEe-ad0b45e1.webp",
+     "url": "https://distressonly.deals/media/units/456/70433ed84360.webp"
+    },
+    {
+     "filename": "s3BdEe-1401b5f2.webp",
+     "url": "https://distressonly.deals/media/units/456/4e97b1d30594.webp"
+    },
+    {
+     "filename": "s3BdEe-k0.webp",
+     "url": "https://distressonly.deals/media/units/456/996f489d804b.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 28, 2026: DISTRESS DEAL: 2-BR IN LAGOON VIEWS 7 - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 2% at 80% construction (39,800), 2% at 90% construction (39,800) and 30% on handover (597,000) of an original price of 1,990,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). Corner unit. DLD's register gives no completion date for Lagoon Views 7 - Tower A (45% built); the page's Jan 2027 stands. All checks pass. Source: original price + DLD 4% = AED 2,069,600; selling price AED 1,435,000."
+  },
+  {
    "ref": "sEX15J",
    "url": "https://distressonly.deals/u/sEX15J",
    "posted": "2026-07-16",
@@ -7083,7 +7280,8 @@
      "url": "https://distressonly.deals/media/units/451/e6262eae626e.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 23, 2026: DISTRESS DEAL: 1-BR IN 350 RIVERSIDE CRESCENT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% (127,217) on 16-DEC-2026 and 20% (254,435) on completion, of an original price of about 1,272,175: the DLD line (50,927 - 40) / 4%, and the page's Original Price + DLD 4% (1,323,060 / 1.04 = 1,272,173). Handover Q4 2027 on the page; DLD's register shows 30 Jun 2027 for 350 Riverside Crescent (58% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,323,060; selling price AED 1,070,000."
+   "notes": "Posted on DistressStock November 23, 2026: DISTRESS DEAL: 1-BR IN 350 RIVERSIDE CRESCENT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% (127,217) on 16-DEC-2026 and 20% (254,435) on completion, of an original price of about 1,272,175: the DLD line (50,927 - 40) / 4%, and the page's Original Price + DLD 4% (1,323,060 / 1.04 = 1,272,173). Handover Q4 2027 on the page; DLD's register shows 30 Jun 2027 for 350 Riverside Crescent (58% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,323,060; selling price AED 1,070,000.",
+   "removed": "2026-11-30"
   },
   {
    "ref": "zo8T0B",
