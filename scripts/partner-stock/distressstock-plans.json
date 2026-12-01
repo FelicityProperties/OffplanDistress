@@ -1152,6 +1152,35 @@
    "totalCosts": 3745590,
    "notes": "Checks pass: 2666000 + 834000 = 3500000, the one instalment equals the total remaining, the transfer rows add up to 2911590, and 2911590 + 834000 = 3745590. There is no On Handover row: the only payment plan row is 31-DEC-2026."
   },
+  "N2vMWT": {
+   "image": "https://distressonly.deals/media/units/460/7bf882704545.webp",
+   "transcribedAt": "2026-12-01",
+   "legible": true,
+   "unitPrice": 3650000,
+   "paymentToSeller": 990636,
+   "dldFee": 152004,
+   "trusteeFee": 5250,
+   "commission": 76650,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "12-May-2027",
+     "dueDate": "2027-05-12",
+     "amount": 379909
+    },
+    {
+     "label": "On Handover (31-Mar-2029)",
+     "dueDate": "2029-03-31",
+     "amount": 2279455
+    }
+   ],
+   "totalOnTransfer": 1224540,
+   "totalRemaining": 2659364,
+   "totalCosts": 3883904,
+   "handoverDate": "2030-03-31",
+   "handoverNote": "DLD registers Skyvue Spectra for completion on 31 Mar 2030, 16% built in Dec 2026; the page says Q1 2029 and the plan dates the handover payment 31-Mar-2029.",
+   "notes": "10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass."
+  },
   "NRDFPA": {
    "image": "https://distressonly.deals/media/units/414/4720f3c672f5.webp",
    "transcribedAt": "2026-11-17",

@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-11-30T01:40:47Z",
+ "generatedAt": "2026-12-01T01:41:11Z",
  "units": [
   {
    "ref": "0G2Q5c",
@@ -2255,6 +2255,65 @@
    ],
    "notes": "Posted on DistressStock August 24, 2026: DISTRESS DEAL: 3-BR IN BINGHATTI SKYRISE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Checks pass: 2666000 + 834000 = 3500000, the one instalment equals the total remaining, the transfer rows add up to 2911590, and 2911590 + 834000 = 3745590. There is no On Handover row: the only payment plan row is 31-DEC-2026. Source: original price + DLD 4% = AED 4,336,799; selling price AED 3,500,000.",
    "removed": "2026-11-14"
+  },
+  {
+   "ref": "N2vMWT",
+   "url": "https://distressonly.deals/u/N2vMWT",
+   "posted": "2026-11-30",
+   "listing": {
+    "projectName": "Skyvue Spectra - Tower C",
+    "developer": "Sobha",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Sobha Hartland II",
+    "unitType": "3br",
+    "sizeSqft": 1489,
+    "floor": "8-12",
+    "view": "Lagoons, Community",
+    "originalPrice": 3799092,
+    "amountPaid": 1139728,
+    "askingPrice": 990636,
+    "handoverDate": "2030-03-31",
+    "nextInstalmentDate": "2027-05-12",
+    "nextInstalmentAmount": 379909,
+    "paymentPlan": [
+     {
+      "label": "12-May-2027",
+      "dueDate": "2027-05-12",
+      "amount": 379909
+     },
+     {
+      "label": "On Handover (31-Mar-2029)",
+      "dueDate": "2029-03-31",
+      "amount": 2279455
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "N2vMWT-6b6183f6.webp",
+     "url": "https://distressonly.deals/media/units/460/f87f9bf89452.webp"
+    },
+    {
+     "filename": "N2vMWT-429e548b.webp",
+     "url": "https://distressonly.deals/media/units/460/4700381556fb.webp"
+    },
+    {
+     "filename": "N2vMWT-85a5e876.webp",
+     "url": "https://distressonly.deals/media/units/460/3c0a5c5cad53.webp"
+    },
+    {
+     "filename": "N2vMWT-deaee7ac.webp",
+     "url": "https://distressonly.deals/media/units/460/75fd25baaf3a.webp"
+    },
+    {
+     "filename": "N2vMWT-k0.webp",
+     "url": "https://distressonly.deals/media/units/460/d5b68ff974ba.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 3-BR IN SKYVUE SPECTRA - TOWER C. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass. Source: original price + DLD 4% = AED 3,951,056; selling price AED 3,650,000. Handover: the page says Q1 2029; the listing shows 2030-03-31 (DLD registers Skyvue Spectra for completion on 31 Mar 2030, 16% built in Dec 2026; the page says Q1 2029 and the plan dates the handover payment 31-Mar-2029.)."
   },
   {
    "ref": "NRDFPA",
