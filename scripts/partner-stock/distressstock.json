@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-01T01:41:11Z",
+ "generatedAt": "2026-12-02T01:40:09Z",
  "units": [
   {
    "ref": "0G2Q5c",
@@ -3254,7 +3254,7 @@
     "originalPrice": 2215187,
     "amountPaid": 1107593,
     "askingPrice": 672406,
-    "handoverDate": "2026-12-31",
+    "handoverDate": "2027-06-30",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
     "paymentPlan": [
@@ -4196,7 +4196,7 @@
      "url": "https://distressonly.deals/media/units/361/ce7baf3e94b1.webp"
     }
    ],
-   "notes": "Posted on DistressStock September 10, 2026: DISTRESS DEAL: 1-BR IN THE CENTRAL DOWNTOWN - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: On-transfer rows sum to 754 306 vs printed Total on Transfer 754 305 (1 AED rounding); kept printed total. Dates printed as DD.MM.YYYY (01.11.2026, 01.12.2026) read as 1 Nov 2026 and 1 Dec 2026. All other checks pass. Source: original price + DLD 4% = AED 1,322,764; selling price AED 1,144,700. 1 instalment(s) in the posted plan fall before today (01.11.2026): confirm whether they were paid."
+   "notes": "Posted on DistressStock September 10, 2026: DISTRESS DEAL: 1-BR IN THE CENTRAL DOWNTOWN - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: On-transfer rows sum to 754 306 vs printed Total on Transfer 754 305 (1 AED rounding); kept printed total. Dates printed as DD.MM.YYYY (01.11.2026, 01.12.2026) read as 1 Nov 2026 and 1 Dec 2026. All other checks pass. Source: original price + DLD 4% = AED 1,322,764; selling price AED 1,144,700. 2 instalment(s) in the posted plan fall before today (01.11.2026, 01.12.2026): confirm whether they were paid."
   },
   {
    "ref": "YDUnXd",
@@ -6547,7 +6547,8 @@
      "url": "https://distressonly.deals/media/units/456/996f489d804b.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 28, 2026: DISTRESS DEAL: 2-BR IN LAGOON VIEWS 7 - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 2% at 80% construction (39,800), 2% at 90% construction (39,800) and 30% on handover (597,000) of an original price of 1,990,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). Corner unit. DLD's register gives no completion date for Lagoon Views 7 - Tower A (45% built); the page's Jan 2027 stands. All checks pass. Source: original price + DLD 4% = AED 2,069,600; selling price AED 1,435,000."
+   "notes": "Posted on DistressStock November 28, 2026: DISTRESS DEAL: 2-BR IN LAGOON VIEWS 7 - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 2% at 80% construction (39,800), 2% at 90% construction (39,800) and 30% on handover (597,000) of an original price of 1,990,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). Corner unit. DLD's register gives no completion date for Lagoon Views 7 - Tower A (45% built); the page's Jan 2027 stands. All checks pass. Source: original price + DLD 4% = AED 2,069,600; selling price AED 1,435,000.",
+   "removed": "2026-12-02"
   },
   {
    "ref": "sEX15J",
