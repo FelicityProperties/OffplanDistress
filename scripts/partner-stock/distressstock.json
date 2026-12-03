@@ -5,8 +5,62 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-02T01:40:09Z",
+ "generatedAt": "2026-12-03T01:42:17Z",
  "units": [
+  {
+   "ref": "07EA2p",
+   "url": "https://distressonly.deals/u/07EA2p",
+   "posted": "2026-11-30",
+   "listing": {
+    "projectName": "Palm Beach - Tower 2",
+    "developer": "Nakheel",
+    "developerOther": null,
+    "community": "Palm Jumeirah",
+    "communityOther": null,
+    "unitType": "4br",
+    "sizeSqft": 3302,
+    "floor": "40-45",
+    "view": "Palm Jumeirah, Ain Dubai",
+    "originalPrice": 11728000,
+    "amountPaid": 7036480,
+    "askingPrice": 7036480,
+    "handoverDate": "2027-12-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 4691520
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "07EA2p-86b71768.webp",
+     "url": "https://distressonly.deals/media/units/461/b9dabe3fa9e5.webp"
+    },
+    {
+     "filename": "07EA2p-7717e0d6.webp",
+     "url": "https://distressonly.deals/media/units/461/55156213c9d2.webp"
+    },
+    {
+     "filename": "07EA2p-2b2dea5d.webp",
+     "url": "https://distressonly.deals/media/units/461/a98bd1c9b81a.webp"
+    },
+    {
+     "filename": "07EA2p-676e0975.webp",
+     "url": "https://distressonly.deals/media/units/461/a0bea436af9c.webp"
+    },
+    {
+     "filename": "07EA2p-k0.webp",
+     "url": "https://distressonly.deals/media/units/461/90abfd66062d.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 4-BR IN PALM BEACH - TOWER 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% (plus 320: 4,691,520) left on handover, of an original price of 11,728,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly): the unit sells at its original price, the seller getting back exactly what was paid (7,036,480). DLD's register shows 31 Dec 2026 for Palm Beach Towers 2 (82% built); the page's later Q4 2027 stands. All checks pass. Source: original price + DLD 4% = AED 12,197,120; selling price AED 11,728,000."
+  },
   {
    "ref": "0G2Q5c",
    "url": "https://distressonly.deals/u/0G2Q5c",
@@ -1095,7 +1149,7 @@
     "amountPaid": 2503600,
     "askingPrice": 1651600,
     "handoverDate": "2027-12-31",
-    "nextInstalmentDate": "2026-12-02",
+    "nextInstalmentDate": "2027-01-02",
     "nextInstalmentAmount": 45520,
     "paymentPlan": [
      {
@@ -1189,7 +1243,7 @@
      "url": "https://distressonly.deals/media/units/433/861d6f91610a.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 10, 2026: DISTRESS DEAL: 5-BR+MAID'S IN SAGE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 1% a month (45,520) with 5% (227,600) in March and September 2027, then 25% on handover: shares of an original price of 4,552,000 (the DLD fee line gives 4,552,050, the page's 'Original Price + DLD 4%' of 4,734,120 = 4,552,000 x 1.04 + 40). All checks pass. Source: original price + DLD 4% = AED 4,734,120; selling price AED 3,700,000."
+   "notes": "Posted on DistressStock November 10, 2026: DISTRESS DEAL: 5-BR+MAID'S IN SAGE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 1% a month (45,520) with 5% (227,600) in March and September 2027, then 25% on handover: shares of an original price of 4,552,000 (the DLD fee line gives 4,552,050, the page's 'Original Price + DLD 4%' of 4,734,120 = 4,552,000 x 1.04 + 40). All checks pass. Source: original price + DLD 4% = AED 4,734,120; selling price AED 3,700,000. 1 instalment(s) in the posted plan fall before today (02-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "9MTsaW",
@@ -1360,6 +1414,65 @@
    ],
    "notes": "Posted on DistressStock October 06, 2026: DISTRESS DEAL: 1-BR IN OCEAN POINT - TOWER 2. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 1,868,764; selling price AED 1,536,000.",
    "removed": "2026-11-17"
+  },
+  {
+   "ref": "Ae6JiO",
+   "url": "https://distressonly.deals/u/Ae6JiO",
+   "posted": "2026-11-30",
+   "listing": {
+    "projectName": "Canal Crown",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Business Bay",
+    "communityOther": null,
+    "unitType": "studio",
+    "sizeSqft": 438,
+    "floor": "LOW",
+    "view": "Canal",
+    "originalPrice": 1225000,
+    "amountPaid": 931000,
+    "askingPrice": 856000,
+    "handoverDate": "2027-03-31",
+    "nextInstalmentDate": "2027-02-26",
+    "nextInstalmentAmount": 49000,
+    "paymentPlan": [
+     {
+      "label": "26-FEB-2027",
+      "dueDate": "2027-02-26",
+      "amount": 49000
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 245000
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "Ae6JiO-b30f2de4.webp",
+     "url": "https://distressonly.deals/media/units/463/0823eb9c2d3a.webp"
+    },
+    {
+     "filename": "Ae6JiO-561ae1ae.webp",
+     "url": "https://distressonly.deals/media/units/463/7d08dbe5cad0.webp"
+    },
+    {
+     "filename": "Ae6JiO-8929c581.webp",
+     "url": "https://distressonly.deals/media/units/463/ab00740381ac.webp"
+    },
+    {
+     "filename": "Ae6JiO-66987875.webp",
+     "url": "https://distressonly.deals/media/units/463/23222d138b35.webp"
+    },
+    {
+     "filename": "Ae6JiO-k0.webp",
+     "url": "https://distressonly.deals/media/units/463/0a0a8b59e028.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: STUDIO IN CANAL CROWN. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 4% on 26-FEB-2027 (49,000) and 20% on handover (245,000) of an original price of 1,225,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). The page says only 'Canal Crown'; DLD registers Canal Crown 1 (28 Feb 2027) and Canal Crown 2 (31 Mar 2027), neither later than the page's Q1 2027, which stands. All checks pass. Source: original price + DLD 4% = AED 1,274,000; selling price AED 1,150,000."
   },
   {
    "ref": "AfwDd8",
