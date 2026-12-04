@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-03T01:42:17Z",
+ "generatedAt": "2026-12-04T01:40:09Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -599,7 +599,8 @@
      "url": "https://distressonly.deals/media/units/390/ada663dfbcb2.webp"
     }
    ],
-   "notes": "Posted on DistressStock October 01, 2026: DISTRESS DEAL: 4-BR+MAID'S IN GREENRIDGE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,150,000 (payment to seller 1,746,456 -> 1,706,456; commission 66,150 -> 65,310); DLD fee and plan unchanged. All checks pass. Source: original price + DLD 4% = AED 3,649,244; selling price AED 3,110,000."
+   "notes": "Posted on DistressStock October 01, 2026: DISTRESS DEAL: 4-BR+MAID'S IN GREENRIDGE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,150,000 (payment to seller 1,746,456 -> 1,706,456; commission 66,150 -> 65,310); DLD fee and plan unchanged. All checks pass. Source: original price + DLD 4% = AED 3,649,244; selling price AED 3,110,000.",
+   "removed": "2026-12-04"
   },
   {
    "ref": "3NraCZ",
@@ -6229,6 +6230,60 @@
    ],
    "notes": "Posted on DistressStock June 13, 2026: DISTRESS DEAL: 2-BR IN SKYVIEW. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The table runs across 3 images (-0, -1, -2), with no overlap between them. Dates are printed as DD/MM/YYYY. There is no 23/08/2026 row: the plan goes from 23/07/2026 straight to 23/09/2026. Three rows are double instalments (29344): Jun, Jul and Aug 2027. Printed labels differ from the usual ones: row 3 reads '3. DLD Registration Trustee fee + 5%VAT' (mapped to trusteeFee) and row 4 reads \"4. Buyer's agent comission 2% + 5%VAT\" (mapped to commission). The totals use different wording: 'Total remaining Payment Plan' and 'TOTAL COST FOR BUYER'. There is no On Handover row. All checks pass: 369680+880320 = 1250000. The 48 instalments add up to 880320 (146720 + 44x14672 + 3x29344). Transfer rows add up to 459908. 459908+880320 = 1340228. Source: original price + DLD 4% = AED 1,525,888; selling price AED 1,250,000. 3 instalment(s) in the posted plan fall before today (23/07/2026, 23/09/2026, 23/10/2026): confirm whether they were paid.",
    "removed": "2026-11-21"
+  },
+  {
+   "ref": "mLIE04",
+   "url": "https://distressonly.deals/u/mLIE04",
+   "posted": "2026-12-02",
+   "listing": {
+    "projectName": "Sobha One - Tower A",
+    "developer": "Sobha",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Ras Al Khor",
+    "unitType": "3br",
+    "sizeSqft": 2498,
+    "floor": "35-40",
+    "view": "Ras Al Khor",
+    "originalPrice": 5185093,
+    "amountPaid": 3111056,
+    "askingPrice": 3105963,
+    "handoverDate": "2027-03-31",
+    "nextInstalmentDate": "2026-12-31",
+    "nextInstalmentAmount": 2074037,
+    "paymentPlan": [
+     {
+      "label": "On Handover (31-DEC-2026)",
+      "dueDate": "2026-12-31",
+      "amount": 2074037
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "mLIE04-d4fd72a2.webp",
+     "url": "https://distressonly.deals/media/units/465/101138c6b78b.webp"
+    },
+    {
+     "filename": "mLIE04-9b76dc4c.webp",
+     "url": "https://distressonly.deals/media/units/465/51cf8dad7357.webp"
+    },
+    {
+     "filename": "mLIE04-c2b5b54d.webp",
+     "url": "https://distressonly.deals/media/units/465/7f2e45926a77.webp"
+    },
+    {
+     "filename": "mLIE04-d69d760d.webp",
+     "url": "https://distressonly.deals/media/units/465/8af2bc3970d9.webp"
+    },
+    {
+     "filename": "mLIE04-k0.webp",
+     "url": "https://distressonly.deals/media/units/465/0fcb110dbe43.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 3-BR+MAID'S IN SOBHA ONE - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover (2,074,037, dated 31-DEC-2026 on the plan) of an original price of 5,185,093 (the page's Original Price + DLD 4% 5,392,497 / 1.04; the DLD line 207,444 is 4% of it + 40): the unit sells about at its original price. DLD's register gives no completion date for Sobha One Tower A (86% built in Nov 2026); the page's Q1 2027 stands. All checks pass. Source: original price + DLD 4% = AED 5,392,497; selling price AED 5,180,000."
   },
   {
    "ref": "mlBUMR",
