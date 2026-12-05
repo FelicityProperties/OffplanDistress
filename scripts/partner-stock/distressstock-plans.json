@@ -767,6 +767,93 @@
    "totalCosts": 1645422,
    "notes": "All checks pass: 996,935 + 539,065 = 1,536,000; 179,689 + 179,689 + 179,687 = 539,065; transfer rows sum to 1,106,357; total 1,645,422. The instalment rows give only a month and year (May 2027, October 2027, July 2028), with no day, so dueDate is null. The printed DLD fee (71,916) is not 4% of the unit price + 40 (that would be 61,480). Transcribed as printed."
   },
+  "ATdmNW": {
+   "image": "https://distressonly.deals/media/units/464/1ff993d5eba8.webp",
+   "transcribedAt": "2026-12-05",
+   "legible": true,
+   "unitPrice": 2050000,
+   "paymentToSeller": 821340,
+   "dldFee": 106880,
+   "trusteeFee": 5250,
+   "commission": 43050,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "07-DEC-2026",
+     "dueDate": "2026-12-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-JAN-2027",
+     "dueDate": "2027-01-07",
+     "amount": 133550
+    },
+    {
+     "label": "07-FEB-2027",
+     "dueDate": "2027-02-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-MAR-2027",
+     "dueDate": "2027-03-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-APR-2027",
+     "dueDate": "2027-04-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-MAY-2027",
+     "dueDate": "2027-05-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-JUN-2027",
+     "dueDate": "2027-06-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-JUL-2027",
+     "dueDate": "2027-07-07",
+     "amount": 133550
+    },
+    {
+     "label": "07-AUG-2027",
+     "dueDate": "2027-08-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-SEP-2027",
+     "dueDate": "2027-09-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-OCT-2027",
+     "dueDate": "2027-10-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-NOV-2027",
+     "dueDate": "2027-11-07",
+     "amount": 26710
+    },
+    {
+     "label": "07-DEC-2027",
+     "dueDate": "2027-12-07",
+     "amount": 26710
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 667750
+    }
+   ],
+   "totalOnTransfer": 976520,
+   "totalRemaining": 1228660,
+   "totalCosts": 2205180,
+   "notes": "1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass."
+  },
   "Ae6JiO": {
    "image": "https://distressonly.deals/media/units/463/134fe1a32f7e.webp",
    "transcribedAt": "2026-12-03",
@@ -1178,6 +1265,53 @@
    "totalRemaining": 0,
    "totalCosts": 7962320,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). This is a ready or fully paid unit: payment to seller equals the unit price. 7500000 + 300040 + 4200 + 157500 + 580 = 7962320, which matches both totals."
+  },
+  "MrEW6c": {
+   "image": "https://distressonly.deals/media/units/452/df4a4bb5d00a.webp",
+   "transcribedAt": "2026-12-05",
+   "legible": true,
+   "unitPrice": 3850000,
+   "paymentToSeller": 980224,
+   "dldFee": 176642,
+   "trusteeFee": 5250,
+   "commission": 80850,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "18-JAN-2027",
+     "dueDate": "2027-01-18",
+     "amount": 220752
+    },
+    {
+     "label": "18-FEB-2027",
+     "dueDate": "2027-02-18",
+     "amount": 220752
+    },
+    {
+     "label": "18-MAR-2027",
+     "dueDate": "2027-03-18",
+     "amount": 220752
+    },
+    {
+     "label": "18-APR-2027",
+     "dueDate": "2027-04-18",
+     "amount": 220752
+    },
+    {
+     "label": "18-MAY-2027",
+     "dueDate": "2027-05-18",
+     "amount": 220752
+    },
+    {
+     "label": "On Completion",
+     "dueDate": null,
+     "amount": 1766016
+    }
+   ],
+   "totalOnTransfer": 1242966,
+   "totalRemaining": 2869776,
+   "totalCosts": 4112742,
+   "notes": "5% a month (220,752) from 18-JAN to 18-MAY-2027, then 40% on completion (1,766,016): shares of an original price of 4,415,040 (the page's Original Price + DLD 4% 4,591,642 / 1.04; the DLD line 176,642 is 4% of it + 40). The page names the project 'Canal Heights'; DLD registers Canal Heights 1 (31 Dec 2026) and Canal Heights 2 (31 Mar 2027), both earlier than the page's Q2 2027, which stands. All checks pass."
   },
   "MsNipC": {
    "image": "https://distressonly.deals/media/units/340/212ad94d9d7a.webp",

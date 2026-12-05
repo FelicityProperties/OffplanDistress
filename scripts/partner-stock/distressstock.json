@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-04T01:40:09Z",
+ "generatedAt": "2026-12-05T01:40:52Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1417,6 +1417,125 @@
    "removed": "2026-11-17"
   },
   {
+   "ref": "ATdmNW",
+   "url": "https://distressonly.deals/u/ATdmNW",
+   "posted": "2026-12-02",
+   "listing": {
+    "projectName": "Sun City",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "DAMAC Sun City",
+    "unitType": "townhouse",
+    "sizeSqft": 2319,
+    "floor": "G+1",
+    "view": null,
+    "originalPrice": 2671000,
+    "amountPaid": 1442340,
+    "askingPrice": 821340,
+    "handoverDate": "2028-06-30",
+    "nextInstalmentDate": "2026-12-07",
+    "nextInstalmentAmount": 26710,
+    "paymentPlan": [
+     {
+      "label": "07-DEC-2026",
+      "dueDate": "2026-12-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-JAN-2027",
+      "dueDate": "2027-01-07",
+      "amount": 133550
+     },
+     {
+      "label": "07-FEB-2027",
+      "dueDate": "2027-02-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-MAR-2027",
+      "dueDate": "2027-03-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-APR-2027",
+      "dueDate": "2027-04-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-MAY-2027",
+      "dueDate": "2027-05-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-JUN-2027",
+      "dueDate": "2027-06-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-JUL-2027",
+      "dueDate": "2027-07-07",
+      "amount": 133550
+     },
+     {
+      "label": "07-AUG-2027",
+      "dueDate": "2027-08-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-SEP-2027",
+      "dueDate": "2027-09-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-OCT-2027",
+      "dueDate": "2027-10-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-NOV-2027",
+      "dueDate": "2027-11-07",
+      "amount": 26710
+     },
+     {
+      "label": "07-DEC-2027",
+      "dueDate": "2027-12-07",
+      "amount": 26710
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 667750
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony, Parking. Plot: 1,550 sq.ft. Built-up area: 2,319 sq.ft."
+   },
+   "photos": [
+    {
+     "filename": "ATdmNW-0ce7c927.webp",
+     "url": "https://distressonly.deals/media/units/464/22febf8c17b8.webp"
+    },
+    {
+     "filename": "ATdmNW-e95657c0.webp",
+     "url": "https://distressonly.deals/media/units/464/9e0d576a1990.webp"
+    },
+    {
+     "filename": "ATdmNW-fefe0af0.webp",
+     "url": "https://distressonly.deals/media/units/464/dc9f09c689b3.webp"
+    },
+    {
+     "filename": "ATdmNW-27eef054.webp",
+     "url": "https://distressonly.deals/media/units/464/0031844526fe.webp"
+    },
+    {
+     "filename": "ATdmNW-k0.webp",
+     "url": "https://distressonly.deals/media/units/464/8ac8120f10cc.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 4-BR+MAID'S IN SUN CITY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass. Source: original price + DLD 4% = AED 2,777,840; selling price AED 2,050,000."
+  },
+  {
    "ref": "Ae6JiO",
    "url": "https://distressonly.deals/u/Ae6JiO",
    "posted": "2026-11-30",
@@ -2314,6 +2433,85 @@
     }
    ],
    "notes": "Posted on DistressStock April 18, 2026: HOT LOT: 2-BR IN FIVE LUXE. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
+  },
+  {
+   "ref": "MrEW6c",
+   "url": "https://distressonly.deals/u/MrEW6c",
+   "posted": "2026-11-23",
+   "listing": {
+    "projectName": "Canal Heights",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Business Bay",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1590,
+    "floor": "25-30",
+    "view": "Burj Khalifa, Peninsula, Canal",
+    "originalPrice": 4415040,
+    "amountPaid": 1545264,
+    "askingPrice": 980224,
+    "handoverDate": "2027-06-30",
+    "nextInstalmentDate": "2027-01-18",
+    "nextInstalmentAmount": 220752,
+    "paymentPlan": [
+     {
+      "label": "18-JAN-2027",
+      "dueDate": "2027-01-18",
+      "amount": 220752
+     },
+     {
+      "label": "18-FEB-2027",
+      "dueDate": "2027-02-18",
+      "amount": 220752
+     },
+     {
+      "label": "18-MAR-2027",
+      "dueDate": "2027-03-18",
+      "amount": 220752
+     },
+     {
+      "label": "18-APR-2027",
+      "dueDate": "2027-04-18",
+      "amount": 220752
+     },
+     {
+      "label": "18-MAY-2027",
+      "dueDate": "2027-05-18",
+      "amount": 220752
+     },
+     {
+      "label": "On Completion",
+      "dueDate": null,
+      "amount": 1766016
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "MrEW6c-02629d8e.webp",
+     "url": "https://distressonly.deals/media/units/452/83f2e6d35c55.webp"
+    },
+    {
+     "filename": "MrEW6c-f5feb39d.webp",
+     "url": "https://distressonly.deals/media/units/452/a54e9af613b1.webp"
+    },
+    {
+     "filename": "MrEW6c-baf93fe3.webp",
+     "url": "https://distressonly.deals/media/units/452/ceae18bff8a5.webp"
+    },
+    {
+     "filename": "MrEW6c-b0cd2157.webp",
+     "url": "https://distressonly.deals/media/units/452/54acf92b67b8.webp"
+    },
+    {
+     "filename": "MrEW6c-k0.webp",
+     "url": "https://distressonly.deals/media/units/452/041b0f67ae2d.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock November 23, 2026: DISTRESS DEAL: 2-BR IN CANAL HEIGHTS. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 5% a month (220,752) from 18-JAN to 18-MAY-2027, then 40% on completion (1,766,016): shares of an original price of 4,415,040 (the page's Original Price + DLD 4% 4,591,642 / 1.04; the DLD line 176,642 is 4% of it + 40). The page names the project 'Canal Heights'; DLD registers Canal Heights 1 (31 Dec 2026) and Canal Heights 2 (31 Mar 2027), both earlier than the page's Q2 2027, which stands. All checks pass. Source: original price + DLD 4% = AED 4,591,642; selling price AED 3,850,000."
   },
   {
    "ref": "MsNipC",
@@ -3994,7 +4192,8 @@
      "url": "https://distressonly.deals/media/units/443/58a1fa257e24.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 14, 2026: DISTRESS DEAL: 4-BR+MAID'S IN SOBHA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 7,676,623; selling price AED 6,400,000."
+   "notes": "Posted on DistressStock November 14, 2026: DISTRESS DEAL: 4-BR+MAID'S IN SOBHA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 7,676,623; selling price AED 6,400,000.",
+   "removed": "2026-12-05"
   },
   {
    "ref": "VwEj0J",
@@ -6829,7 +7028,8 @@
      "url": "https://distressonly.deals/media/units/430/801406ccaa26.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 06, 2026: DISTRESS DEAL: 3-BR+MAID'S IN COTIER HOUSE 2. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 5,799,055; selling price AED 5,200,000."
+   "notes": "Posted on DistressStock November 06, 2026: DISTRESS DEAL: 3-BR+MAID'S IN COTIER HOUSE 2. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 5,799,055; selling price AED 5,200,000.",
+   "removed": "2026-12-05"
   },
   {
    "ref": "tGyvVW",
