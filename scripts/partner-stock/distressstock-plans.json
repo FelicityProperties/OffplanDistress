@@ -2450,24 +2450,24 @@
    "notes": "On-transfer rows sum to 754 306 vs printed Total on Transfer 754 305 (1 AED rounding); kept printed total. Dates printed as DD.MM.YYYY (01.11.2026, 01.12.2026) read as 1 Nov 2026 and 1 Dec 2026. All other checks pass."
   },
   "YDUnXd": {
-   "image": "https://distressonly.deals/media/units/353/21b1cfc66d49.webp",
-   "transcribedAt": "2026-10-30",
+   "image": "https://distressonly.deals/media/units/353/75e7bc3dd6ac.webp",
+   "transcribedAt": "2026-12-06",
    "legible": true,
-   "unitPrice": 2000000,
-   "paymentToSeller": 1027202,
+   "unitPrice": 1880000,
+   "paymentToSeller": 907202,
    "dldFee": 86511,
    "trusteeFee": 5250,
-   "commission": 42000,
+   "commission": 39480,
    "otherOnTransfer": [],
    "instalments": [
     {
-     "label": "16-APR-2027",
-     "dueDate": "2027-04-16",
+     "label": "16-APR-2026",
+     "dueDate": "2026-04-16",
      "amount": 108089
     },
     {
-     "label": "On Handover",
-     "dueDate": null,
+     "label": "16-APR-2026",
+     "dueDate": "2026-04-16",
      "amount": 432355
     },
     {
@@ -2481,10 +2481,10 @@
      "amount": 216177
     }
    ],
-   "totalOnTransfer": 1160963,
+   "totalOnTransfer": 1038443,
    "totalRemaining": 972798,
-   "totalCosts": 2133761,
-   "notes": "All checks pass: seller+remaining=unit price, 4 instalments sum to 972 798, transfer rows sum to 1 160 963, transfer+remaining=2 133 761; two post-completion milestones are undated."
+   "totalCosts": 2011241,
+   "notes": "Re-posted image: price cut from 2,000,000 to 1,880,000 (payment to seller 1,027,202 -> 907,202; commission 42,000 -> 39,480); DLD fee and the instalment amounts unchanged. The first two rows now both print 16-APR-2026, where the previous image had 16-APR-2027 for the 108,089 and On Handover for the 432,355: a misprint or two overdue instalments, so confirm with the broker before approval. All checks pass."
   },
   "ZfnqJi": {
    "image": "https://distressonly.deals/media/units/458/283ae0878103.webp",
