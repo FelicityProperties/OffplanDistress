@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-05T01:40:52Z",
+ "generatedAt": "2026-12-06T01:40:01Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -818,8 +818,8 @@
     "amountPaid": 3252325,
     "askingPrice": 3027325,
     "handoverDate": "2027-06-30",
-    "nextInstalmentDate": "2026-12-05",
-    "nextInstalmentAmount": 136325,
+    "nextInstalmentDate": "2027-03-06",
+    "nextInstalmentAmount": 116850,
     "paymentPlan": [
      {
       "label": "05-DEC-2026",
@@ -862,7 +862,7 @@
      "url": "https://distressonly.deals/media/units/431/e784b8e4128c.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 09, 2026: DISTRESS DEAL: 3-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,050,840; selling price AED 3,670,000."
+   "notes": "Posted on DistressStock November 09, 2026: DISTRESS DEAL: 3-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,050,840; selling price AED 3,670,000. 1 instalment(s) in the posted plan fall before today (05-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "5he5Bc",
@@ -4527,19 +4527,19 @@
     "view": "Full Sea",
     "originalPrice": 2161775,
     "amountPaid": 1188977,
-    "askingPrice": 1027202,
+    "askingPrice": 907202,
     "handoverDate": "2027-03-31",
-    "nextInstalmentDate": "2027-04-16",
-    "nextInstalmentAmount": 108089,
+    "nextInstalmentDate": "2026-04-16",
+    "nextInstalmentAmount": 432355,
     "paymentPlan": [
      {
-      "label": "16-APR-2027",
-      "dueDate": "2027-04-16",
+      "label": "16-APR-2026",
+      "dueDate": "2026-04-16",
       "amount": 108089
      },
      {
-      "label": "On Handover",
-      "dueDate": null,
+      "label": "16-APR-2026",
+      "dueDate": "2026-04-16",
       "amount": 432355
      },
      {
@@ -4578,7 +4578,7 @@
      "url": "https://distressonly.deals/media/units/353/e3053b19185e.webp"
     }
    ],
-   "notes": "Posted on DistressStock September 03, 2026: DISTRESS DEAL: 1-BR IN ANWA ARIA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 2,248,243; selling price AED 2,000,000."
+   "notes": "Posted on DistressStock September 03, 2026: DISTRESS DEAL: 1-BR IN ANWA ARIA. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 2,000,000 to 1,880,000 (payment to seller 1,027,202 -> 907,202; commission 42,000 -> 39,480); DLD fee and the instalment amounts unchanged. The first two rows now both print 16-APR-2026, where the previous image had 16-APR-2027 for the 108,089 and On Handover for the 432,355: a misprint or two overdue instalments, so confirm with the broker before approval. All checks pass. Source: original price + DLD 4% = AED 2,248,243; selling price AED 1,880,000. 2 instalment(s) in the posted plan fall before today (16-APR-2026, 16-APR-2026): confirm whether they were paid."
   },
   {
    "ref": "ZfnqJi",
