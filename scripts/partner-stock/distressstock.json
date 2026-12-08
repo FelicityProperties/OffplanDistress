@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-06T01:40:01Z",
+ "generatedAt": "2026-12-08T01:43:34Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1432,10 +1432,10 @@
     "view": null,
     "originalPrice": 2671000,
     "amountPaid": 1442340,
-    "askingPrice": 821340,
+    "askingPrice": 871340,
     "handoverDate": "2028-06-30",
-    "nextInstalmentDate": "2026-12-07",
-    "nextInstalmentAmount": 26710,
+    "nextInstalmentDate": "2027-01-07",
+    "nextInstalmentAmount": 133550,
     "paymentPlan": [
      {
       "label": "07-DEC-2026",
@@ -1533,7 +1533,7 @@
      "url": "https://distressonly.deals/media/units/464/8ac8120f10cc.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 4-BR+MAID'S IN SUN CITY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass. Source: original price + DLD 4% = AED 2,777,840; selling price AED 2,050,000."
+   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 4-BR+MAID'S IN SUN CITY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price raised from 2,050,000 to 2,100,000 (payment to seller 821,340 → 871,340; commission 43,050 → 44,100); the DLD fee and the instalments are unchanged, the 07-DEC-2026 instalment (26,710) still listed. 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass. Source: original price + DLD 4% = AED 2,777,840; selling price AED 2,100,000. 1 instalment(s) in the posted plan fall before today (07-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "Ae6JiO",
@@ -2584,13 +2584,13 @@
     "view": "Lagoons, Community",
     "originalPrice": 3799092,
     "amountPaid": 1139728,
-    "askingPrice": 990636,
+    "askingPrice": 940636,
     "handoverDate": "2030-03-31",
     "nextInstalmentDate": "2027-05-12",
     "nextInstalmentAmount": 379909,
     "paymentPlan": [
      {
-      "label": "12-May-2027",
+      "label": "12-MAY-2027",
       "dueDate": "2027-05-12",
       "amount": 379909
      },
@@ -2625,7 +2625,7 @@
      "url": "https://distressonly.deals/media/units/460/d5b68ff974ba.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 3-BR IN SKYVUE SPECTRA - TOWER C. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass. Source: original price + DLD 4% = AED 3,951,056; selling price AED 3,650,000. Handover: the page says Q1 2029; the listing shows 2030-03-31 (DLD registers Skyvue Spectra for completion on 31 Mar 2030, 16% built in Dec 2026; the page says Q1 2029 and the plan dates the handover payment 31-Mar-2029.)."
+   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 3-BR IN SKYVUE SPECTRA - TOWER C. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price cut from 3,650,000 to 3,600,000 (payment to seller 990,636 → 940,636; commission 76,650 → 75,600); the DLD fee and the instalments are unchanged. The handover row prints \"On Handoverv (31-Mar-2029)\", a typo, written here as \"On Handover (31-Mar-2029)\". 10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass. Source: original price + DLD 4% = AED 3,951,056; selling price AED 3,600,000. Handover: the page says Q1 2029; the listing shows 2030-03-31 (DLD registers Skyvue Spectra for completion on 31 Mar 2030, 16% built in Dec 2026; the page says Q1 2029 and the plan dates the handover payment 31-Mar-2029.)."
   },
   {
    "ref": "NRDFPA",
@@ -5632,6 +5632,65 @@
    "removed": "2026-11-21"
   },
   {
+   "ref": "fbKm5y",
+   "url": "https://distressonly.deals/u/fbKm5y",
+   "posted": "2026-12-07",
+   "listing": {
+    "projectName": "Mansory Residence",
+    "developer": "Other",
+    "developerOther": "Amaal",
+    "community": "Other",
+    "communityOther": "Ras Al Khor",
+    "unitType": "1br",
+    "sizeSqft": 889,
+    "floor": "10-15",
+    "view": "Crystal Lagoon",
+    "originalPrice": 1808888,
+    "amountPaid": 723554,
+    "askingPrice": 379666,
+    "handoverDate": "2028-12-31",
+    "nextInstalmentDate": "2027-01-09",
+    "nextInstalmentAmount": 180889,
+    "paymentPlan": [
+     {
+      "label": "09-Jan-2027",
+      "dueDate": "2027-01-09",
+      "amount": 180889
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 904445
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "fbKm5y-f41f44fa.webp",
+     "url": "https://distressonly.deals/media/units/466/bfd4153ba07f.webp"
+    },
+    {
+     "filename": "fbKm5y-ed11ca2d.webp",
+     "url": "https://distressonly.deals/media/units/466/e3cc9871d021.webp"
+    },
+    {
+     "filename": "fbKm5y-d040805b.webp",
+     "url": "https://distressonly.deals/media/units/466/d0343b335cd8.webp"
+    },
+    {
+     "filename": "fbKm5y-464541fc.webp",
+     "url": "https://distressonly.deals/media/units/466/16bc0fa92ba0.webp"
+    },
+    {
+     "filename": "fbKm5y-k0.webp",
+     "url": "https://distressonly.deals/media/units/466/17a3127013f3.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 07, 2026: DISTRESS DEAL: 1-BR IN MANSORY RESIDENCE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 09-Jan-2027 (180,889) and 50% on handover (904,445; 50% is 904,444) of an original price of 1,808,888 (the page's Original Price + DLD 4% 1,881,244 / 1.04; the DLD line 72,396 is 4% of it + 40; Amaal prices its units at …888). The page's Discount line (AED 382,244, 20.3%) does not match its own prices (it implies a selling price of 1,499,000); the plan and the page's Selling price agree on 1,465,000. DLD's register has one Amaal Emirates project in Ras Al Khor, Amaal 8, which matches Mansory Residences (same developer and area, Q4 2028 completion, 1-bed units of 660 to 930 sq ft): completion 31 Dec 2028, 11% built, so the page's Q4 2028 stands. DLD's 1-bed sales there over the last 12 months: median 1,989,000 (2,310 per sq ft). All checks pass. Source: original price + DLD 4% = AED 1,881,244; selling price AED 1,465,000."
+  },
+  {
    "ref": "gYihWw",
    "url": "https://distressonly.deals/u/gYihWw",
    "posted": "2026-11-10",
@@ -7047,7 +7106,7 @@
     "view": "Park, Road",
     "originalPrice": 4486680,
     "amountPaid": 3365010,
-    "askingPrice": 2730517,
+    "askingPrice": 2692008,
     "handoverDate": "2027-06-30",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
@@ -7083,7 +7142,7 @@
      "url": "https://distressonly.deals/media/units/407/4ba4f9991dc0.webp"
     }
    ],
-   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price cut from 4,038,012 (payment to seller 2,916,342 → 2,730,517); DLD fee and plan unchanged. All checks pass. Source: original price + DLD 4% = AED 4,666,147; selling price AED 3,852,187."
+   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price cut again, from 3,852,187 to 3,813,678 (payment to seller 2,730,517 → 2,692,008; commission 80,896 → 80,087), after a first cut from 4,038,012; the DLD fee and the plan are unchanged. All checks pass. Source: original price + DLD 4% = AED 4,666,147; selling price AED 3,813,678."
   },
   {
    "ref": "uOVvsk",
