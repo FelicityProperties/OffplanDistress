@@ -768,14 +768,14 @@
    "notes": "All checks pass: 996,935 + 539,065 = 1,536,000; 179,689 + 179,689 + 179,687 = 539,065; transfer rows sum to 1,106,357; total 1,645,422. The instalment rows give only a month and year (May 2027, October 2027, July 2028), with no day, so dueDate is null. The printed DLD fee (71,916) is not 4% of the unit price + 40 (that would be 61,480). Transcribed as printed."
   },
   "ATdmNW": {
-   "image": "https://distressonly.deals/media/units/464/1ff993d5eba8.webp",
-   "transcribedAt": "2026-12-05",
+   "image": "https://distressonly.deals/media/units/464/b4a062265929.webp",
+   "transcribedAt": "2026-12-08",
    "legible": true,
-   "unitPrice": 2050000,
-   "paymentToSeller": 821340,
+   "unitPrice": 2100000,
+   "paymentToSeller": 871340,
    "dldFee": 106880,
    "trusteeFee": 5250,
-   "commission": 43050,
+   "commission": 44100,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -849,10 +849,10 @@
      "amount": 667750
     }
    ],
-   "totalOnTransfer": 976520,
+   "totalOnTransfer": 1027570,
    "totalRemaining": 1228660,
-   "totalCosts": 2205180,
-   "notes": "1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass."
+   "totalCosts": 2256230,
+   "notes": "Re-posted image: unit price raised from 2,050,000 to 2,100,000 (payment to seller 821,340 → 871,340; commission 43,050 → 44,100); the DLD fee and the instalments are unchanged, the 07-DEC-2026 instalment (26,710) still listed. 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass."
   },
   "Ae6JiO": {
    "image": "https://distressonly.deals/media/units/463/134fe1a32f7e.webp",
@@ -1336,18 +1336,18 @@
    "notes": "Checks pass: 2666000 + 834000 = 3500000, the one instalment equals the total remaining, the transfer rows add up to 2911590, and 2911590 + 834000 = 3745590. There is no On Handover row: the only payment plan row is 31-DEC-2026."
   },
   "N2vMWT": {
-   "image": "https://distressonly.deals/media/units/460/7bf882704545.webp",
-   "transcribedAt": "2026-12-01",
+   "image": "https://distressonly.deals/media/units/460/e5ddec46acc6.webp",
+   "transcribedAt": "2026-12-08",
    "legible": true,
-   "unitPrice": 3650000,
-   "paymentToSeller": 990636,
+   "unitPrice": 3600000,
+   "paymentToSeller": 940636,
    "dldFee": 152004,
    "trusteeFee": 5250,
-   "commission": 76650,
+   "commission": 75600,
    "otherOnTransfer": [],
    "instalments": [
     {
-     "label": "12-May-2027",
+     "label": "12-MAY-2027",
      "dueDate": "2027-05-12",
      "amount": 379909
     },
@@ -1357,12 +1357,12 @@
      "amount": 2279455
     }
    ],
-   "totalOnTransfer": 1224540,
+   "totalOnTransfer": 1173490,
    "totalRemaining": 2659364,
-   "totalCosts": 3883904,
+   "totalCosts": 3832854,
    "handoverDate": "2030-03-31",
    "handoverNote": "DLD registers Skyvue Spectra for completion on 31 Mar 2030, 16% built in Dec 2026; the page says Q1 2029 and the plan dates the handover payment 31-Mar-2029.",
-   "notes": "10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass."
+   "notes": "Re-posted image: unit price cut from 3,650,000 to 3,600,000 (payment to seller 990,636 → 940,636; commission 76,650 → 75,600); the DLD fee and the instalments are unchanged. The handover row prints \"On Handoverv (31-Mar-2029)\", a typo, written here as \"On Handover (31-Mar-2029)\". 10% on 12-May-2027 (379,909) and 60% on handover (2,279,455, dated 31-Mar-2029 on the plan) of an original price of 3,799,092 (the page's Original Price + DLD 4% 3,951,056 / 1.04; the DLD line 152,004 is 4% of it + 40; DLD records 3-bed sales here at 3,799,000 and 3,874,000). All checks pass."
   },
   "NRDFPA": {
    "image": "https://distressonly.deals/media/units/414/4720f3c672f5.webp",
@@ -2961,6 +2961,33 @@
    "totalCosts": 2338875,
    "notes": "All checks pass: 1763724+436276 = 2200000. The instalments add up to 436276. Transfer rows add up to 1902599. 1902599+436276 = 2338875."
   },
+  "fbKm5y": {
+   "image": "https://distressonly.deals/media/units/466/60e721b66de9.webp",
+   "transcribedAt": "2026-12-08",
+   "legible": true,
+   "unitPrice": 1465000,
+   "paymentToSeller": 379666,
+   "dldFee": 72396,
+   "trusteeFee": 5250,
+   "commission": 30765,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "09-Jan-2027",
+     "dueDate": "2027-01-09",
+     "amount": 180889
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 904445
+    }
+   ],
+   "totalOnTransfer": 488077,
+   "totalRemaining": 1085334,
+   "totalCosts": 1573411,
+   "notes": "10% on 09-Jan-2027 (180,889) and 50% on handover (904,445; 50% is 904,444) of an original price of 1,808,888 (the page's Original Price + DLD 4% 1,881,244 / 1.04; the DLD line 72,396 is 4% of it + 40; Amaal prices its units at …888). The page's Discount line (AED 382,244, 20.3%) does not match its own prices (it implies a selling price of 1,499,000); the plan and the page's Selling price agree on 1,465,000. DLD's register has one Amaal Emirates project in Ras Al Khor, Amaal 8, which matches Mansory Residences (same developer and area, Q4 2028 completion, 1-bed units of 660 to 930 sq ft): completion 31 Dec 2028, 11% built, so the page's Q4 2028 stands. DLD's 1-bed sales there over the last 12 months: median 1,989,000 (2,310 per sq ft). All checks pass."
+  },
   "gYihWw": {
    "image": "https://distressonly.deals/media/units/434/86fef3113be9.webp",
    "transcribedAt": "2026-11-12",
@@ -4084,14 +4111,14 @@
    "notes": "The table runs across 3 images: image 0 ends at 04.07.2029, image 1 covers 04.08.2029 to 04.10.2031, and image 2 covers 04.11.2031 to 04.07.2032 plus the totals. There are 54 instalments: 4 lump rows and 50 monthly rows of 10570. They sum to 1056983. 642017+1056983=1699000; transfer lines sum to 767601; total 1824584. All checks pass. Dates are printed DD.MM.YYYY."
   },
   "tGyvVW": {
-   "image": "https://distressonly.deals/media/units/407/8adbc52faf95.webp",
-   "transcribedAt": "2026-11-03",
+   "image": "https://distressonly.deals/media/units/407/d531e649a13e.webp",
+   "transcribedAt": "2026-12-08",
    "legible": true,
-   "unitPrice": 3852187,
-   "paymentToSeller": 2730517,
+   "unitPrice": 3813678,
+   "paymentToSeller": 2692008,
    "dldFee": 179507,
    "trusteeFee": 5250,
-   "commission": 80896,
+   "commission": 80087,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -4100,10 +4127,10 @@
      "amount": 1121670
     }
    ],
-   "totalOnTransfer": 2996170,
+   "totalOnTransfer": 2956852,
    "totalRemaining": 1121670,
-   "totalCosts": 4117840,
-   "notes": "Re-posted image: unit price cut from 4,038,012 (payment to seller 2,916,342 → 2,730,517); DLD fee and plan unchanged. All checks pass."
+   "totalCosts": 4078522,
+   "notes": "Re-posted image: unit price cut again, from 3,852,187 to 3,813,678 (payment to seller 2,730,517 → 2,692,008; commission 80,896 → 80,087), after a first cut from 4,038,012; the DLD fee and the plan are unchanged. All checks pass."
   },
   "tpPbAl": {
    "image": "https://distressonly.deals/media/units/230/f1fe18438006.webp",
