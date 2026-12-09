@@ -252,7 +252,7 @@ function dealConditions(f: DealFilters): SQL[] {
 
 // Source provenance is server-side only: manual entries, seller submissions and direct imports are our inventory.
 const directInventory = sql<boolean>`coalesce(${listings.source}->>'import', '') in ('', 'direct')`;
-const directFirst = sql`case when ${directInventory} then 0 else 1 end asc`;
+const directFirst = sql`case when ${directInventory} and ${listings.createdByStaff} then 0 when ${directInventory} then 1 else 2 end asc`;
 const pinnedDirect = sql`case when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 136 then 0 when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 134 then 1 else 2 end asc`;
 
 /** The ORDER BY of a /deals sort; the caller adds the newest first as the last tiebreak. */
@@ -275,7 +275,7 @@ export async function searchDeals(f: DealFilters) {
       .select(cardColumns)
       .from(listings)
       .where(condition)
-      .orderBy(...(f.sort === "discount" ? [directFirst, pinnedDirect] : []), ...dealOrder(f.sort), desc(listings.createdAt))
+      .orderBy(directFirst, ...(f.sort === "discount" ? [pinnedDirect] : []), ...dealOrder(f.sort), desc(listings.createdAt), desc(listings.id))
       .limit(PAGE_SIZE)
       .offset((f.page - 1) * PAGE_SIZE),
     db.select({ total: sql<number>`count(*)::int` }).from(listings).where(condition),
@@ -295,7 +295,7 @@ export async function dealsInProjects(names: string[]) {
     .from(listings)
     // Single units only, as the project pages count them (src/lib/projects.ts): a bulk deal is not on them.
     .where(and(advertisedSql(), eq(listings.isSample, false), inArray(listings.projectName, names), ne(listings.unitType, "bulk")))
-    .orderBy(sql`(${listings.status} = 'live') desc`, ...dealOrder("discount"), desc(listings.createdAt));
+    .orderBy(directFirst, sql`(${listings.status} = 'live') desc`, pinnedDirect, ...dealOrder("discount"), desc(listings.createdAt), desc(listings.id));
   return rows as ListingCard[];
 }
 
@@ -355,7 +355,7 @@ export async function featuredDeals(limit = 6) {
   const [direct, partner] = await Promise.all([
     db.select(cardColumns).from(listings)
       .where(and(live, directInventory))
-      .orderBy(pinnedDirect, sql`${belowOriginal} desc nulls last`, sql`${discount} desc nulls last`, desc(listings.createdAt)),
+      .orderBy(directFirst, pinnedDirect, sql`${belowOriginal} desc nulls last`, sql`${discount} desc nulls last`, desc(listings.createdAt)),
     db.select(cardColumns).from(listings)
       .where(and(live, sql`not (${directInventory})`))
       .orderBy(sql`${belowOriginal} desc nulls last`, sql`${discount} desc nulls last`, desc(listings.createdAt))
