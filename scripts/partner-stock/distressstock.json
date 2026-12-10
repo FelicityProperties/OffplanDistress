@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-10T01:42:02Z",
+ "generatedAt": "2026-12-10T01:53:03Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1259,7 +1259,7 @@
     "unitType": "2br",
     "sizeSqft": 2996,
     "floor": "5-10",
-    "view": "Pool, Сity",
+    "view": "Pool, City",
     "originalPrice": 11703000,
     "amountPaid": 7021800,
     "askingPrice": 5948800,
@@ -7724,7 +7724,7 @@
     "unitType": "1br",
     "sizeSqft": 834,
     "floor": "15-17",
-    "view": "Partial Сanal",
+    "view": "Partial Canal",
     "originalPrice": 2087000,
     "amountPaid": 1419160,
     "askingPrice": 1042160,

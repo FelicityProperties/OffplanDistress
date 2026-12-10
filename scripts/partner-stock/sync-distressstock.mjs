@@ -591,16 +591,21 @@ function bulkCount(u) {
 
 /**
  * Cyrillic letters that look like Latin ones, as a broker typing on a Russian keyboard layout posts them ("Damac Bay -
- * Tower C" posted with a Cyrillic Es, U+0421, as its C on 10 Dec 2026). In a name that also has Latin letters each
- * becomes its Latin twin, so the project keeps one spelling and one page: projectSlug drops non-Latin letters (that
- * "Tower C" would make "damac-bay-tower"). Written as escapes: the twins look the same in an editor.
+ * Tower C" posted with a Cyrillic Es, U+0421, as its C on 10 Dec 2026; "Partial Canal" and "Pool, City" as views). In a
+ * text that also has Latin letters, a word made only of Latin letters and these look-alikes becomes all Latin, so the
+ * project keeps one spelling and one page (projectSlug drops non-Latin letters: that "Tower C" would make
+ * "damac-bay-tower") and a search for "canal" finds the view; a real Cyrillic word keeps its letters. The letters of
+ * src/lib/spam.ts LOOKALIKES, case kept, written as escapes: the twins look the same in an editor.
  */
 const LATIN_TWINS = {
-  "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P",
-  "\u0421": "C", "\u0422": "T", "\u0425": "X", "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
-  "\u0443": "y", "\u0445": "x",
+  "\u0405": "S", "\u0406": "I", "\u0408": "J", "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M",
+  "\u041d": "H", "\u041e": "O", "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0423": "Y", "\u0425": "X", "\u0430": "a",
+  "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0455": "s", "\u0456": "i",
+  "\u0458": "j", "\u04bb": "h",
 };
-const latinTwins = (s) => (/[A-Za-z]/.test(s) ? s.replace(/[\u0410-\u044f]/g, (c) => LATIN_TWINS[c] ?? c) : s);
+const lookAlike = (w) => [...w].every((c) => /[A-Za-z]/.test(c) || Object.hasOwn(LATIN_TWINS, c));
+const latinTwins = (s) =>
+  /[A-Za-z]/.test(s) ? s.replace(/[A-Za-z\u0400-\u04ff]+/g, (w) => (lookAlike(w) ? w.replace(/[\u0400-\u04ff]/g, (c) => LATIN_TWINS[c]) : w)) : s;
 
 /**
  * The project's name: Cyrillic look-alikes made Latin; a bulk deal's "Bulk Deal - 24 Apartments In <project>" loses its
@@ -782,7 +787,7 @@ export function buildEntry(u, plan, today, rules) {
   // "(2-6)" loses its brackets, but "FULL FLOOR (30-40)" keeps its closing one.
   if ((floorText.match(/\(/g) ?? []).length > (floorText.match(/\)/g) ?? []).length) floorText += ")";
   const floor = /^(none|n\/?a|-+|—)$/i.test(floorText) ? null : cut(floorText, 40) || null;
-  const viewText = pyStrip(f.View);
+  const viewText = latinTwins(pyStrip(f.View));
   const view = ["", "none", "-"].includes(viewText.toLowerCase()) ? null : cut(viewText, 80);
   const listing = {
     projectName: cut(projectNameOf(u), 120),
