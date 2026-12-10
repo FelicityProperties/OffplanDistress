@@ -589,9 +589,30 @@ function bulkCount(u) {
   return null;
 }
 
-/** The project's name: a bulk deal's "Bulk Deal - 24 Apartments In <project>" loses its prefix; known misspellings fixed. */
+/**
+ * Cyrillic letters that look like Latin ones, as a broker typing on a Russian keyboard layout posts them ("Damac Bay -
+ * Tower C" posted with a Cyrillic Es, U+0421, as its C on 10 Dec 2026; "Partial Canal" and "Pool, City" as views). In a
+ * text that also has Latin letters, a word made only of Latin letters and these look-alikes becomes all Latin, so the
+ * project keeps one spelling and one page (projectSlug drops non-Latin letters: that "Tower C" would make
+ * "damac-bay-tower") and a search for "canal" finds the view; a real Cyrillic word keeps its letters. The letters of
+ * src/lib/spam.ts LOOKALIKES, case kept, written as escapes: the twins look the same in an editor.
+ */
+const LATIN_TWINS = {
+  "\u0405": "S", "\u0406": "I", "\u0408": "J", "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M",
+  "\u041d": "H", "\u041e": "O", "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0423": "Y", "\u0425": "X", "\u0430": "a",
+  "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0443": "y", "\u0445": "x", "\u0455": "s", "\u0456": "i",
+  "\u0458": "j", "\u04bb": "h",
+};
+const lookAlike = (w) => [...w].every((c) => /[A-Za-z]/.test(c) || Object.hasOwn(LATIN_TWINS, c));
+const latinTwins = (s) =>
+  /[A-Za-z]/.test(s) ? s.replace(/[A-Za-z\u0400-\u04ff]+/g, (w) => (lookAlike(w) ? w.replace(/[\u0400-\u04ff]/g, (c) => LATIN_TWINS[c]) : w)) : s;
+
+/**
+ * The project's name: Cyrillic look-alikes made Latin; a bulk deal's "Bulk Deal - 24 Apartments In <project>" loses its
+ * prefix; known misspellings fixed.
+ */
 function projectNameOf(u) {
-  let name = pyStrip(u.fields.Project ?? "");
+  let name = latinTwins(pyStrip(u.fields.Project ?? ""));
   if (isBulk(u)) name = name.replace(/^bulk deal\s*[-–:]?\s*\d+\s+(?:apartments?|units?|villas?|townhouses?)\s+in\s+/i, "");
   return PROJECT_NAMES[name.toLowerCase()] ?? name;
 }
@@ -751,7 +772,10 @@ export function buildEntry(u, plan, today, rules) {
   const paid = op - p.totalRemaining;
   const paymentPlan = (p.instalments ?? []).filter((i) => i.amount).map((i) => ({ label: cut(i.label, 60), dueDate: i.dueDate ?? null, amount: Math.trunc(i.amount) }));
   const dated = paymentPlan.filter((i) => i.dueDate);
-  const next = dated.find((i) => i.dueDate >= today) ?? dated[dated.length - 1] ?? null;
+  // The next instalment is the earliest one not yet due, whatever order the sheet prints its rows in (Damac Bay Tower C,
+  // 10 Dec 2026, lists 15-MAY-2027 above 14-FEB-2027); with every date past, the latest. Ties keep the printed order.
+  const byDate = [...dated].sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+  const next = byDate.find((i) => i.dueDate >= today) ?? byDate[byDate.length - 1] ?? null;
   let [dev, devOther] = canon(f.Developer, rules.DEV, DEV_MAP, DEV_NAMES);
   // The ready villas name no developer: our team fills it in before approval; until then the site shows "Developer not
   // stated" in the visitor's language (src/lib/place-names.ts developerNotStated knows this placeholder).
@@ -763,7 +787,7 @@ export function buildEntry(u, plan, today, rules) {
   // "(2-6)" loses its brackets, but "FULL FLOOR (30-40)" keeps its closing one.
   if ((floorText.match(/\(/g) ?? []).length > (floorText.match(/\)/g) ?? []).length) floorText += ")";
   const floor = /^(none|n\/?a|-+|—)$/i.test(floorText) ? null : cut(floorText, 40) || null;
-  const viewText = pyStrip(f.View);
+  const viewText = latinTwins(pyStrip(f.View));
   const view = ["", "none", "-"].includes(viewText.toLowerCase()) ? null : cut(viewText, 80);
   const listing = {
     projectName: cut(projectNameOf(u), 120),
