@@ -2790,6 +2790,38 @@
    "handoverNote": "DLD registers Essenlife Residence for completion on 30 Mar 2028, 7% built in Nov 2026; the page says Q4 2027.",
    "notes": "No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. The DLD line (46,079 - 40) / 4% gives an original price of about 1,150,976, as the page's Original Price + DLD 4% (1,197,015 / 1.04) does. All checks pass."
   },
+  "e79ieq": {
+   "image": "https://distressonly.deals/media/units/468/23b182162cfa.webp",
+   "transcribedAt": "2026-12-10",
+   "legible": true,
+   "unitPrice": 3490000,
+   "paymentToSeller": 2354580,
+   "dldFee": 174720,
+   "trusteeFee": 5250,
+   "commission": 73290,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "15-MAY-2027",
+     "dueDate": "2027-05-15",
+     "amount": 131010
+    },
+    {
+     "label": "14-FEB-2027",
+     "dueDate": "2027-02-14",
+     "amount": 131010
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 873400
+    }
+   ],
+   "totalOnTransfer": 2607840,
+   "totalRemaining": 1135420,
+   "totalCosts": 3743260,
+   "notes": "3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the DLD line 174,720 is 4% of it + 40; the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft). All checks pass."
+  },
   "eBxh4J": {
    "image": "https://distressonly.deals/media/units/427/a7c7be2746bd.webp",
    "transcribedAt": "2026-11-07",
@@ -3741,6 +3773,28 @@
    "totalRemaining": 1668702,
    "totalCosts": 3029140,
    "notes": "All checks pass: seller + remaining = unit price; 12 × 26 915 + 1 345 722 = 1 668 702; transfer rows sum to 1 360 438; total costs = 1 360 438 + 1 668 702."
+  },
+  "roH8Vu": {
+   "image": "https://distressonly.deals/media/units/467/be6e22c26f69.webp",
+   "transcribedAt": "2026-12-10",
+   "legible": true,
+   "unitPrice": 1400000,
+   "paymentToSeller": 638312,
+   "dldFee": 56040,
+   "trusteeFee": 5250,
+   "commission": 29400,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 761688
+    }
+   ],
+   "totalOnTransfer": 729002,
+   "totalRemaining": 761688,
+   "totalCosts": 1490690,
+   "notes": "55% on handover (761,688) of an original price of 1,384,888 (the page's Original Price + DLD 4% 1,440,284 / 1.04; Nshama launched Odessa's 2-beds at 1,380,888). The DLD line (56,040) is 4% of the selling price + 40, not of the original price. The selling price (1,400,000) is 1.1% above the original price: the seller asks 638,312 for 623,200 paid (45%), so there is no discount on the original price. DLD registers Odessa (Al Yelayiss 2, Town Square) for completion on 30 Dec 2027, 8% built: the page's Dec 2027 stands. DLD's 2-bed sales there over the last 12 months: 8, median 1,551,000 (1,470 per sq ft; this unit 1,463). All checks pass."
   },
   "s3BdEe": {
    "image": "https://distressonly.deals/media/units/456/30886bc28fca.webp",
