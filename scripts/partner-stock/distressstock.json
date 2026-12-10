@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-09T01:39:16Z",
+ "generatedAt": "2026-12-10T01:42:02Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -5248,6 +5248,70 @@
    "notes": "Posted on DistressStock November 22, 2026: DISTRESS DEAL: 1-BR IN ESSENLIFE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. The DLD line (46,079 - 40) / 4% gives an original price of about 1,150,976, as the page's Original Price + DLD 4% (1,197,015 / 1.04) does. All checks pass. Source: original price + DLD 4% = AED 1,197,015; selling price AED 950,000. Handover: the page says Q4 2027; the listing shows 2028-03-30 (DLD registers Essenlife Residence for completion on 30 Mar 2028, 7% built in Nov 2026; the page says Q4 2027.)."
   },
   {
+   "ref": "e79ieq",
+   "url": "https://distressonly.deals/u/e79ieq",
+   "posted": "2026-12-09",
+   "listing": {
+    "projectName": "Damac Bay - Tower C",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Emaar Beachfront",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 1272,
+    "floor": "5-10",
+    "view": "Sea",
+    "originalPrice": 4367000,
+    "amountPaid": 3231580,
+    "askingPrice": 2354580,
+    "handoverDate": "2027-07-31",
+    "nextInstalmentDate": "2027-02-14",
+    "nextInstalmentAmount": 131010,
+    "paymentPlan": [
+     {
+      "label": "15-MAY-2027",
+      "dueDate": "2027-05-15",
+      "amount": 131010
+     },
+     {
+      "label": "14-FEB-2027",
+      "dueDate": "2027-02-14",
+      "amount": 131010
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 873400
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "e79ieq-257e5f06.webp",
+     "url": "https://distressonly.deals/media/units/468/1ee1b27a03e9.webp"
+    },
+    {
+     "filename": "e79ieq-187e6dba.webp",
+     "url": "https://distressonly.deals/media/units/468/9e2b1ab8655c.webp"
+    },
+    {
+     "filename": "e79ieq-48b33e73.webp",
+     "url": "https://distressonly.deals/media/units/468/01e3179bb6e3.webp"
+    },
+    {
+     "filename": "e79ieq-d1ab9c5d.webp",
+     "url": "https://distressonly.deals/media/units/468/1148a9930f92.webp"
+    },
+    {
+     "filename": "e79ieq-k0.webp",
+     "url": "https://distressonly.deals/media/units/468/b4ac04417a12.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 09, 2026: DISTRESS DEAL: 1-BR IN DAMAC BAY - TOWER С. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the DLD line 174,720 is 4% of it + 40; the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft). All checks pass. Source: original price + DLD 4% = AED 4,541,720; selling price AED 3,490,000."
+  },
+  {
    "ref": "eBxh4J",
    "url": "https://distressonly.deals/u/eBxh4J",
    "posted": "2026-11-04",
@@ -6910,6 +6974,60 @@
     }
    ],
    "notes": "Posted on DistressStock August 03, 2026: HOT LOT: 2-BR+STUDY IN AGUA 2. Figures are as posted — check the current statement of account with the listing broker before approval. 1 instalment(s) in the posted plan fall before today (17.11.2026): confirm whether they were paid."
+  },
+  {
+   "ref": "roH8Vu",
+   "url": "https://distressonly.deals/u/roH8Vu",
+   "posted": "2026-12-08",
+   "listing": {
+    "projectName": "Odessa",
+    "developer": "Nshama",
+    "developerOther": null,
+    "community": "Town Square",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 957,
+    "floor": "2-5",
+    "view": "Community",
+    "originalPrice": 1384888,
+    "amountPaid": 623200,
+    "askingPrice": 638312,
+    "handoverDate": "2027-12-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 761688
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "roH8Vu-385fe200.webp",
+     "url": "https://distressonly.deals/media/units/467/5d70bb9bfd6f.webp"
+    },
+    {
+     "filename": "roH8Vu-51520cbe.webp",
+     "url": "https://distressonly.deals/media/units/467/19d59ee4467a.webp"
+    },
+    {
+     "filename": "roH8Vu-ff0320b6.webp",
+     "url": "https://distressonly.deals/media/units/467/3b492f613fc1.webp"
+    },
+    {
+     "filename": "roH8Vu-ddea91be.webp",
+     "url": "https://distressonly.deals/media/units/467/73017ba67358.webp"
+    },
+    {
+     "filename": "roH8Vu-k0.webp",
+     "url": "https://distressonly.deals/media/units/467/85f1b6864015.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 08, 2026: DISTRESS DEAL: 2-BR IN ODESSA. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 55% on handover (761,688) of an original price of 1,384,888 (the page's Original Price + DLD 4% 1,440,284 / 1.04; Nshama launched Odessa's 2-beds at 1,380,888). The DLD line (56,040) is 4% of the selling price + 40, not of the original price. The selling price (1,400,000) is 1.1% above the original price: the seller asks 638,312 for 623,200 paid (45%), so there is no discount on the original price. DLD registers Odessa (Al Yelayiss 2, Town Square) for completion on 30 Dec 2027, 8% built: the page's Dec 2027 stands. DLD's 2-bed sales there over the last 12 months: 8, median 1,551,000 (1,470 per sq ft; this unit 1,463). All checks pass. Source: original price + DLD 4% = AED 1,440,284; selling price AED 1,400,000."
   },
   {
    "ref": "s3BdEe",
