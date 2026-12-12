@@ -836,9 +836,10 @@ export function buildEntry(u, plan, today, rules) {
   }
   if (ut === "bulk" && !listing.lotUnits) notes.push("Bulk deal: the number of units can't be read from the page; the cost estimates count one transfer until it is known.");
   const keyplan = keyplanOf(u, plan);
-  // The gallery's first images, but for a payment table a broker posted there too (the page's PAYMENT PLAN images, the
-  // table the plan was read from) and the keyplan, which comes last.
-  const notPhotos = new Set([...planImages(u), plan.tableImage, keyplan].filter((url) => url != null));
+  // The gallery's first images, but for a payment table a broker posted there too (the page's PAYMENT PLAN images, its
+  // KEYPLAN images — the keyplan or a table, never a photo —, the table the plan was read from) and the keyplan, which
+  // comes last.
+  const notPhotos = new Set([...planImages(u), ...sectionImages(u, "KEYPLAN"), plan.tableImage, keyplan].filter((url) => url != null));
   const over = sectionImages(u, "OVERVIE").filter((url) => !notPhotos.has(url));
   const photos = [
     ...over.slice(0, 4).map((url, i) => ({ filename: `${ref}-o${i}.webp`, url })),
@@ -860,14 +861,16 @@ export const keyplanPhoto = (ref, photos) => (Array.isArray(photos) && photos.fi
  * import keys photos by name and never deletes one, so that name keeps its picture, and a payment table a broker posts
  * there later never becomes a photo (Sobha Seahaven Tower A had its table and its plan swapped, 12 Dec 2026). A unit
  * listed for the first time gets the page's KEYPLAN image, or the plan's own image when the plan was read from a table
- * posted in its place (tableImage: under KEYPLAN, or after it under PAYMENT PLAN): the unit's plan, posted first under
- * PAYMENT PLAN. Never the image the plan's figures were read from (a table posted under both headings); none where the
- * plan says "keyplan": null (a table under each heading), nor for a bulk deal (its keyplan would be the plan of one of
- * its units: another size, other floors).
+ * posted in its place under KEYPLAN (tableImage): the unit's plan, posted under PAYMENT PLAN. Never the image the
+ * plan's figures were read from (a table posted under both headings); none where the plan says "keyplan": null (a table
+ * under each heading), nor for a bulk deal (its keyplan would be the plan of one of its units: another size, other
+ * floors), nor where the table was posted after the plan under PAYMENT PLAN: nothing tells that plan from the first page
+ * of a table split over two images, its second page named as tableImage by mistake.
  */
 export function keyplanOf(u, plan, previous = null) {
   if (previous != null) return keyplanPhoto(u.ref, previous)?.url ?? null;
   if (isBulk(u) || plan?.keyplan === null) return null;
+  if (plan?.tableImage != null && planImages(u).indexOf(plan.tableImage) > 0) return null;
   const keyplan = plan?.tableImage != null ? plan.image : (sectionImages(u, "KEYPLAN")[0] ?? null);
   return keyplan != null && keyplan === (plan?.tableImage ?? plan?.image) ? null : keyplan;
 }
@@ -882,7 +885,7 @@ export function keyplanOf(u, plan, previous = null) {
  * was read from (its tableImage, else its image), whatever its name; and, while new to the gallery (production has it
  * otherwise: refusing it would only move it down the gallery), a url that may be a table as far as the page and the plan
  * tell — any PAYMENT PLAN image of the page, the image and tableImage of a plan that read nothing there, the page's
- * KEYPLAN image where it isn't the unit's keyplan (the sheet's K) — or that today's page doesn't show (picked from
+ * KEYPLAN images but the unit's keyplan (the sheet's K is the first) — or that today's page doesn't show (picked from
  * another day's sheet: a K tile then, maybe).
  */
 export function curatedPhotos(u, urls, previous, maxPhotos, plan = null) {
@@ -896,7 +899,9 @@ export function curatedPhotos(u, urls, previous, maxPhotos, plan = null) {
   mark(read ? tables : maybe, plan?.tableImage, "the table the plan names (its tableImage)");
   mark(read && plan.tableImage == null ? tables : maybe, plan?.image, "the PAYMENT PLAN image the plan names (its image)");
   for (const url of planImages(u)) mark(maybe, url, "a PAYMENT PLAN image of the page");
-  mark(maybe, sectionImages(u, "KEYPLAN")[0], "the page's KEYPLAN image, which isn't the unit's keyplan (K on the sheet)");
+  sectionImages(u, "KEYPLAN").forEach((url, i) =>
+    mark(maybe, url, i === 0 ? "the page's KEYPLAN image, which isn't the unit's keyplan (K on the sheet)" : "a later KEYPLAN image of the page (maybe a table)"),
+  );
   const onPage = new Set(u.sections.flatMap((s) => s.images).map(absoluteUrl));
   const photos = [];
   const notOnPage = [];
@@ -1057,7 +1062,7 @@ let warnedNoGit = false;
 const warnNoGit = (instead) => {
   if (warnedNoGit) return;
   warnedNoGit = true;
-  console.warn(`sync-distressstock: can't read ${SHIPPED_REF}'s ${rel(MANIFEST_PATH)} from git (run \`git fetch origin\`) — ${instead}`);
+  console.warn(`sync-distressstock: can't read ${SHIPPED_REF}'s ${rel(MANIFEST_PATH)} from git (no git, no origin, or not fetched: \`git fetch origin\`) — ${instead}`);
 };
 
 /**
@@ -1078,7 +1083,7 @@ export async function readBase(dir) {
   } catch (err) {
     if (err.code !== "ENOENT") throw new Error(`${file}: ${err.message}`);
   }
-  if (STOCK_DIR === HERE) warnNoGit(`starting from ${text != null ? file : `${rel(MANIFEST_PATH)} as it is, an earlier build's output included`}`);
+  if (STOCK_DIR === HERE) warnNoGit(`starting from ${text != null ? file : `${rel(MANIFEST_PATH)} as it is, which may hold an earlier build's output`}`);
   return text != null ? parseManifest(text, file) : readManifest();
 }
 
@@ -1101,16 +1106,17 @@ export async function snapshotBase(dir) {
     if (working != null && working !== shipped) console.warn(`sync-distressstock: ${rel(MANIFEST_PATH)} differs from ${SHIPPED_REF}'s — the builds start from ${SHIPPED_REF}'s, what production imported`);
     return;
   }
-  if (STOCK_DIR === HERE) warnNoGit(`keeping ${rel(MANIFEST_PATH)} as it is now in ${path.join(dir, BASE_FILE)}`);
   const file = path.join(dir, BASE_FILE);
   try {
     parseManifest(await readFile(file, "utf8"), file);
-    return; // kept at an earlier fetch
+    if (STOCK_DIR === HERE) warnNoGit(`keeping ${file}, taken at an earlier fetch (a second sync that day needs a new --raw)`);
+    return;
   } catch (err) {
     if (err.code !== "ENOENT") console.warn(`sync-distressstock: ${err.message} — keeping ${rel(MANIFEST_PATH)} there again`);
   }
   if (working == null) return; // no manifest at all yet: every unit is new
   parseManifest(working, rel(MANIFEST_PATH));
+  if (STOCK_DIR === HERE) warnNoGit(`keeping ${rel(MANIFEST_PATH)} as it is now in ${file}`);
   await writeFile(file, working);
 }
 
