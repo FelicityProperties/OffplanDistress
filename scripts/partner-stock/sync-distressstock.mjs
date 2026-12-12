@@ -20,16 +20,18 @@
 //                          contact sheets for the photo curation: for every unit in delta.json's needsPhotos (listed, no
 //                          entry in the photos file) or the refs given, downloads the page's OVERVIEW images (up to 12,
 //                          cached under <dir>/photos/) and writes <dir>/sheets/<ref>.png — thumbnails, each with its
-//                          index — and <dir>/sheets/<ref>.json, the image urls by index.
+//                          index, and the KEYPLAN image last as K (full size in <dir>/sheets/<ref>-keyplan.png) — and
+//                          <dir>/sheets/<ref>.json, the image urls by index.
 //
 // scripts/partner-stock/distressstock-photos.json is the photo order the team curates, so the building leads a unit's
 // gallery (the site's first image is usually a location map):
 //   { "format": "offplandistress-photos/1", "source": "distressstock", "photos": { "<ref>": ["<absolute image url>", …] } }
 // hero first, at most 4 urls; the keyplan is never listed (the build appends it). A listed unit with an entry gets those
-// urls in that order + the page's KEYPLAN image last as its manifest photos; one without keeps the page's first 4
-// OVERVIEW images + keyplan (and its previous list on rebuilds). File names stay with their image — a url the unit
-// already had keeps its name, a new one is <ref>-<8 hex of sha1(url)>.webp — so the import, which keys photos by name,
-// never fetches a picture twice; it then puts the listing's gallery in the manifest's order.
+// urls in that order + the page's KEYPLAN image last as its manifest photos (its PAYMENT PLAN image where the broker
+// swapped the two: keyplanOf); one without keeps the page's first 4 OVERVIEW images + keyplan (and its previous list on
+// rebuilds). File names stay with their image — a url the unit already had keeps its name, a new one is
+// <ref>-<8 hex of sha1(url)>.webp — so the import, which keys photos by name, never fetches a picture twice; it then puts
+// the listing's gallery in the manifest's order.
 //
 // Plain Node 22; sharp (already a dependency) is only used for the PNG copies and the contact sheets. PARTNER_STOCK_DIR
 // names another folder holding the manifest, the plans file and the photos file (the tests work on copies that way).
@@ -533,6 +535,17 @@ export function planProblems(p, unit = null) {
   // A handover our team set from DLD's register in place of the posted one, with the reason.
   if (p.handoverDate != null && !isCalendarDay(p.handoverDate)) probs.push("handoverDate not a calendar day (YYYY-MM-DD)");
   if (p.handoverDate != null && (typeof p.handoverNote !== "string" || !pyStrip(p.handoverNote))) probs.push("handoverDate without a handoverNote saying why");
+  probs.push(...keyplanProblems(p));
+  return probs;
+}
+
+/** What a plan says about the page's KEYPLAN image (tableImage, keyplan: see keyplanOf), as reasons. */
+function keyplanProblems(p) {
+  const probs = [];
+  if (p.tableImage != null && (!isImageUrl(p.tableImage) || p.tableImage === p.image)) {
+    probs.push("tableImage must be the absolute url of the page's KEYPLAN image, the table the figures were read from");
+  }
+  if (Object.hasOwn(p, "keyplan") && p.keyplan !== null) probs.push("keyplan, when given, must be null (no keyplan in the gallery)");
   return probs;
 }
 
@@ -822,11 +835,10 @@ export function buildEntry(u, plan, today, rules) {
   }
   if (ut === "bulk" && !listing.lotUnits) notes.push("Bulk deal: the number of units can't be read from the page; the cost estimates count one transfer until it is known.");
   const over = u.sections.filter((s) => s.heading.toUpperCase().includes("OVERVIE")).flatMap((s) => s.images);
-  // A bulk deal's keyplan is the plan of one of its units (its own size and floors): not a picture of the lot.
-  const keys = ut === "bulk" ? [] : u.sections.filter((s) => s.heading.toUpperCase().includes("KEYPLAN")).flatMap((s) => s.images);
+  const keyplan = keyplanOf(u, plan);
   const photos = [
     ...over.slice(0, 4).map((src, i) => ({ filename: `${ref}-o${i}.webp`, url: absoluteUrl(src) })),
-    ...keys.slice(0, 1).map((src, i) => ({ filename: `${ref}-k${i}.webp`, url: absoluteUrl(src) })),
+    ...(keyplan ? [{ filename: `${ref}-k0.webp`, url: keyplan }] : []),
   ];
   return { entry: { ref, url: u.url, posted: postedDay(u.posted), listing, photos, notes: cut(notes.join(" "), 2000) } };
 }
@@ -836,24 +848,42 @@ const sectionImages = (u, word) => u.sections.filter((s) => s.heading.toUpperCas
 const hash8 = (s) => createHash("sha1").update(s).digest("hex").slice(0, 8);
 
 /**
- * The photos of a unit the team curated: the urls in their order (hero first), then the page's keyplan, at most
- * maxPhotos in all. A file name stays with its image, so the production import (which keys photos by name) never
- * fetches a picture twice: a url the previous entry had keeps its name, whatever it was; a url new to the unit is
- * <ref>-<8 hex of sha1(url)>.webp; the keyplan is <ref>-k0.webp while that name is its own. A curated url that is not on
- * today's page is still used (the site reshuffles galleries) and returned in notOnPage, for the summary.
+ * The keyplan a unit's gallery ends with: the page's KEYPLAN image. A broker can post the two images swapped — the
+ * payment table under KEYPLAN, the unit's plan under PAYMENT PLAN (Sobha Seahaven Tower A, 12 Dec 2026): a plan read from
+ * the KEYPLAN image (tableImage) ends the gallery with its own image, the unit's plan it was read beside, whatever the
+ * page shows until the plan is read again; so a table the page posts under KEYPLAN in the meantime never becomes a
+ * photo, and <ref>-k0.webp stays with its picture. A plan whose image the previous gallery already shows is taken the
+ * same way (it was read so before it lost tableImage; assess flags it). Never the image the plan's figures were read
+ * from (a table posted under both headings); none where the plan says "keyplan": null (a table under each heading). A
+ * bulk deal has none either: its keyplan is the plan of one of its units (another size, other floors).
  */
-export function curatedPhotos(u, urls, previous, maxPhotos) {
+function keyplanOf(u, plan, previous = []) {
+  if (isBulk(u) || plan?.keyplan === null) return null;
+  const swapped = plan?.tableImage != null || (plan != null && previous.some((p) => p?.url === plan.image));
+  const keyplan = swapped ? plan.image : (sectionImages(u, "KEYPLAN")[0] ?? null);
+  return keyplan === (swapped ? plan.tableImage : plan?.image) ? null : keyplan;
+}
+
+/**
+ * The photos of a unit the team curated: the urls in their order (hero first), but for its plan's images (a payment
+ * table is never a photo), then its keyplan (keyplanOf, from the unit's plan), at most maxPhotos in all. A file name
+ * stays with its image, so the production import (which keys photos by name) never fetches a picture twice: a url the
+ * previous entry had keeps its name, whatever it was; a url new to the unit is <ref>-<8 hex of sha1(url)>.webp; the
+ * keyplan is <ref>-k0.webp while that name is its own. A curated url that is not on today's page is still used (the site
+ * reshuffles galleries) and returned in notOnPage, for the summary.
+ */
+export function curatedPhotos(u, urls, previous, maxPhotos, plan = null) {
   const ref = u.ref;
   const before = Array.isArray(previous) ? previous : [];
   const named = new Map(before.map((p) => [p.url, p.filename]));
   const taken = new Set(before.map((p) => p.filename));
-  // A bulk deal's keyplan shows one of its units (another size, other floors), so its gallery has none.
-  const keyplan = isBulk(u) ? null : (sectionImages(u, "KEYPLAN")[0] ?? null);
+  const keyplan = keyplanOf(u, plan, before);
   const onPage = new Set(u.sections.flatMap((s) => s.images).map(absoluteUrl));
   const photos = [];
   const notOnPage = [];
   for (const url of urls) {
     if (url === keyplan) continue; // goes last, wherever the list put it
+    if (plan && (url === plan.image || url === plan.tableImage)) continue;
     photos.push({ filename: named.get(url) ?? `${ref}-${hash8(url)}.webp`, url });
     if (!onPage.has(url)) notOnPage.push(url);
   }
@@ -891,7 +921,8 @@ function entryChanges(before, after) {
  * What today's page means for the manifest, given the plan transcribed for it and the previous entry:
  *   excluded — never listed (retail, outside Dubai);
  *   flag     — the agent has to (re)read the plan image: none transcribed yet (new / not transcribed), the image on
- *              the page is another one (image changed), or the figures don't add up (inconsistent);
+ *              the page is another one (image changed), or the figures don't add up or what the plan says about the
+ *              KEYPLAN image can't be right (inconsistent);
  *   skip     — can't be listed as posted (no plan image, plan marked illegible, no size, …);
  *   ok       — a fresh entry.
  */
@@ -908,7 +939,28 @@ export function assess(u, was, plans, rules, today) {
   if (!image) return { kind: "skip", reason: "no payment-plan image on the page", image };
   const plan = plans[u.ref];
   if (!plan) return { kind: "flag", reason: was ? "not transcribed" : "new", image, images };
-  if (plan.image !== image) return { kind: "flag", reason: "image changed", image, images, detail: `the plans file was read from ${plan.image}` };
+  if (plan.image !== image) {
+    // A plan read from the table under KEYPLAN: where is the table now?
+    const k = plan.tableImage != null ? ` (the unit's plan; its table was ${plan.tableImage}, under KEYPLAN: see K on \`sheet --ref ${u.ref}\`)` : "";
+    return { kind: "flag", reason: "image changed", image, images, detail: `the plans file was read from ${plan.image}${k}` };
+  }
+  // What the plan says about the page's KEYPLAN image decides the gallery's last photo (keyplanOf), so it is checked
+  // first, legible or not: a plan that gets it wrong would end the gallery with a payment table.
+  const keyplanProbs = keyplanProblems(plan);
+  if (keyplanProbs.length) return { kind: "flag", reason: "inconsistent", image, images, detail: keyplanProbs.join("; ") };
+  const keyplan = sectionImages(u, "KEYPLAN")[0] ?? null;
+  // A plan read from the table the page posted under KEYPLAN (tableImage) stands while it is still there.
+  if (plan.tableImage != null && plan.tableImage !== keyplan) {
+    const now = keyplan ? `it is now ${keyplan} (K on \`sheet --ref ${u.ref}\`)` : "the page has none now";
+    return { kind: "flag", reason: "image changed", image, images, detail: `the plans file was read from ${plan.tableImage}, the page's KEYPLAN image then; ${now}` };
+  }
+  // The plan's image among the listing's photos: the unit's plan, which a plan read from the table under KEYPLAN ends
+  // the gallery with. Without tableImage the build can't see the page move that table (keyplanOf keeps the gallery's
+  // keyplan meanwhile), so the plan has to say where it is.
+  if (plan.tableImage == null && plan.keyplan !== null && was?.photos?.some((p) => p?.url === image)) {
+    const detail = `the listing shows the PAYMENT PLAN image ${image} as the unit's plan, so the table is posted under KEYPLAN: keep "tableImage" (the KEYPLAN image's url) while the page is posted so, legible or not`;
+    return { kind: "flag", reason: "inconsistent", image, images, detail };
+  }
   if (plan.legible === false) return { kind: "skip", reason: `plan not legible${plan.notes ? ` — ${plan.notes}` : ""}`, image };
   const problems = planProblems(plan, u);
   if (problems.length) return { kind: "flag", reason: "inconsistent", image, images, detail: problems.join("; ") };
@@ -1269,7 +1321,7 @@ async function cmdBuild(opts) {
   /** A copy of the entry with the team's curated photo order, when it has one (names kept from the previous entry's list). */
   const curate = (entry, u, previous) => {
     if (!photos[u.ref]) return entry;
-    const c = curatedPhotos(u, photos[u.ref], previous, rules.maxPhotos);
+    const c = curatedPhotos(u, photos[u.ref], previous, rules.maxPhotos, plans[u.ref]);
     for (const url of c.notOnPage) s.photos.notOnPage.push({ ref: u.ref, url });
     return { ...entry, photos: c.photos };
   };
@@ -1437,8 +1489,13 @@ async function cmdSheet(opts) {
       continue;
     }
     const images = [...new Set(sectionImages(u, "OVERVIE"))].slice(0, max);
+    // The page's KEYPLAN image comes last, as K (never one to pick: the build adds the keyplan), with a full-size PNG
+    // copy: a broker who swapped it with the payment plan posted the table there (see keyplanOf).
+    const keyplan = sectionImages(u, "KEYPLAN")[0] ?? null;
     const tiles = [];
-    for (const [i, url] of images.entries()) {
+    let shown = 0;
+    for (const [n, url] of [...images, ...(keyplan ? [keyplan] : [])].entries()) {
+      const i = n < images.length ? String(n) : "K";
       // Cached by url: the site reshuffles galleries, so an index would name another picture tomorrow.
       const target = new URL(url);
       const file = path.join(dir, "photos", `${ref}-${hash8(url)}${path.extname(target.pathname) || ".img"}`);
@@ -1465,6 +1522,8 @@ async function cmdSheet(opts) {
             `<text x="21" y="23" font-family="Arial" font-size="18" font-weight="bold" fill="#fff" text-anchor="middle">${i}</text></svg>`,
         );
         tiles.push(await sharp(thumb).composite([{ input: badge, top: 0, left: 0 }]).png().toBuffer());
+        if (i === "K") await sharp(buf).png().toFile(path.join(dir, "sheets", `${ref}-keyplan.png`));
+        else shown++;
       } catch (err) {
         console.warn(`sync-distressstock: ${ref}: image ${i} (${url}) can't be read as a picture: ${err?.message ?? err}`);
       }
@@ -1482,10 +1541,10 @@ async function cmdSheet(opts) {
       ref,
       title: u.title,
       images,
-      keyplan: sectionImages(u, "KEYPLAN")[0] ?? null,
+      keyplan,
       current: (prev.get(ref)?.photos ?? []).map((p) => p.url),
     });
-    console.log(`${png}  (${tiles.length} of ${images.length} images; ${u.title})`);
+    console.log(`${png}  (${shown} of ${images.length} images${tiles.length > shown ? " + the keyplan, K" : ""}; ${u.title})`);
   }
 }
 

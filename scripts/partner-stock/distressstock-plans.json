@@ -1266,6 +1266,125 @@
    "totalCosts": 7962320,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). This is a ready or fully paid unit: payment to seller equals the unit price. 7500000 + 300040 + 4200 + 157500 + 580 = 7962320, which matches both totals."
   },
+  "M3Rc1p": {
+   "image": "https://distressonly.deals/media/units/470/b2e740ce6423.webp",
+   "transcribedAt": "2026-12-12",
+   "legible": true,
+   "unitPrice": 2110000,
+   "paymentToSeller": 991600,
+   "dldFee": 93240,
+   "trusteeFee": 5250,
+   "commission": 44310,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "05-JAN-2027",
+     "dueDate": "2027-01-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-FEB-2027",
+     "dueDate": "2027-02-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-MAR-2027",
+     "dueDate": "2027-03-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-APR-2027",
+     "dueDate": "2027-04-05",
+     "amount": 116500
+    },
+    {
+     "label": "05-MAY-2027",
+     "dueDate": "2027-05-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-JUN-2027",
+     "dueDate": "2027-06-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-JUL-2027",
+     "dueDate": "2027-07-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-AUG-2027",
+     "dueDate": "2027-08-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-SEP-2027",
+     "dueDate": "2027-09-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-OCT-2027",
+     "dueDate": "2027-10-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-NOV-2027",
+     "dueDate": "2027-11-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-DEC-2027",
+     "dueDate": "2027-12-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-JAN-2028",
+     "dueDate": "2028-01-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-FEB-2028",
+     "dueDate": "2028-02-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-MAR-2028",
+     "dueDate": "2028-03-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-APR-2028",
+     "dueDate": "2028-04-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-MAY-2028",
+     "dueDate": "2028-05-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-JUN-2028",
+     "dueDate": "2028-06-05",
+     "amount": 23300
+    },
+    {
+     "label": "05-JUL-2028",
+     "dueDate": "2028-07-05",
+     "amount": 23300
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 582500
+    }
+   ],
+   "totalOnTransfer": 1134400,
+   "totalRemaining": 1118400,
+   "totalCosts": 2252800,
+   "handoverDate": "2028-12-31",
+   "handoverNote": "DLD registers Damac Islands - Fiji 1 and Fiji 2 for completion on 31 Dec 2028, 2% built in Dec 2026; the page says Q2 2028 and the plan's monthly instalments run to 05-Jul-2028.",
+   "notes": "1% a month on the 5th from 05-Jan-2027 to 05-Jul-2028 (23,300 each; 5% on 05-Apr-2027, 116,500) and 25% on handover (582,500) of an original price of 2,330,000 (the DLD line 93,240 is 4% of it + 40; the page's Original Price + DLD 4% 2,423,200 is that price x 1.04; DLD's price list for Damac Islands - Fiji 2 has its 4-bed Type A, 2,208 sq ft, at 2,330,000). DLD's 4-bed sales in Damac Islands - Fiji over the last 12 months: 44, median 2,943,000. All checks pass."
+  },
   "MrEW6c": {
    "image": "https://distressonly.deals/media/units/452/df4a4bb5d00a.webp",
    "transcribedAt": "2026-12-05",
@@ -1491,6 +1610,31 @@
    "totalRemaining": 4361932,
    "totalCosts": 7136786,
    "notes": "Re-posted image: price cut from 6,750,000 (payment to seller 2,388,068 → 2,338,068; commission 141,750 → 140,700); DLD fee and plan unchanged. All checks pass."
+  },
+  "Q0G4YO": {
+   "image": "https://distressonly.deals/media/units/469/06a8ed3fb340.webp",
+   "tableImage": "https://distressonly.deals/media/units/469/a0eb47f0fa55.webp",
+   "transcribedAt": "2026-12-12",
+   "legible": true,
+   "unitPrice": 5250000,
+   "paymentToSeller": 3997255,
+   "dldFee": 250589,
+   "trusteeFee": 5250,
+   "commission": 110250,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 1252745
+    }
+   ],
+   "totalOnTransfer": 4363344,
+   "totalRemaining": 1252745,
+   "totalCosts": 5616089,
+   "handoverDate": "2028-04-30",
+   "handoverNote": "DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027.",
+   "notes": "The page posts this table under KEYPLAN and the unit's floor plan under PAYMENT PLAN (the broker swapped the two images): the figures are read from the KEYPLAN image (tableImage) and the listing's keyplan is the floor plan. 20% on handover (1,252,745) of an original price of 6,263,725 (the DLD line 250,589 is 4% of it + 40; the page's Original Price + DLD 4% 6,514,273 is that price x 1.04, AED 1 under). DLD's 2-bed sales in Sobha Seahaven Tower A over the last 12 months: 5, median 5,681,000 (3,900 per sq ft; this unit 3,603 at its selling price). All checks pass."
   },
   "QIUbNB": {
    "image": "https://distressonly.deals/media/units/432/1c3e95e1da43.webp",
@@ -3209,6 +3353,28 @@
    "totalCosts": 6945694,
    "notes": "All checks pass: 3086557+3441443 = 6528000. The instalments add up to 3441443 (3x688289 + 1376576). Transfer rows add up to 3504251. 3504251+3441443 = 6945694. The handover row prints an expected date, 31-DEC-2028, which I used as its dueDate. The third row prints a single-digit day: '7-FEB-2028'."
   },
+  "k98rk4": {
+   "image": "https://distressonly.deals/media/units/472/1d690785f517.webp",
+   "transcribedAt": "2026-12-12",
+   "legible": true,
+   "unitPrice": 2760000,
+   "paymentToSeller": 1196480,
+   "dldFee": 156392,
+   "trusteeFee": 5250,
+   "commission": 57960,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover (29-MAR-2027)",
+     "dueDate": "2027-03-29",
+     "amount": 1563520
+    }
+   ],
+   "totalOnTransfer": 1416082,
+   "totalRemaining": 1563520,
+   "totalCosts": 2979602,
+   "notes": "40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,577 at its selling price). All checks pass."
+  },
   "kBQp6r": {
    "image": "https://distressonly.deals/media/units/417/ff33079e1923.webp",
    "transcribedAt": "2026-10-27",
@@ -3829,14 +3995,14 @@
    "notes": "2% at 80% construction (39,800), 2% at 90% construction (39,800) and 30% on handover (597,000) of an original price of 1,990,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). Corner unit. DLD's register gives no completion date for Lagoon Views 7 - Tower A (45% built); the page's Jan 2027 stands. All checks pass."
   },
   "sEX15J": {
-   "image": "https://distressonly.deals/media/units/297/5a3397c7e4fc.webp",
-   "transcribedAt": "2026-10-27",
+   "image": "https://distressonly.deals/media/units/297/4e64360faec1.webp",
+   "transcribedAt": "2026-12-12",
    "legible": true,
-   "unitPrice": 1800000,
-   "paymentToSeller": 454799,
+   "unitPrice": 1850000,
+   "paymentToSeller": 504799,
    "dldFee": 84040,
    "trusteeFee": 5250,
-   "commission": 37800,
+   "commission": 38850,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -3850,10 +4016,10 @@
      "amount": 1241724
     }
    ],
-   "totalOnTransfer": 581889,
+   "totalOnTransfer": 632939,
    "totalRemaining": 1345201,
-   "totalCosts": 1927090,
-   "notes": "The first instalment is a construction milestone ('70% Construction') and has no date. 454799+1345201=1800000; instalments sum to 1345201; transfer lines sum to 581889; total 1927090. All checks pass. The DLD fee of 84040 is 4% of 2,100,000 plus 40, so the original price (OP) is above the unit price shown. No OP row is printed."
+   "totalCosts": 1978140,
+   "notes": "Re-posted by 12 Dec 2026 with the price raised from 1,800,000 to 1,850,000: the payment to the seller rises by the same 50,000 (454,799 to 504,799) and the commission with the price; the plan is unchanged. The first instalment is a construction milestone ('70% Construction') and has no date. The DLD fee of 84,040 is 4% of 2,100,000 + 40 and the page's Original Price + DLD 4% 2,184,000 is 2,100,000 x 1.04, so the original price is 2,100,000. All checks pass."
   },
   "sQ482C": {
    "image": "https://distressonly.deals/media/units/430/afd585bbf68a.webp",
