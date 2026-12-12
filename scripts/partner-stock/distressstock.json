@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-10T01:53:03Z",
+ "generatedAt": "2026-12-12T01:49:34Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1533,7 +1533,8 @@
      "url": "https://distressonly.deals/media/units/464/8ac8120f10cc.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 4-BR IN SUN CITY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price raised from 2,050,000 to 2,100,000 (payment to seller 821,340 → 871,340; commission 43,050 → 44,100); the DLD fee and the instalments are unchanged, the 07-DEC-2026 instalment (26,710) still listed. 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass. Source: original price + DLD 4% = AED 2,777,840; selling price AED 2,100,000. 1 instalment(s) in the posted plan fall before today (07-DEC-2026): confirm whether they were paid."
+   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 4-BR IN SUN CITY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price raised from 2,050,000 to 2,100,000 (payment to seller 821,340 → 871,340; commission 43,050 → 44,100); the DLD fee and the instalments are unchanged, the 07-DEC-2026 instalment (26,710) still listed. 1% a month (26,710) from 07-DEC-2026 to 07-DEC-2027 with 5% (133,550) in Jan and Jul 2027, then 25% on handover (667,750): shares of an original price of 2,671,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly). DLD's register has no profile for DAMAC Sun City; the page's Q2 2028 stands. All checks pass. Source: original price + DLD 4% = AED 2,777,840; selling price AED 2,100,000. 1 instalment(s) in the posted plan fall before today (07-DEC-2026): confirm whether they were paid.",
+   "removed": "2026-12-12"
   },
   {
    "ref": "Ae6JiO",
@@ -2435,6 +2436,155 @@
    "notes": "Posted on DistressStock April 18, 2026: HOT LOT: 2-BR IN FIVE LUXE. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
   },
   {
+   "ref": "M3Rc1p",
+   "url": "https://distressonly.deals/u/M3Rc1p",
+   "posted": "2026-12-10",
+   "listing": {
+    "projectName": "Fiji",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "DAMAC Islands",
+    "unitType": "townhouse",
+    "sizeSqft": 2208,
+    "floor": "G+1",
+    "view": null,
+    "originalPrice": 2330000,
+    "amountPaid": 1211600,
+    "askingPrice": 991600,
+    "handoverDate": "2028-12-31",
+    "nextInstalmentDate": "2027-01-05",
+    "nextInstalmentAmount": 23300,
+    "paymentPlan": [
+     {
+      "label": "05-JAN-2027",
+      "dueDate": "2027-01-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-FEB-2027",
+      "dueDate": "2027-02-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-MAR-2027",
+      "dueDate": "2027-03-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-APR-2027",
+      "dueDate": "2027-04-05",
+      "amount": 116500
+     },
+     {
+      "label": "05-MAY-2027",
+      "dueDate": "2027-05-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-JUN-2027",
+      "dueDate": "2027-06-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-JUL-2027",
+      "dueDate": "2027-07-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-AUG-2027",
+      "dueDate": "2027-08-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-SEP-2027",
+      "dueDate": "2027-09-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-OCT-2027",
+      "dueDate": "2027-10-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-NOV-2027",
+      "dueDate": "2027-11-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-DEC-2027",
+      "dueDate": "2027-12-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-JAN-2028",
+      "dueDate": "2028-01-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-FEB-2028",
+      "dueDate": "2028-02-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-MAR-2028",
+      "dueDate": "2028-03-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-APR-2028",
+      "dueDate": "2028-04-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-MAY-2028",
+      "dueDate": "2028-05-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-JUN-2028",
+      "dueDate": "2028-06-05",
+      "amount": 23300
+     },
+     {
+      "label": "05-JUL-2028",
+      "dueDate": "2028-07-05",
+      "amount": 23300
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 582500
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony, Parking. Plot: 1,550 sq.ft. Built-up area: 2,208 sq.ft."
+   },
+   "photos": [
+    {
+     "filename": "M3Rc1p-f7418d68.webp",
+     "url": "https://distressonly.deals/media/units/470/f5870895bb8b.webp"
+    },
+    {
+     "filename": "M3Rc1p-e73ac4eb.webp",
+     "url": "https://distressonly.deals/media/units/470/c15b414f2576.webp"
+    },
+    {
+     "filename": "M3Rc1p-5cd13208.webp",
+     "url": "https://distressonly.deals/media/units/470/5cc3b84638b4.webp"
+    },
+    {
+     "filename": "M3Rc1p-60163a41.webp",
+     "url": "https://distressonly.deals/media/units/470/f39eb253cdaf.webp"
+    },
+    {
+     "filename": "M3Rc1p-k0.webp",
+     "url": "https://distressonly.deals/media/units/470/dfa3ac7cc122.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 4-BR IN FIJI. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 1% a month on the 5th from 05-Jan-2027 to 05-Jul-2028 (23,300 each; 5% on 05-Apr-2027, 116,500) and 25% on handover (582,500) of an original price of 2,330,000 (the DLD line 93,240 is 4% of it + 40; the page's Original Price + DLD 4% 2,423,200 is that price x 1.04; DLD's price list for Damac Islands - Fiji 2 has its 4-bed Type A, 2,208 sq ft, at 2,330,000). DLD's 4-bed sales in Damac Islands - Fiji over the last 12 months: 44, median 2,943,000. All checks pass. Source: original price + DLD 4% = AED 2,423,200; selling price AED 2,110,000. Handover: the page says Q2 2028; the listing shows 2028-12-31 (DLD registers Damac Islands - Fiji 1 and Fiji 2 for completion on 31 Dec 2028, 2% built in Dec 2026; the page says Q2 2028 and the plan's monthly instalments run to 05-Jul-2028.)."
+  },
+  {
    "ref": "MrEW6c",
    "url": "https://distressonly.deals/u/MrEW6c",
    "posted": "2026-11-23",
@@ -2883,6 +3033,60 @@
     }
    ],
    "notes": "Posted on DistressStock June 26, 2026: DISTRESS DEAL: 4-BR IN FARM GROVE 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 6,750,000 (payment to seller 2,388,068 → 2,338,068; commission 141,750 → 140,700); DLD fee and plan unchanged. All checks pass. Source: original price + DLD 4% = AED 7,560,684; selling price AED 6,700,000."
+  },
+  {
+   "ref": "Q0G4YO",
+   "url": "https://distressonly.deals/u/Q0G4YO",
+   "posted": "2026-12-10",
+   "listing": {
+    "projectName": "Sobha Seahaven - Tower A",
+    "developer": "Sobha",
+    "developerOther": null,
+    "community": "Emaar Beachfront",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1457,
+    "floor": "27-32",
+    "view": "Full Sea",
+    "originalPrice": 6263725,
+    "amountPaid": 5010980,
+    "askingPrice": 3997255,
+    "handoverDate": "2028-04-30",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 1252745
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "Q0G4YO-6be907f4.webp",
+     "url": "https://distressonly.deals/media/units/469/a1dd9578f8a2.webp"
+    },
+    {
+     "filename": "Q0G4YO-77cdb5b8.webp",
+     "url": "https://distressonly.deals/media/units/469/8472ede12960.webp"
+    },
+    {
+     "filename": "Q0G4YO-0c6e61da.webp",
+     "url": "https://distressonly.deals/media/units/469/7b16c0b3773c.webp"
+    },
+    {
+     "filename": "Q0G4YO-edaca5cb.webp",
+     "url": "https://distressonly.deals/media/units/469/5ad91b904b2b.webp"
+    },
+    {
+     "filename": "Q0G4YO-k0.webp",
+     "url": "https://distressonly.deals/media/units/469/06a8ed3fb340.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 2-BR IN SOBHA SEAHAVEN - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The page posts this table under KEYPLAN and the unit's floor plan under PAYMENT PLAN (the broker swapped the two images): the figures are read from the KEYPLAN image (tableImage) and the listing's keyplan is the floor plan. 20% on handover (1,252,745) of an original price of 6,263,725 (the DLD line 250,589 is 4% of it + 40; the page's Original Price + DLD 4% 6,514,273 is that price x 1.04, AED 1 under). DLD's 2-bed sales in Sobha Seahaven Tower A over the last 12 months: 5, median 5,681,000 (3,900 per sq ft; this unit 3,603 at its selling price). All checks pass. Source: original price + DLD 4% = AED 6,514,273; selling price AED 5,250,000. Handover: the page says Q4 2027; the listing shows 2028-04-30 (DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027.)."
   },
   {
    "ref": "QIUbNB",
@@ -6081,6 +6285,60 @@
    "notes": "Posted on DistressStock September 08, 2026: DISTRESS DEAL: 4-BR+MAID'S IN FARM GROVE 1. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 7,158,204; selling price AED 6,528,000."
   },
   {
+   "ref": "k98rk4",
+   "url": "https://distressonly.deals/u/k98rk4",
+   "posted": "2026-12-10",
+   "listing": {
+    "projectName": "Palm Beach - Tower 3",
+    "developer": "Nakheel",
+    "developerOther": null,
+    "community": "Palm Jumeirah",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 1071,
+    "floor": "28-35",
+    "view": "Burj Al Arab",
+    "originalPrice": 3908800,
+    "amountPaid": 2345280,
+    "askingPrice": 1196480,
+    "handoverDate": "2027-03-31",
+    "nextInstalmentDate": "2027-03-29",
+    "nextInstalmentAmount": 1563520,
+    "paymentPlan": [
+     {
+      "label": "On Handover (29-MAR-2027)",
+      "dueDate": "2027-03-29",
+      "amount": 1563520
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "k98rk4-ce95e074.webp",
+     "url": "https://distressonly.deals/media/units/472/9fe8ba9c329d.webp"
+    },
+    {
+     "filename": "k98rk4-4e245185.webp",
+     "url": "https://distressonly.deals/media/units/472/55d2d0cf4898.webp"
+    },
+    {
+     "filename": "k98rk4-da282a51.webp",
+     "url": "https://distressonly.deals/media/units/472/caa51a0d9ee1.webp"
+    },
+    {
+     "filename": "k98rk4-8a87df58.webp",
+     "url": "https://distressonly.deals/media/units/472/726e26c244b4.webp"
+    },
+    {
+     "filename": "k98rk4-k0.webp",
+     "url": "https://distressonly.deals/media/units/472/7502040f9b09.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,577 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,760,000."
+  },
+  {
    "ref": "kBQp6r",
    "url": "https://distressonly.deals/u/kBQp6r",
    "posted": "2026-10-22",
@@ -7110,7 +7368,7 @@
     "view": "Amenities, Business Bay Park",
     "originalPrice": 2100000,
     "amountPaid": 754799,
-    "askingPrice": 454799,
+    "askingPrice": 504799,
     "handoverDate": "2027-03-31",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
@@ -7151,7 +7409,7 @@
      "url": "https://distressonly.deals/media/units/297/055842899b02.webp"
     }
    ],
-   "notes": "Posted on DistressStock July 16, 2026: DISTRESS DEAL: 2-BR IN ONDA. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The first instalment is a construction milestone ('70% Construction') and has no date. 454799+1345201=1800000; instalments sum to 1345201; transfer lines sum to 581889; total 1927090. All checks pass. The DLD fee of 84040 is 4% of 2,100,000 plus 40, so the original price (OP) is above the unit price shown. No OP row is printed. Source: original price + DLD 4% = AED 2,184,000; selling price AED 1,800,000."
+   "notes": "Posted on DistressStock July 16, 2026: DISTRESS DEAL: 2-BR IN ONDA. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted by 12 Dec 2026 with the price raised from 1,800,000 to 1,850,000: the payment to the seller rises by the same 50,000 (454,799 to 504,799) and the commission with the price; the plan is unchanged. The first instalment is a construction milestone ('70% Construction') and has no date. The DLD fee of 84,040 is 4% of 2,100,000 + 40 and the page's Original Price + DLD 4% 2,184,000 is 2,100,000 x 1.04, so the original price is 2,100,000. All checks pass. Source: original price + DLD 4% = AED 2,184,000; selling price AED 1,850,000."
   },
   {
    "ref": "sQ482C",

@@ -80,6 +80,14 @@ several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists the
 - Can't read it (blurred, cropped, not a plan): `"legible": false`, `"notes": "why"`, the figures `null`. The unit is
   then **skipped** — left out if new, the previous entry kept if listed — say so in the report so the user can ask the
   broker for the figures.
+- A floor plan where the table should be: brokers sometimes post the two images swapped, the unit's plan under PAYMENT
+  PLAN and the table under KEYPLAN (Sobha Seahaven Tower A, 12 Dec 2026). Look at the keyplan before calling the plan
+  illegible: `sheet --raw $RAW --ref <ref>` puts it last on the contact sheet, as K, with a full-size copy in
+  `$RAW/sheets/<ref>-keyplan.png`. Read the table from there, keep `image` as the delta entry gives it, add
+  `"tableImage": "<the KEYPLAN image's url>"` (the sheet's `.json` names it as `keyplan`) and say so in `notes`. While the
+  page keeps the table there, the build ends the gallery with the PAYMENT PLAN image instead, so the table never becomes
+  a photo; once the page moves it, the plan is flagged `image changed`: read it afresh (without `tableImage` when the
+  table is back under PAYMENT PLAN).
 - Original (SPA) price, paid and asking are derived by the build: SPA price = (dldFee − 40) / 4% (the DLD line is 4% of
   the original price + 40), else the page's "Original Price + DLD 4%" ÷ 1.04. Both lines are rounded to the dirham
   (÷ 0.04 turns that into up to AED 50), so the build also tries the prices the page's line can stand for (OP × 1.04,
@@ -110,8 +118,9 @@ node scripts/partner-stock/sync-distressstock.mjs sheet --raw $RAW --ref <ref>  
 ```
 
 downloads the page's OVERVIEW images (up to 12, cached under `$RAW/photos/`) and writes `$RAW/sheets/<ref>.png` — the
-thumbnails, each with its index — and `$RAW/sheets/<ref>.json`, the image urls by index (plus the unit's current
-manifest photos). View the PNG with your image reader and pick, by index, the **building exterior as the hero** (never
+thumbnails, each with its index, and the page's KEYPLAN image last, as K (never pick it: the build adds the keyplan) —
+and `$RAW/sheets/<ref>.json`, the image urls by index (plus the keyplan's and the unit's current manifest photos).
+View the PNG with your image reader and pick, by index, the **building exterior as the hero** (never
 a map, a logo, a floor plan, a text slide or a payment table), then up to 3 more — an amenity or an interior, then the
 map last if you include it at all. Write their urls in that order under `photos["<ref>"]` (refs sorted) and run the
 build again. The build keeps each picture's file name (a url the unit already had keeps its name; a new one is
