@@ -20,28 +20,43 @@ Nothing you do here makes a unit public: the owner alone presses "Publish all N 
 
 ```
 git fetch origin || exit 1
-B=sync/distressstock-$(date +%F); n=1
-while git rev-parse -q --verify refs/heads/$B >/dev/null || git rev-parse -q --verify refs/remotes/origin/$B >/dev/null
-do n=$((n+1)); B=sync/distressstock-$(date +%F)-$n; done
-git switch --no-track -c $B origin/main
+B=$(gh api "repos/FelicityProperties/OffplanDistress/pulls?state=open&per_page=100" --jq '[.[] | select(.head.repo.full_name
+  == "FelicityProperties/OffplanDistress" and (.head.ref | startswith("sync/distressstock-")))][0].head.ref // empty') || exit 1
+n=0
+while [ -z "$B" ]; do
+  n=$((n+1)); X=sync/distressstock-$(date +%F); [ $n = 1 ] || X=$X-$n
+  if git rev-parse -q --verify refs/heads/$X >/dev/null || git rev-parse -q --verify refs/remotes/origin/$X >/dev/null; then
+    P=$(gh api "repos/FelicityProperties/OffplanDistress/pulls?state=all&head=FelicityProperties:$X" --jq length) || exit 1
+    [ "$P" = 0 ] && B=$X
+  else git switch --no-track -c $X origin/main || exit 1; break
+  fi
+done
+if [ -n "$B" ]; then
+  git switch $B || exit 1
+  if git rev-parse -q --verify refs/remotes/origin/$B >/dev/null; then git merge --no-edit origin/$B || exit 1; fi
+  git merge --no-edit origin/main || exit 1
+fi
+gh api "repos/FelicityProperties/OffplanDistress/pulls?state=open&head=FelicityProperties:$(git branch --show-current)" \
+  --jq '.[] | "continuing PR #\(.number)"' || exit 1
 RAW=<scratch dir>/dod-$(date +%F)
 DISTRESSSTOCK_PASSWORD=… node scripts/partner-stock/sync-distressstock.mjs fetch --raw $RAW
 ```
 
-The sync works on a branch fresh from `main` (`-2`, `-3`… after the day's earlier sync was merged); step 6 ships it.
-A failed `git fetch origin` stops the block: retry once, then report it (a branch or a build from stale refs would redo
-what production already has). A sync not shipped yet comes first: when `gh api
-"repos/FelicityProperties/OffplanDistress/pulls?state=open&per_page=100" --jq '.[] | select(.head.ref |
-startswith("sync/distressstock-")) | "\(.number) \(.head.ref)"'` lists one (a sync you are resuming, or an earlier one
-left open), continue on its branch instead of the block's git lines — `git fetch origin || exit 1`, `git switch <its
-branch>`, `git merge origin/main` (a conflict in `distressstock.json`: take origin/main's, the build rewrites it) —
-then the `RAW=` and `fetch` lines and steps 2–6 there: its plans and photos come along, and its PR ships both (several
-open: the newest; name the others in the report). `fetch` logs in, saves the index and every unit page under `$RAW`, parses them
+The sync works on one branch, fresh from `main`, and step 6 ships it. A sync not shipped yet comes first: the block
+continues the newest open sync PR's branch (a sync you are resuming, or one left open), else a day's branch, here or on
+GitHub, that has no PR yet (a session cut off after its commit or its push); a merged or closed one moves the new branch
+to `-2`, `-3`…. A continued branch takes in its GitHub copy and `origin/main`, so its plans and photos come along and
+its PR ships both. Such a merge can conflict: in the three data files take origin/main's whole file (`git checkout
+origin/main -- <file>`; the delta asks again for whatever that drops), `git commit --no-edit` and run the block again;
+anywhere else, `git merge --abort` and report. Uncommitted work in its way (a session resumed after a cut): commit it
+first. A failed `git fetch` or `gh api` stops the block: retry once, then report it (a branch from stale refs would redo
+what production already has); the block is safe to run again. The `continuing PR #n` line names the branch's open PR
+(step 6.2). `fetch` logs in, saves the index and every unit page under `$RAW`, parses them
 into `$RAW/units.json`, saves each payment-plan image as `$RAW/plans/<ref>.webp` with a PNG copy
 `$RAW/plans/<ref>.png`, writes `$RAW/delta.json` and prints its summary (new / removed / back / changed / need a plan
 read / excluded). The delta and every build start from the manifest production imported: `origin/main`'s, read from
 git each time — never the working copy, which may hold an earlier build's output, nor a sync commit not merged yet;
-after a merge, start again at step 1 (a new branch). About 170 polite requests, under a minute. It handles an HTTPS
+after a merge, start again at step 1 (it makes a new branch). About 170 polite requests, under a minute. It handles an HTTPS
 proxy by itself. `node … diff --raw $RAW` prints the summary again; `node … delta --raw $RAW` recomputes it after you
 edit the plans file (no network).
 
@@ -193,7 +208,7 @@ posted as its handover date, so the site shows it as ready.
 
 ## 5. Review
 
-`git diff --stat scripts/partner-stock/` — only `distressstock.json`, `distressstock-plans.json` and
+`git diff --stat origin/main -- scripts/partner-stock/` — only `distressstock.json`, `distressstock-plans.json` and
 `distressstock-photos.json` may change (and `sync-distressstock.mjs` when step 4 had you map an area), and the diff
 should be about as big as the summary says (a new unit ≈ 100
 lines; a removed one adds one `"removed"` line; a unit back on the site loses it; a curated unit changes its `photos`
@@ -207,22 +222,26 @@ already listed)" in one line.
 ## 6. Ship
 
 1. On the branch from step 1 (built elsewhere: `git stash`, step 1's git lines, `git stash pop`, then build and review
-   again; a pop that conflicts means that checkout was behind production: `git checkout origin/main --
-   scripts/partner-stock/` and redo steps 2–5, your entries in `git stash show -p`), `git add scripts/partner-stock/`
-   and commit: `DistressStock sync YYYY-MM-DD: N new, M removed, K updated` (counts from the build summary).
-2. Push it (`git push -u origin HEAD`, never to `main`) and open a PR to `main` (`gh api -X POST
-   repos/FelicityProperties/OffplanDistress/pulls -f title=… -f head="$(git branch --show-current)" -f base=main -F
-   body=@<file>`, or the GitHub MCP tools where the session has them), the summary in the body (titles of the new /
-   removed / updated units, what was skipped and why). On a sync PR you continued (step 1), the push updates it: give
-   it today's title and both summaries (`gh api -X PATCH repos/FelicityProperties/OffplanDistress/pulls/<n> -f title=…
-   -F body=@<file>`); with nothing new to commit, go on to 3.
+   again; a pop that conflicts means that checkout was behind production: `git checkout HEAD -- scripts/partner-stock/`,
+   `node … delta --raw $RAW`, and redo steps 2–5 for what it lists — take from `git stash show -p` only an entry it
+   still asks for), `git add scripts/partner-stock/` and commit: `DistressStock sync YYYY-MM-DD: N new, M removed, K
+   updated` (counts from the build summary).
+2. Push it (`git push -u origin HEAD`, never to `main`; with nothing new to commit, push all the same, for step 1's
+   merges). When the branch has an open PR (step 1's `continuing PR #n`), the push updates it: give it today's title
+   and both summaries (`gh api -X PATCH repos/FelicityProperties/OffplanDistress/pulls/<n> -f title=… -F
+   body=@<file>`). Otherwise open a PR to `main` (`gh api -X POST repos/FelicityProperties/OffplanDistress/pulls -f
+   title=… -f head="$(git branch --show-current)" -f base=main -F body=@<file>`, or the GitHub MCP tools where the
+   session has them), the summary in the body (titles of the new / removed / updated units, what was skipped and why).
 3. Wait for the Vercel check on the PR to succeed: schedule a wake-up (a `send_later` / scheduled task in 5–10
-   minutes, not a sleep loop), then read the head commit's status, context `Vercel`
-   (`gh api repos/FelicityProperties/OffplanDistress/commits/<sha>/status`); repeat until it passed. A failed check:
-   read the logs, fix only if it's the sync's own files, else report.
-4. Merge the PR, squash (`gh api -X PUT repos/FelicityProperties/OffplanDistress/pulls/<n>/merge -f merge_method=squash
-   -f sha=<head sha>`). If no GitHub tool works in your session, push the branch anyway and report its name with the
-   summary, so the owner can open and merge the PR; never push the sync straight to `main`.
+   minutes, not a sleep loop), then read the status of the commit you pushed, context `Vercel` (`gh api
+   repos/FelicityProperties/OffplanDistress/commits/$(git rev-parse HEAD)/status`); repeat until it passed. A failed
+   check: read the logs, fix only if it's the sync's own files, else report.
+4. Merge the PR, squash, at the commit you pushed (`gh api -X PUT repos/FelicityProperties/OffplanDistress/pulls/<n>/merge
+   -f merge_method=squash -f sha="$(git rev-parse HEAD)"`; a 409 means the branch moved on GitHub: report it). Then
+   close any other open sync PR — what it held is in this one or out of date (`gh api -X PATCH
+   repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`) — and name it in the report. If no GitHub tool
+   works in your session, push the branch anyway and report its name with the summary, so the owner can open and merge
+   the PR; never push the sync straight to `main`.
 5. Report to the user in 5 lines: the counts (new / removed / updated / skipped); the new and removed units by title;
    when N > 0: "press Publish all N on Felicity's permits at https://offplandistress.vercel.app/admin?tab=imported";
    anything skipped (illegible plans, excluded units, an area not known to be in Dubai) and why; anything the valves
