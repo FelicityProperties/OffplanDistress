@@ -15,13 +15,20 @@ into `scripts/partner-stock/distressstock-photos.json` (step 3) — the two part
 Ground rules: the repo is public — never commit the password, `cookies.txt`, the saved HTML pages or the images.
 `DISTRESSSTOCK_PASSWORD` comes from the environment's secrets (or the user); never write it into a file or the report.
 Nothing you do here makes a unit public: the owner alone presses "Publish all N on Felicity's permits".
+The sync's files are `distressstock.json`, `distressstock-plans.json` and `distressstock-photos.json` in
+`scripts/partner-stock/` (pathspec `'scripts/partner-stock/distressstock*.json'`), and `sync-distressstock.mjs` there
+only for an area mapping (step 4). A sync commits nothing else: `direct.json`, `direct-photos/` and any other file are
+someone else's work, left as they are.
 
 ## 1. Fetch
 
 ```
 git fetch --prune origin || exit 1
-PRS=$(gh api --paginate "repos/FelicityProperties/OffplanDistress/pulls?state=all&per_page=100" --jq '.[] | select(
-  .head.repo.full_name == "FelicityProperties/OffplanDistress") | "\(.head.ref) \(.state) \(.base.ref) #\(.number)"') || exit 1
+[ "$(git rev-parse --is-shallow-repository)" = false ] || git fetch --unshallow origin || exit 1
+PRS=; p=0
+while p=$((p+1)); L=$(gh api "repos/FelicityProperties/OffplanDistress/pulls?state=all&per_page=100&page=$p" --jq '.[] |
+  "\(.head.repo.full_name) \(.head.ref) \(.state) \(.base.ref) #\(.number)"') || exit 1; [ -n "$L" ]; do PRS+="$L"$'\n'; done
+PRS=$(echo "$PRS" | sed -n 's#^FelicityProperties/OffplanDistress ##p')
 D='sync/distressstock-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?'
 B=$(echo "$PRS" | grep -E -m1 "^$D open main " | cut -d' ' -f1)
 [ -n "$B" ] || for X in $(git for-each-ref --format='%(refname:lstrip=-2)' refs/heads/sync/ refs/remotes/origin/sync/ |
@@ -58,10 +65,11 @@ Such a merge can conflict:
   repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`, named in the report) and run the block again;
   else report it.
 
-Uncommitted changes in its way (a session resumed after a cut): commit the sync's own (`git commit -m … --
-scripts/partner-stock/`), stash anything else (`git stash push -- <file>`), and run the block again. A failed `git
-fetch` or `gh api`, or no `gh` at all, stops the block: retry once, then report it (a branch from stale refs would redo
-what production already has). The block is safe to run again.
+Uncommitted changes in its way: the sync's files on a sync branch (a session resumed after a cut) are committed as in
+6.1, on any other branch carried over as in 6.1 ("built elsewhere"); anything else is stashed (`git stash push -u --
+<file>`; it stays in `git stash list`, named in the report). Then run the block again. A failed `git fetch` or `gh
+api`, or no `gh` at all, stops the block: retry once, then report it (a branch from stale refs would redo what
+production already has). The block is safe to run again.
 
 `fetch` logs in, saves the index and every unit page under `$RAW`, parses them
 into `$RAW/units.json`, saves each payment-plan image as `$RAW/plans/<ref>.webp` with a PNG copy
@@ -220,31 +228,35 @@ posted as its handover date, so the site shows it as ready.
 
 ## 5. Review
 
-`git diff --stat origin/main -- scripts/partner-stock/` — only `distressstock.json`, `distressstock-plans.json` and
-`distressstock-photos.json` may change (and `sync-distressstock.mjs` when step 4 had you map an area), and the diff
-should be about as big as the summary says (a new unit ≈ 100
+`git diff --stat origin/main -- scripts/partner-stock/` and `git status --short -- scripts/partner-stock/`: only the
+sync's files may change (`sync-distressstock.mjs` only when step 4 had you map an area). Anything else there
+(`direct.json`, `direct-photos/`, a file git doesn't track) is someone else's work: leave it uncommitted and name it in
+the report. The diff should be about as big as the summary says (a new unit ≈ 100
 lines; a removed one adds one `"removed"` line; a unit back on the site loses it; a curated unit changes its `photos`
 list). `git status` must show nothing from `$RAW`. Spot-check one new unit against its page.
 
-**A day with no changes** (the build printed `unchanged` and `git diff --stat origin/main -- scripts/partner-stock/`
-shows nothing): there is nothing to ship. Skip step 6, leave the sync branch (`B=$(git branch --show-current); git
-checkout - && git branch -D $B`), and report "DistressStock sync YYYY-MM-DD: no changes (N units on the site, all
-already listed)" in one line. When step 1 continued a PR (`continuing …, PR #n`), close it first (`gh api -X PATCH
-repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`: what it held is on `main` already) and name it in
-that line.
+**A day with no changes** (the build printed `unchanged` and `git diff --stat origin/main --
+'scripts/partner-stock/distressstock*.json'` shows nothing): there is nothing to ship. Skip step 6, leave the sync
+branch (`B=$(git branch --show-current); git checkout - && git branch -D $B`), and report "DistressStock sync
+YYYY-MM-DD: no changes (N units on the site, all already listed)" in one line. When step 1 continued a PR (`continuing
+…, PR #n`), close it first (`gh api -X PATCH repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`: what
+it held is on `main` already) and name it in that line.
 
 ## 6. Ship
 
-1. On the branch from step 1, commit the sync's files only: `git add scripts/partner-stock/ && git commit -m
-   "DistressStock sync YYYY-MM-DD: N new, M removed, K updated" -- scripts/partner-stock/` (counts from the build
-   summary; other uncommitted files stay out). Built elsewhere: `git stash push -- scripts/partner-stock/`, step 1's
-   block without its last two lines, `git stash pop`, then build and review again. A pop that conflicts (the continued
-   branch's own entries, or a checkout behind production): `git checkout HEAD -- scripts/partner-stock/`, `node … delta
-   --raw $RAW`, and redo steps 2–5 for what it lists — take from `git stash show -p` only an entry it still asks for.
+1. On the branch from step 1, commit the sync's files only: `git add 'scripts/partner-stock/distressstock*.json' &&
+   git commit -m "DistressStock sync YYYY-MM-DD: N new, M removed, K updated" --
+   'scripts/partner-stock/distressstock*.json'` (counts from the build summary; with an area mapped in step 4, add
+   `scripts/partner-stock/sync-distressstock.mjs` to both; nothing else). Built elsewhere: `git stash push -m dod-sync
+   -- 'scripts/partner-stock/distressstock*.json'` (the script too, as above), step 1's block without its last two
+   lines, `git stash pop "$(git stash list --format=%gd --grep=dod-sync | head -1)"`, then build and review again. A
+   pop that conflicts (the continued branch's own entries, or a checkout behind production): `git checkout HEAD --
+   'scripts/partner-stock/distressstock*.json'`, `node … delta --raw $RAW`, and redo steps 2–5 for what it lists —
+   take from `git stash show -p <that entry>` only an entry it still asks for — then `git stash drop <that entry>`.
 2. Push it (`git push -u origin HEAD`, never to `main`; with nothing new to commit, push all the same, for step 1's
    merges). A rejected push (the branch moved on GitHub): run step 1's block without its last two lines (it takes in
-   the GitHub copy), build again and push; never force. When the branch has an open PR (step 1's `continuing …, PR
-   #n`), the push updates it: give it today's title and both summaries (`gh api -X PATCH
+   the GitHub copy), build again, review (step 5), commit (as in 1) and push; never force. When the branch has an open
+   PR (step 1's `continuing …, PR #n`), the push updates it: give it today's title and both summaries (`gh api -X PATCH
    repos/FelicityProperties/OffplanDistress/pulls/<n> -f title=… -F body=@<file>`). Otherwise open a PR to `main` (`gh
    api -X POST repos/FelicityProperties/OffplanDistress/pulls -f title=… -f head="$(git branch --show-current)" -f
    base=main -F body=@<file>`), the summary in the body (titles of the new / removed / updated units, what was skipped
@@ -253,12 +265,17 @@ that line.
    minutes, not a sleep loop), then read the status of the commit you pushed, context `Vercel` (`gh api
    repos/FelicityProperties/OffplanDistress/commits/$(git rev-parse HEAD)/status`); repeat until it passed. A failed
    check: read the logs; when it's the sync's own files, fix them, commit (as in 1), push and wait again; else report.
-4. Merge. First, `git diff --name-only origin/main...HEAD` must list only files under `scripts/partner-stock/`; anything
-   else: stop and report. Then squash-merge the PR at the commit you pushed (`gh api -X PUT
+4. Merge. First, `git status --short -- 'scripts/partner-stock/distressstock*.json'` must show nothing (a build left
+   uncommitted: commit it as in 1, push and go back to 3), and `git diff --name-only origin/main...HEAD` must list only
+   the sync's files (the script only for an area a sync mapped, step 4). Anything else there is someone's commit on the
+   PR's branch: close the PR (`gh api -X PATCH repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`) and
+   name it and those files in the report; the branch stays on GitHub for whoever added them, and the next run starts a
+   new one from `main`. Then squash-merge the PR at the commit you pushed (`gh api -X PUT
    repos/FelicityProperties/OffplanDistress/pulls/<n>/merge -f merge_method=squash -f sha="$(git rev-parse HEAD)"`).
    A 409 means the PR's head isn't that commit: when `git status -sb` shows yours ahead, push it and go back to 3;
-   else the branch moved on GitHub: report it. Then close any other open sync PR — what it held is in this one or out
-   of date — and name it in the report: list them with `gh api --paginate
+   else the branch moved on GitHub: do as for a rejected push (2) and go back to 3. A 405 (not mergeable, e.g. `main`
+   moved): the same, once; a second 405: report it. Then close any other open sync PR — what it held is in this one or
+   out of date — and name it in the report: list them with `gh api
    "repos/FelicityProperties/OffplanDistress/pulls?state=open&per_page=100" --jq '.[] | select(.head.repo.full_name ==
    "FelicityProperties/OffplanDistress" and .base.ref == "main" and (.head.ref |
    test("^sync/distressstock-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?$"))) | .number'`, then `gh api -X PATCH
