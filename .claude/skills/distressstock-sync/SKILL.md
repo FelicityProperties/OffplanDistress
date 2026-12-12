@@ -22,9 +22,18 @@ else: `direct.json`, `direct-photos/` and any other file are someone else's work
 
 ## 1. Fetch
 
+Once, at the start of a run (never after step 4: it would stash your own area mapping):
+
 ```
 git diff --quiet HEAD -- scripts/partner-stock/sync-distressstock.mjs ||
-  git stash push -m not-the-sync -- scripts/partner-stock/sync-distressstock.mjs || exit 1
+  git stash push -m not-the-sync -- scripts/partner-stock/sync-distressstock.mjs
+```
+
+It stashes an uncommitted change to `sync-distressstock.mjs` (`not-the-sync` in `git stash list`; name it in the
+report): someone's work in progress, since a sync changes the script only in step 4 and commits it in 6.1 (a cut-off
+run's own mapping goes too; step 4 asks for it again), and fetch and build must run the committed script. Then:
+
+```
 git fetch --prune origin || exit 1
 [ "$(git rev-parse --is-shallow-repository)" = false ] || git fetch --unshallow origin || exit 1
 PRS=; p=0
@@ -72,12 +81,9 @@ Such a merge can conflict:
 
 Uncommitted changes in its way: the sync's files on a sync branch (a session resumed after a cut) are committed as in
 6.1, on any other branch carried over as in 6.1 ("built elsewhere"); anything else is stashed (`git stash push -u --
-<file>`; it stays in `git stash list`, named in the report). Then run the block again. The block itself first stashes
-an uncommitted change to `sync-distressstock.mjs` (`not-the-sync` in `git stash list`; name it in the report): it is
-someone's work in progress, since a sync changes the script only in step 4 and commits it in 6.1 (the mapping of a run
-that was cut off goes too; step 4 asks for it again), and fetch and build must run the committed script. A failed
-`git fetch` or `gh api`, or no `gh` at all, stops the block: retry once, then report it (a branch from stale refs would
-redo what production already has). The block is safe to run again.
+<file>`; it stays in `git stash list`, named in the report). Then run the block again. A failed `git fetch` or `gh
+api`, or no `gh` at all, stops the block: retry once, then report it (a branch from stale refs would redo what
+production already has). The block is safe to run again.
 
 `fetch` logs in, saves the index and every unit page under `$RAW`, parses them
 into `$RAW/units.json`, saves each payment-plan image as `$RAW/plans/<ref>.webp` with a PNG copy
@@ -261,9 +267,10 @@ it held is on `main` already) and name it in that line.
    --grep=dod-sync | head -1)"`, then build and review again. A pop that conflicts (the continued branch's own entries,
    or a checkout behind production): `git checkout HEAD -- scripts/partner-stock/distressstock{,-plans,-photos}.json`,
    `node … delta --raw $RAW`, and redo steps 2–5 for what it lists, taking an entry from `git stash show -p <that
-   entry>` where it has one. Take from it too any entry you wrote on purpose that the delta can't list (figures from
-   the broker for a plan marked illegible, a correction, a re-ordered gallery; name each in the report), never its
-   `distressstock.json` (the build rewrites it). Build again, then `git stash drop <that entry>`.
+   entry>` where it has one. Take from it too an edit made by hand that the delta can't ask for (the broker's figures
+   for a plan marked illegible, a corrected figure, a gallery order; name each in the report), but not a sync's own
+   reading of a unit the branch already has, and never its `distressstock.json` (the build rewrites it). Build again,
+   then `git stash drop <that entry>`.
 2. Push it (`git push -u origin HEAD`, never to `main`; with nothing new to commit, push all the same, for step 1's
    merges). A rejected push (the branch moved on GitHub): run step 1's block without its last two lines (it takes in
    the GitHub copy), build again, review (step 5), commit (as in 1) and push; never force. When the branch has an open
