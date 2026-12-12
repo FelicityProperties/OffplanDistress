@@ -36,7 +36,8 @@ login), the index lists 0 units, or a page fails twice. Don't loop on it: report
 
 For each entry in `delta.json`'s `needsPlan` (`reason`: `new` — a unit we don't list yet; `not transcribed` — a listed
 unit whose plan is missing from the file; `image changed` — the site replaced the image, read it afresh; `inconsistent`
-— the figures on file don't add up, `detail` says how), open its `pngPath` with your image reader (a plan split over
+— the figures on file don't add up, or its `tableImage` / `keyplan` can't be right, `detail` says how), open its
+`pngPath` with your image reader (a plan split over
 several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists them) and write the plan under
 `plans["<ref>"]` in `scripts/partner-stock/distressstock-plans.json` (keep the refs sorted):
 
@@ -80,6 +81,18 @@ several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists the
 - Can't read it (blurred, cropped, not a plan): `"legible": false`, `"notes": "why"`, the figures `null`. The unit is
   then **skipped** — left out if new, the previous entry kept if listed — say so in the report so the user can ask the
   broker for the figures.
+- A floor plan where the table should be: brokers sometimes post the two images swapped, the unit's plan under PAYMENT
+  PLAN and the table under KEYPLAN (Sobha Seahaven Tower A, 12 Dec 2026). Look at the keyplan before calling the plan
+  illegible: `sheet --raw $RAW --ref <ref>` puts it last on the contact sheet, as K, with a full-size copy in
+  `$RAW/sheets/<ref>-keyplan.png`. Read the table from there, keep `image` as the delta entry gives it, add
+  `"tableImage": "<the KEYPLAN image's url>"` (the sheet's `.json` names it as `keyplan`) and say so in `notes`. The
+  build then ends the gallery with the plan's `image`, the unit's plan, never with the table. While the PAYMENT PLAN
+  image is the unit's plan, every version of that plan keeps `tableImage`, the KEYPLAN image's url of the day, even
+  when that image is illegible or no table at all (`"legible": false`): the build flags a plan without it whose image
+  the listing shows. Once the page moves either image, the plan is flagged `image changed` (`detail` says where the
+  table was): run `sheet --ref` again, look at both images and read it afresh; drop `tableImage` once the table is back
+  under PAYMENT PLAN and K is the unit's plan. A table under both headings: read it from PAYMENT PLAN and add
+  `"keyplan": null`, so the gallery gets no keyplan.
 - Original (SPA) price, paid and asking are derived by the build: SPA price = (dldFee − 40) / 4% (the DLD line is 4% of
   the original price + 40), else the page's "Original Price + DLD 4%" ÷ 1.04. Both lines are rounded to the dirham
   (÷ 0.04 turns that into up to AED 50), so the build also tries the prices the page's line can stand for (OP × 1.04,
@@ -110,8 +123,9 @@ node scripts/partner-stock/sync-distressstock.mjs sheet --raw $RAW --ref <ref>  
 ```
 
 downloads the page's OVERVIEW images (up to 12, cached under `$RAW/photos/`) and writes `$RAW/sheets/<ref>.png` — the
-thumbnails, each with its index — and `$RAW/sheets/<ref>.json`, the image urls by index (plus the unit's current
-manifest photos). View the PNG with your image reader and pick, by index, the **building exterior as the hero** (never
+thumbnails, each with its index, and the page's KEYPLAN image last, as K (never pick it: the build adds the keyplan) —
+and `$RAW/sheets/<ref>.json`, the image urls by index (plus the keyplan's and the unit's current manifest photos).
+View the PNG with your image reader and pick, by index, the **building exterior as the hero** (never
 a map, a logo, a floor plan, a text slide or a payment table), then up to 3 more — an amenity or an interior, then the
 map last if you include it at all. Write their urls in that order under `photos["<ref>"]` (refs sorted) and run the
 build again. The build keeps each picture's file name (a url the unit already had keeps its name; a new one is
