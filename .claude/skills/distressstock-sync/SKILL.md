@@ -19,19 +19,23 @@ Nothing you do here makes a unit public: the owner alone presses "Publish all N 
 ## 1. Fetch
 
 ```
-git fetch origin && git switch -c sync/distressstock-$(date +%F) origin/main
+git fetch origin
+B=sync/distressstock-$(date +%F); n=1
+while git rev-parse -q --verify refs/heads/$B >/dev/null || git rev-parse -q --verify refs/remotes/origin/$B >/dev/null
+do n=$((n+1)); B=sync/distressstock-$(date +%F)-$n; done
+git switch --no-track -c $B origin/main
 RAW=<scratch dir>/dod-$(date +%F)
 DISTRESSSTOCK_PASSWORD=… node scripts/partner-stock/sync-distressstock.mjs fetch --raw $RAW
 ```
 
-Work on a branch fresh from `main` (a second sync the same day: add `-2` to its name); step 6 ships it. `fetch` logs
-in, saves the index and every unit page under `$RAW`, parses them into `$RAW/units.json`, saves each payment-plan
-image as `$RAW/plans/<ref>.webp` with a PNG copy `$RAW/plans/<ref>.png`, keeps the manifest as committed (git HEAD's,
-what production imported) as `$RAW/base.json`, writes `$RAW/delta.json` and prints its summary (new / removed / back /
-changed / need a plan read / excluded). Every build starts from `base.json`, so building again after you edit the plans
-or the photos never builds on an earlier build's output. About 170 polite requests, under a minute. It handles an
-HTTPS proxy by itself. `node … diff --raw $RAW` prints the summary again; `node … delta --raw $RAW` recomputes it after
-you edit the plans file (no network).
+The sync works on a branch fresh from `main` (`-2`, `-3`… when an earlier sync took the day's name); step 6 ships
+it. `fetch` logs in, saves the index and every unit page under `$RAW`, parses them into `$RAW/units.json`, saves each
+payment-plan image as `$RAW/plans/<ref>.webp` with a PNG copy `$RAW/plans/<ref>.png`, writes `$RAW/delta.json` and
+prints its summary (new / removed / back / changed / need a plan read / excluded). The delta and every build start from
+the manifest production imported: `origin/main`'s, read from git each time — never the working copy, which may hold an
+earlier build's output, nor a sync commit not merged yet; after a merge, `git fetch origin` before building again.
+About 170 polite requests, under a minute. It handles an HTTPS proxy by itself. `node … diff --raw $RAW` prints the
+summary again; `node … delta --raw $RAW` recomputes it after you edit the plans file (no network).
 
 It stops with exit 1 and a plain message when the password is missing, the gate stays (wrong password or a changed
 login), the index lists 0 units, or a page fails twice. Don't loop on it: report the message to the user.
@@ -85,20 +89,21 @@ several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists the
 - Can't read it (blurred, cropped, not a plan): `"legible": false`, `"notes": "why"`, the figures `null`. The unit is
   then **skipped** — left out if new, the previous entry kept if listed — say so in the report so the user can ask the
   broker for the figures. A floor plan there: see the next point first.
-- A floor plan where the table should be: brokers sometimes post the two images swapped, the unit's plan under PAYMENT
-  PLAN and the table under KEYPLAN (Sobha Seahaven Tower A, 12 Dec 2026). Look at the keyplan before calling the plan
-  illegible: `sheet --raw $RAW --ref <ref>` puts it last on the contact sheet, as K, with a full-size copy in
-  `$RAW/sheets/<ref>-keyplan.png`. Read the table from there, keep `image` as the delta entry gives it, add
-  `"tableImage": "<the KEYPLAN image's url>"` (the sheet's `.json` names it as `keyplan`) and say so in `notes`. A new
-  unit's gallery then ends with the plan's `image`, the unit's plan, never with the table; a listed unit keeps the
-  keyplan it was first listed with (`<ref>-k0.webp`), whatever the page posts later. While the page stays swapped, every
-  new reading of that plan keeps `tableImage`, the KEYPLAN image's url of the day (with `"legible": false` when that is
-  no table either): the build flags a listed unit's plan without it whose PAYMENT PLAN image is the unit's keyplan. A
-  new image under KEYPLAN flags the plan `image changed` (`detail` says what to do: a table there → read it and point
-  `tableImage` at it; the table back under PAYMENT PLAN → read it there and drop `tableImage`); no KEYPLAN image at all
-  skips the unit, its previous entry kept, until a table is posted again (say so in the report). The same table under
-  both headings (one url): read it from PAYMENT PLAN, nothing else to do. Two copies, one under each heading: read it
-  from PAYMENT PLAN and add `"keyplan": null`, so a new unit's gallery gets no keyplan.
+- A floor plan where the table should be: brokers sometimes post the unit's plan under PAYMENT PLAN and the table in
+  its place — under KEYPLAN (Sobha Seahaven Tower A, 12 Dec 2026), or after the plan under PAYMENT PLAN. Look at the
+  keyplan before calling the plan illegible: `sheet --raw $RAW --ref <ref>` puts it last on the contact sheet, as K,
+  with a full-size copy in `$RAW/sheets/<ref>-keyplan.png` (later PAYMENT PLAN images are the delta entry's
+  `moreImages`). Read the table there, keep `image` as the delta entry gives it, add `"tableImage": "<the table's url>"`
+  (the sheet's `.json` names the KEYPLAN image as `keyplan`) and say so in `notes`. Never for a table split over several
+  PAYMENT PLAN images: that is one table, its first image the plan's `image`. A new unit's gallery then ends with the
+  plan's `image`, the unit's plan, never with the table; a listed unit keeps the keyplan it was first listed with
+  (`<ref>-k0.webp`), whatever the page posts later. While the page is posted so, every new reading of that plan keeps
+  `tableImage` (no table anywhere: the KEYPLAN image's url, with `"legible": false`): the build flags a listed unit's
+  plan without it whose PAYMENT PLAN image is the unit's keyplan. When the page stops showing the `tableImage` url, the
+  plan is flagged `image changed` and `detail` says what to do; with no image left where a table can be, the unit is
+  skipped (its previous entry kept, a new unit left out) until a table is posted again: say so in the report. The same
+  table under both headings (one url): read it from PAYMENT PLAN, nothing else to do. Two copies, one under each
+  heading: read it from PAYMENT PLAN and add `"keyplan": null`, so a new unit's gallery gets no keyplan.
 - Original (SPA) price, paid and asking are derived by the build: SPA price = (dldFee − 40) / 4% (the DLD line is 4% of
   the original price + 40), else the page's "Original Price + DLD 4%" ÷ 1.04. Both lines are rounded to the dirham
   (÷ 0.04 turns that into up to AED 50), so the build also tries the prices the page's line can stand for (OP × 1.04,
@@ -138,10 +143,11 @@ build again. The build keeps each picture's file name (a url the unit already ha
 `<ref>-<8 hex of sha1(url)>.webp`), so the production import never fetches a photo twice; it then puts the listing's
 gallery in that order, the building first on the deal cards. A curated url the page no longer shows is still used
 while the unit's gallery has it — the build's summary names it (`photo … not on today's page`); re-check the unit when
-that happens. The build stops (exit 1, nothing written) on a curated url that is a payment table as far as the page and
-the plan tell (K when it isn't the unit's keyplan, the plan's `image` or `tableImage`), or one the unit's gallery never
-had that today's page doesn't show (picked from another day's sheet): the import never deletes a photo, so it would
-stay for good. Take it out of the list and pick again from today's sheet.
+that happens. The build stops (exit 1, nothing written) on a curated url that is the table the plan was read from (its
+`tableImage`, else its `image`), or one new to the unit's gallery that may be a table — any PAYMENT PLAN image, K when
+it isn't the unit's keyplan, the `image` or `tableImage` of a plan marked illegible — or that today's page doesn't show
+(picked from another day's sheet): the import never deletes a photo, so it would stay for good. Take it out of the list
+and pick again from today's sheet.
 
 ## 4. Build
 
@@ -149,11 +155,11 @@ stay for good. Take it out of the list and pick again from today's sheet.
 node scripts/partner-stock/sync-distressstock.mjs build --raw $RAW
 ```
 
-Rewrites `scripts/partner-stock/distressstock.json` from the pages, the plans file and the manifest as last shipped
-(`$RAW/base.json`, step 1) and prints the summary (listed, new, updated with the fields, removed, back, dropped,
+Rewrites `scripts/partner-stock/distressstock.json` from the pages, the plans file and the manifest production imported
+(`origin/main`'s, step 1) and prints the summary (listed, new, updated with the fields, removed, back, dropped,
 flagged, skipped, excluded); the counts are also in `$RAW/build.json`, with the photo line (`photos: N units curated,
-M listed without curation …`; M should be 0 after step 3). Exit codes: **0** done; **2** a unit still needs its plan (the
-file is written; go back to step 2, then build again — repeat until 0); **3** the safety valve (below; nothing
+M listed without curation …`; M should be 0 after step 3). Exit codes: **0** done; **2** a unit still needs its plan
+(the file is written; go back to step 2, then build again — repeat until 0); **3** the safety valve (below; nothing
 written); **1** a problem with the inputs (message says). The owner's standing rule (13 Nov 2026): **don't leave anything
 out**. A bulk deal (several units sold together) is listed as one listing of unit type `bulk`: its size is the lot's
 total, `lotUnits` its number of units (from the title or type; the cost estimates count a DLD transfer and an NOC per
@@ -163,8 +169,8 @@ gets that BUA times the count as its size, and its description says each house's
 outside Dubai (a unit outside Dubai can't carry a Trakheesi permit); name them in the report.
 A unit is *skipped* (previous entry kept, a new one left out) when its page can't be read as before — size not in sq ft,
 a price line or the handover the parser can't read: the site's wording changed, so the parser needs updating; never
-"fix" it by editing the manifest or the plans file. A unit whose plan was read from a table under KEYPLAN is skipped
-while the page has no KEYPLAN image (`the payment table the plan was read from … is gone from the page`; step 2).
+"fix" it by editing the manifest or the plans file. A unit whose plan names its table (`tableImage`) is skipped while
+the page shows no image where a table can be (`the table the plans file names … is gone from the page`; step 2).
 A unit is also skipped while its area is not one the script knows
 to be in Dubai (`area not known to be in Dubai (…)`; our communities list, `COM_MAP` / `COM_NAMES` and `DUBAI_AREAS`
 are the known ones, `NON_DUBAI` the known outside ones). Under the owner's rule that unit must not be left out: check
@@ -182,18 +188,20 @@ posted as its handover date, so the site shows it as ready.
 lines; a removed one adds one `"removed"` line; a unit back on the site loses it; a curated unit changes its `photos`
 list). `git status` must show nothing from `$RAW`. Spot-check one new unit against its page.
 
-**A day with no changes** (the build printed `unchanged` and `git diff --stat scripts/partner-stock/` shows nothing):
-there is nothing to ship. Skip step 6, remove any sync branch you created, and report "DistressStock sync YYYY-MM-DD:
-no changes (N units on the site, all already listed)" in one line.
+**A day with no changes** (the build printed `unchanged`, and `git diff --stat origin/main -- scripts/partner-stock/`
+and `git log --oneline origin/main..HEAD` show nothing): there is nothing to ship. Skip step 6, leave the sync branch
+(`git switch -` back to where you were, then `git branch -D $B`), and report "DistressStock sync YYYY-MM-DD: no changes
+(N units on the site, all already listed)" in one line.
 
 ## 6. Ship
 
-1. On the branch from step 1 (not on it: `git fetch origin && git switch -c sync/distressstock-$(date +%F)
-   origin/main`), `git add scripts/partner-stock/` and commit: `DistressStock sync YYYY-MM-DD: N new, M removed, K
-   updated` (counts from the build summary).
-2. Push the branch and open a PR to `main` (`gh api -X POST repos/FelicityProperties/OffplanDistress/pulls -f title=…
-   -f head=<branch> -f base=main -F body=@<file>`, or the GitHub MCP tools where the session has them), the summary in
-   the body (titles of the new / removed / updated units, what was skipped and why).
+1. On the branch from step 1 (not on it: make it as step 1 does — the files you changed come along), `git add
+   scripts/partner-stock/` and commit: `DistressStock sync YYYY-MM-DD: N new, M removed, K updated` (counts from the
+   build summary).
+2. Push it (`git push -u origin HEAD`, never to `main`) and open a PR to `main` (`gh api -X POST
+   repos/FelicityProperties/OffplanDistress/pulls -f title=… -f head=$B -f base=main -F body=@<file>`, or the GitHub MCP
+   tools where the session has them), the summary in the body (titles of the new / removed / updated units, what was
+   skipped and why).
 3. Wait for the Vercel check on the PR to succeed: schedule a wake-up (a `send_later` / scheduled task in 5–10
    minutes, not a sleep loop), then read the head commit's status, context `Vercel`
    (`gh api repos/FelicityProperties/OffplanDistress/commits/<sha>/status`); repeat until it passed. A failed check:
@@ -232,7 +240,8 @@ Publishing stays with the owner's "Publish all N on Felicity's permits" click.
   `sync.allowMassRemoval` so the production import's own valve lets that build through (the next day's build drops it).
 - **Production valve** (`VALVE TRIPPED` in the deploy log, or the admins' notice): same thing on the server side — the
   withdrawals were not applied. The log names each held-back unit (OD code and DistressStock ref; the notice gives the
-  OD codes): check them on the site and tell the user which they are. Only on their word, rebuild with
+  OD codes): check them on the site and tell the user which they are. Only on their word, rebuild (on a new branch from
+  step 1, so the build starts from what production has now) with
   `--allow-mass-removal`: the file then carries `sync.allowMassRemoval` even on a day with nothing newly removed (the
   build prints `written … 0 removed` and the diff is only that key and `generatedAt`), so ship it like a daily sync,
   titled `DistressStock sync YYYY-MM-DD: let N held-back removals through`; the next day's build drops the key. Our
