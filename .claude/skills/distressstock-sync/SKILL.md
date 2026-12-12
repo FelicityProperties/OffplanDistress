@@ -32,11 +32,12 @@ git rev-parse -q --verify MERGE_HEAD >/dev/null ||
   exit 1
 ```
 
-It stashes an uncommitted change to `sync-distressstock.mjs` or to the two files it reads our rules from
-(`not-the-sync` in `git stash list`; name it in the report): someone's work in progress, since a sync changes the
-script only in step 4 and commits it in 6.1 (a cut-off run's own mapping goes too; step 4 asks for it again), and fetch
-and build must run the committed code. During a merge (a run cut off in one) it does nothing: the second block then
-stops at its merge, to be finished as below. Then the second block:
+It stashes an uncommitted change to `sync-distressstock.mjs` or to the two files it reads our rules from (`not-the-sync`
+in `git stash list`; name it in the report, and say when it holds your own mapping): someone's work in progress, since a
+sync changes the script only in step 4 and commits it in 6.1 (a cut-off run's own mapping goes too; step 4 asks for it
+again), and fetch and build must run the committed code. During a merge (a run cut off in one) it does nothing: the
+second block then stops at that merge; finish it as below (`git commit --no-edit`), then run both blocks again. Then the
+second block:
 
 ```
 git fetch --prune origin || exit 1
@@ -76,11 +77,11 @@ ships both; the block prints `continuing <branch>` and its PR, if it has one (st
 
 Such a merge can conflict, or be left half done by a run cut off in it (`You have not concluded your merge`):
 - In `distressstock-plans.json` or `distressstock-photos.json`: `git checkout --conflict=diff3 <file>` (it adds the
-  base, between `|||||||` and `=======`), then edit out the markers by hand, keeping both sides' entries: a ref only one
-  side changed takes that side's version, a ref both sides changed the side merged in, the `>>>>>>>` one (named in the
-  report). Then `git add` the file. In `distressstock.json` or `sync-distressstock.mjs`: take origin/main's whole file
-  (`git checkout origin/main -- <file>`; the build rewrites the manifest, and step 4 asks again for an area mapping
-  that drops). Then `git commit --no-edit`, and run both blocks again.
+  base, between `|||||||` and `=======`), then edit out the markers by hand, keeping both sides' entries: a field only
+  one side changed takes that side's value, a field both sides changed the side merged in, the `>>>>>>>` one (its ref
+  named in the report). Then `git add` the file. In `distressstock.json` or `sync-distressstock.mjs`: take origin/main's
+  whole file (`git checkout origin/main -- <file>`; the build rewrites the manifest, and step 4 asks again for an area
+  mapping that drops). Then `git commit --no-edit`, and run both blocks again.
 - Anywhere else: `git merge --abort`. When the branch has a PR, close it (`gh api -X PATCH
   repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`, named in the report) and run both blocks again;
   else report it.
@@ -251,9 +252,12 @@ posted as its handover date, so the site shows it as ready.
 `git diff --stat origin/main -- scripts/partner-stock/` and `git status --short -- scripts/partner-stock/`: only the
 sync's files may change (`sync-distressstock.mjs` only when step 4 had you map an area). Anything else there
 (`direct.json`, `direct-photos/`, a file git doesn't track) is someone else's work: leave it uncommitted and name it in
-the report. The diff should be about as big as the summary says (a new unit ≈ 100
-lines; a removed one adds one `"removed"` line; a unit back on the site loses it; a curated unit changes its `photos`
-list). `git status` must show nothing from `$RAW`. Spot-check one new unit against its page.
+the report. The diff should be about as big as the summary says (a new unit ≈ 100 lines; a removed one adds one
+`"removed"` line; a unit back on the site loses it; a curated unit changes its `photos` list). `git status` must show
+nothing from `$RAW`. Spot-check one new unit against its page. `git diff origin/main --
+scripts/partner-stock/sync-distressstock.mjs src/lib/{config,import-format}.ts` must show nothing but an area mapping
+from step 4: the build must run `main`'s code (many listed units changing price on one day is the sign it didn't). Else
+stop and report it.
 
 **A day with no changes** (the build printed `unchanged` and `git diff --stat origin/main --
 scripts/partner-stock/distressstock{,-plans,-photos}.json scripts/partner-stock/sync-distressstock.mjs` shows nothing; a
@@ -276,8 +280,9 @@ name it in that line.
    scripts/partner-stock/distressstock{,-plans,-photos}.json`, `node … delta --raw $RAW`, and redo steps 2–5 for what it
    lists, taking an entry from `git stash show -p <that entry>` where it has one. Take from it too an edit made by hand
    that the delta can't ask for (the broker's figures for a plan marked illegible, a corrected figure, a gallery order;
-   name each in the report), but not a sync's own reading of a unit the branch already has, and never its
-   `distressstock.json` (the build rewrites it). Build again, then `git stash drop <that entry>`.
+   name each in the report), only the fields that edit changed, but not a sync's own reading of a unit the branch
+   already has, and never its `distressstock.json` (the build rewrites it). Build again, then `git stash drop <that
+   entry>`.
 2. Push it (`git push -u origin HEAD`, never to `main`; with nothing new to commit, push all the same, for step 1's
    merges). A rejected push (the branch moved on GitHub): run step 1's second block without its last two lines (it takes
    in the GitHub copy), build again, review (step 5), commit (as in 1) and push; never force. When the branch has an
@@ -290,23 +295,22 @@ name it in that line.
    minutes, not a sleep loop), then read the status of the commit you pushed, context `Vercel` (`gh api
    repos/FelicityProperties/OffplanDistress/commits/$(git rev-parse HEAD)/status`); repeat until it passed. A failed
    check: read the logs; when it's the sync's own files, fix them, commit (as in 1), push and wait again; else report.
-4. Merge. First, `git status --short -- scripts/partner-stock/distressstock{,-plans,-photos}.json` must show nothing
-   (a build left uncommitted: commit it as in 1, push and go back to 3), and `git diff --name-only
-   origin/main...HEAD` must list only the sync's files (the script only for an area a sync mapped, step 4). Anything
-   else there is someone's commit on the PR's branch: close the PR (`gh api -X PATCH
+4. Merge. First, `git status --short -- scripts/partner-stock/distressstock{,-plans,-photos}.json` must show nothing (a
+   build left uncommitted: commit it as in 1, push and go back to 3), and `git diff --name-only origin/main...HEAD` must
+   list only the sync's files (the script only for an area a sync mapped, step 4); `git diff origin/main...HEAD --
+   scripts/partner-stock/sync-distressstock.mjs` must show only area lines in `COM_MAP`, `COM_NAMES`, `DUBAI_AREAS` or
+   `NON_DUBAI`. Anything else there is someone's commit on the PR's branch: close the PR (`gh api -X PATCH
    repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed`) and name it and those files in the report; the
    branch stays on GitHub for whoever added them, and the next run starts a new one from `main`. Then squash-merge the
    PR at the commit you pushed (`gh api -X PUT repos/FelicityProperties/OffplanDistress/pulls/<n>/merge -f
-   merge_method=squash -f sha="$(git rev-parse HEAD)"`).
-   A 409 means the PR's head isn't that commit: when `git status -sb` shows yours ahead, push it and go back to 3;
-   else the branch moved on GitHub: do as for a rejected push (2) and go back to 3. A 405 (not mergeable, e.g. `main`
-   moved): the same, once; a second 405: report it. Then close any other open sync PR — what it held is in this one or
-   out of date — and name it in the report: list them with `gh api
+   merge_method=squash -f sha="$(git rev-parse HEAD)"`). A 409 means the PR's head isn't that commit: when `git status
+   -sb` shows yours ahead, push it and go back to 3; else the branch moved on GitHub: do as for a rejected push (2) and
+   go back to 3. A 405 (not mergeable, e.g. `main` moved): the same, once; a second 405: report it. Then close any other
+   open sync PR — what it held is in this one or out of date — and name it in the report: list them with `gh api
    "repos/FelicityProperties/OffplanDistress/pulls?state=open&per_page=100" --jq '.[] | select(.head.repo.full_name ==
    "FelicityProperties/OffplanDistress" and .base.ref == "main" and (.head.ref |
    test("^sync/distressstock-[0-9]{4}-[0-9]{2}-[0-9]{2}(-[0-9]+)?$"))) | .number'`, then `gh api -X PATCH
-   repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed` for each. Never push the sync straight to
-   `main`.
+   repos/FelicityProperties/OffplanDistress/pulls/<n> -f state=closed` for each. Never push the sync straight to `main`.
 5. Report to the user in 5 lines: the counts (new / removed / updated / skipped); the new and removed units by title;
    when N > 0: "press Publish all N on Felicity's permits at https://offplandistress.vercel.app/admin?tab=imported";
    anything skipped (illegible plans, excluded units, an area not known to be in Dubai) and why; anything the valves
