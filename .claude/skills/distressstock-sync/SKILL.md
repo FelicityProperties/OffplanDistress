@@ -36,7 +36,8 @@ login), the index lists 0 units, or a page fails twice. Don't loop on it: report
 
 For each entry in `delta.json`'s `needsPlan` (`reason`: `new` — a unit we don't list yet; `not transcribed` — a listed
 unit whose plan is missing from the file; `image changed` — the site replaced the image, read it afresh; `inconsistent`
-— the figures on file don't add up, `detail` says how), open its `pngPath` with your image reader (a plan split over
+— the figures on file don't add up, or its `tableImage` / `keyplan` can't be right, `detail` says how), open its
+`pngPath` with your image reader (a plan split over
 several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists them) and write the plan under
 `plans["<ref>"]` in `scripts/partner-stock/distressstock-plans.json` (keep the refs sorted):
 
@@ -84,10 +85,14 @@ several images continues in `<ref>-2.png`, `<ref>-3.png`; `moreImages` lists the
   PLAN and the table under KEYPLAN (Sobha Seahaven Tower A, 12 Dec 2026). Look at the keyplan before calling the plan
   illegible: `sheet --raw $RAW --ref <ref>` puts it last on the contact sheet, as K, with a full-size copy in
   `$RAW/sheets/<ref>-keyplan.png`. Read the table from there, keep `image` as the delta entry gives it, add
-  `"tableImage": "<the KEYPLAN image's url>"` (the sheet's `.json` names it as `keyplan`) and say so in `notes`. While the
-  page keeps the table there, the build ends the gallery with the PAYMENT PLAN image instead, so the table never becomes
-  a photo; once the page moves it, the plan is flagged `image changed`: read it afresh (without `tableImage` when the
-  table is back under PAYMENT PLAN).
+  `"tableImage": "<the KEYPLAN image's url>"` (the sheet's `.json` names it as `keyplan`) and say so in `notes`. The
+  build then ends the gallery with the plan's `image`, the unit's plan, never with the table. While the PAYMENT PLAN
+  image is the unit's plan, every version of that plan keeps `tableImage`, the KEYPLAN image's url of the day, even
+  when that image is illegible or no table at all (`"legible": false`): the build flags a plan without it whose image
+  the listing shows. Once the page moves either image, the plan is flagged `image changed` (`detail` says where the
+  table was): run `sheet --ref` again, look at both images and read it afresh; drop `tableImage` once the table is back
+  under PAYMENT PLAN and K is the unit's plan. A table under both headings: read it from PAYMENT PLAN and add
+  `"keyplan": null`, so the gallery gets no keyplan.
 - Original (SPA) price, paid and asking are derived by the build: SPA price = (dldFee − 40) / 4% (the DLD line is 4% of
   the original price + 40), else the page's "Original Price + DLD 4%" ÷ 1.04. Both lines are rounded to the dirham
   (÷ 0.04 turns that into up to AED 50), so the build also tries the prices the page's line can stand for (OP × 1.04,
