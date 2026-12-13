@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-12T01:49:34Z",
+ "generatedAt": "2026-12-13T01:47:56Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -863,6 +863,60 @@
     }
    ],
    "notes": "Posted on DistressStock November 09, 2026: DISTRESS DEAL: 3-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,050,840; selling price AED 3,670,000. 1 instalment(s) in the posted plan fall before today (05-DEC-2026): confirm whether they were paid."
+  },
+  {
+   "ref": "5gCY6i",
+   "url": "https://distressonly.deals/u/5gCY6i",
+   "posted": "2026-12-11",
+   "listing": {
+    "projectName": "Cotier House 2",
+    "developer": "Imtiaz",
+    "developerOther": null,
+    "community": "Dubai Islands",
+    "communityOther": null,
+    "unitType": "townhouse",
+    "sizeSqft": 2023,
+    "floor": null,
+    "view": "Full Sea",
+    "originalPrice": 5576014,
+    "amountPaid": 3345608,
+    "askingPrice": 2569594,
+    "handoverDate": "2027-05-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 2230406
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony, Fully furnished."
+   },
+   "photos": [
+    {
+     "filename": "5gCY6i-5650d717.webp",
+     "url": "https://distressonly.deals/media/units/474/e0baa7c340a1.webp"
+    },
+    {
+     "filename": "5gCY6i-358b5d8a.webp",
+     "url": "https://distressonly.deals/media/units/474/c1c09fbf5915.webp"
+    },
+    {
+     "filename": "5gCY6i-a103e5ab.webp",
+     "url": "https://distressonly.deals/media/units/474/4ddc3ab39de4.webp"
+    },
+    {
+     "filename": "5gCY6i-cb0610e2.webp",
+     "url": "https://distressonly.deals/media/units/474/e76856f4bda2.webp"
+    },
+    {
+     "filename": "5gCY6i-k0.webp",
+     "url": "https://distressonly.deals/media/units/474/922528dfda67.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 11, 2026: DISTRESS DEAL: 3-BR+MAID'S IN COTIER HOUSE 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover (2,230,406) of an original price of 5,576,014 (the DLD line 223,081 is 4% of it + 40, rounded; the page's Original Price + DLD 4% 5,799,055 is that price x 1.04). DLD registers Cotier House 2 (Dubai Islands) for completion on 15 Apr 2027, 20% built in Dec 2026: the page's May 2027 is later and stands. DLD records no 3-bed sale in Cotier House 2 over the last 12 months. All checks pass. Source: original price + DLD 4% = AED 5,799,055; selling price AED 4,800,000."
   },
   {
    "ref": "5he5Bc",
@@ -2020,6 +2074,75 @@
     }
    ],
    "notes": "Posted on DistressStock May 31, 2026: HOT LOT: 4-BR+MAID'S IN HARBOUR VIEWS - TOWER 1. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
+  },
+  {
+   "ref": "Glpf5M",
+   "url": "https://distressonly.deals/u/Glpf5M",
+   "posted": "2026-12-12",
+   "listing": {
+    "projectName": "Bay Grove Residences - Building B12",
+    "developer": "Nakheel",
+    "developerOther": null,
+    "community": "Dubai Islands",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1599,
+    "floor": "4-8",
+    "view": "Sea",
+    "originalPrice": 4069000,
+    "amountPaid": 1831050,
+    "askingPrice": 1312050,
+    "handoverDate": "2028-09-30",
+    "nextInstalmentDate": "2026-12-15",
+    "nextInstalmentAmount": 406900,
+    "paymentPlan": [
+     {
+      "label": "15-DEC-2026",
+      "dueDate": "2026-12-15",
+      "amount": 406900
+     },
+     {
+      "label": "15-APR-2027",
+      "dueDate": "2027-04-15",
+      "amount": 406900
+     },
+     {
+      "label": "15-AUG-2027",
+      "dueDate": "2027-08-15",
+      "amount": 203450
+     },
+     {
+      "label": "On Handover (15-DEC-2027)",
+      "dueDate": "2027-12-15",
+      "amount": 1220700
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "Glpf5M-90ea82ef.webp",
+     "url": "https://distressonly.deals/media/units/476/171a3b2c721e.webp"
+    },
+    {
+     "filename": "Glpf5M-abad7c2c.webp",
+     "url": "https://distressonly.deals/media/units/476/6fe0e2ea1f01.webp"
+    },
+    {
+     "filename": "Glpf5M-92c86ce7.webp",
+     "url": "https://distressonly.deals/media/units/476/895261af5def.webp"
+    },
+    {
+     "filename": "Glpf5M-472a6c35.webp",
+     "url": "https://distressonly.deals/media/units/476/472819062ac5.webp"
+    },
+    {
+     "filename": "Glpf5M-k0.webp",
+     "url": "https://distressonly.deals/media/units/476/096940bd5fcd.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN BAY GROVE RESIDENCES - BUILDING B12. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 15-Dec-2026 and 15-Apr-2027 (406,900 each), 5% on 15-Aug-2027 (203,450) and 30% on handover, dated 15-Dec-2027 (1,220,700), of an original price of 4,069,000 (the DLD line 162,800 is 4% of it + 40; the page's Original Price + DLD 4% 4,231,760 is that price x 1.04). The first instalment falls due on 15 Dec 2026, two days after this reading. The plan dates the handover payment 15-Dec-2027; the page says Q3 2028 and DLD registers Bay Grove Residences D - Building 12 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's date is later and stands. DLD's 2-bed sales in Building 12 over the last 12 months: 1, at 4,146,000 (2,590 per sq ft; this unit 2,220 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,231,760; selling price AED 3,550,000."
   },
   {
    "ref": "IEUhui",
@@ -7234,6 +7357,60 @@
    "notes": "Posted on DistressStock August 03, 2026: HOT LOT: 2-BR+STUDY IN AGUA 2. Figures are as posted — check the current statement of account with the listing broker before approval. 1 instalment(s) in the posted plan fall before today (17.11.2026): confirm whether they were paid."
   },
   {
+   "ref": "plHXvT",
+   "url": "https://distressonly.deals/u/plHXvT",
+   "posted": "2026-12-10",
+   "listing": {
+    "projectName": "Bay Grove Residences - Building B4",
+    "developer": "Nakheel",
+    "developerOther": null,
+    "community": "Dubai Islands",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 879,
+    "floor": "LOW",
+    "view": "Garden",
+    "originalPrice": 1894000,
+    "amountPaid": 1325800,
+    "askingPrice": 1181800,
+    "handoverDate": "2028-03-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 568200
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "plHXvT-6eabf965.webp",
+     "url": "https://distressonly.deals/media/units/471/e6284efe291c.webp"
+    },
+    {
+     "filename": "plHXvT-4b01e106.webp",
+     "url": "https://distressonly.deals/media/units/471/7e2eacc204e0.webp"
+    },
+    {
+     "filename": "plHXvT-6831ee8f.webp",
+     "url": "https://distressonly.deals/media/units/471/4f373d3405d2.webp"
+    },
+    {
+     "filename": "plHXvT-f71bceed.webp",
+     "url": "https://distressonly.deals/media/units/471/0f671fc8cfc7.webp"
+    },
+    {
+     "filename": "plHXvT-k0.webp",
+     "url": "https://distressonly.deals/media/units/471/4ba544c4d952.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN BAY GROVE RESIDENCES - BUILDING B4. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 30% on handover (568,200) of an original price of 1,894,000 (the DLD line 75,800 is 4% of it + 40; the page's Original Price + DLD 4% 1,969,760 is that price x 1.04). DLD registers Bay Grove Residences - Building 04 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's Q1 2028 (31 Mar 2028) is later and stands. DLD records no 1-bed sale in Building 04 over the last 12 months; across Bay Grove Residences, 1 at 2,000,000 (2,290 per sq ft; this unit 1,991 at its selling price). All checks pass. Source: original price + DLD 4% = AED 1,969,760; selling price AED 1,750,000."
+  },
+  {
    "ref": "roH8Vu",
    "url": "https://distressonly.deals/u/roH8Vu",
    "posted": "2026-12-08",
@@ -7702,6 +7879,60 @@
    "notes": "Posted on DistressStock September 23, 2026: HOT LOT: 1-BR IN PENINSULA ONE. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
   },
   {
+   "ref": "w6Aebw",
+   "url": "https://distressonly.deals/u/w6Aebw",
+   "posted": "2026-12-12",
+   "listing": {
+    "projectName": "Nautica Two",
+    "developer": "Select Group",
+    "developerOther": null,
+    "community": "Dubai Maritime City",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 615,
+    "floor": "19-24",
+    "view": "Sea",
+    "originalPrice": 1549000,
+    "amountPaid": 619600,
+    "askingPrice": 545600,
+    "handoverDate": "2026-12-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 929400
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "w6Aebw-12f73e70.webp",
+     "url": "https://distressonly.deals/media/units/475/185e2784e7dc.webp"
+    },
+    {
+     "filename": "w6Aebw-a43ad675.webp",
+     "url": "https://distressonly.deals/media/units/475/30bff2d68678.webp"
+    },
+    {
+     "filename": "w6Aebw-82ad5f08.webp",
+     "url": "https://distressonly.deals/media/units/475/0949bcb4f5f6.webp"
+    },
+    {
+     "filename": "w6Aebw-d0a0e111.webp",
+     "url": "https://distressonly.deals/media/units/475/5cd6d085ed07.webp"
+    },
+    {
+     "filename": "w6Aebw-k0.webp",
+     "url": "https://distressonly.deals/media/units/475/30f879c3080c.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 1-BR IN NAUTICA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 60% on handover (929,400) of an original price of 1,549,000 (the DLD line 62,000 is 4% of it + 40; the page's Original Price + DLD 4% 1,610,960 is that price x 1.04). DLD registers no completion date for Nautica Two (Maritime City, 85% built in Dec 2026); its twin Nautica One, also 85% built, is registered for 31 Dec 2026, in line with the page's Q4 2026. DLD's 1-bed sales in Nautica Two over the last 12 months: 7, median 1,660,000 (2,650 per sq ft; this unit 2,398 at its selling price). All checks pass. Source: original price + DLD 4% = AED 1,610,960; selling price AED 1,475,000."
+  },
+  {
    "ref": "wR03vQ",
    "url": "https://distressonly.deals/u/wR03vQ",
    "posted": "2026-10-16",
@@ -7968,6 +8199,65 @@
     }
    ],
    "notes": "Posted on DistressStock November 25, 2026: DISTRESS DEAL: 1-BR IN BINGHATTI STARLIGHT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. Original price 1,250,000: the DLD line (50,040 - 40) / 4%, as the page's Original Price + DLD 4% (1,300,000 / 1.04) gives. Handover Q1 2027 on the page; DLD's register still shows 31 Mar 2026 for Binghatti Starlight (63% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,300,000; selling price AED 1,180,000."
+  },
+  {
+   "ref": "yABwdt",
+   "url": "https://distressonly.deals/u/yABwdt",
+   "posted": "2026-12-12",
+   "listing": {
+    "projectName": "350 Riverside Crescent",
+    "developer": "Sobha",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Sobha Hartland II",
+    "unitType": "2br",
+    "sizeSqft": 1006,
+    "floor": "30-35",
+    "view": "Lagoons, Community",
+    "originalPrice": 2390770,
+    "amountPaid": 1673539,
+    "askingPrice": 1482769,
+    "handoverDate": "2027-12-31",
+    "nextInstalmentDate": "2027-01-01",
+    "nextInstalmentAmount": 239077,
+    "paymentPlan": [
+     {
+      "label": "01.01.2027",
+      "dueDate": "2027-01-01",
+      "amount": 239077
+     },
+     {
+      "label": "On Hdover (31.12.2027)",
+      "dueDate": "2027-12-31",
+      "amount": 478154
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "yABwdt-55b5309a.webp",
+     "url": "https://distressonly.deals/media/units/477/204435797d20.webp"
+    },
+    {
+     "filename": "yABwdt-450ba7c5.webp",
+     "url": "https://distressonly.deals/media/units/477/312739dbe84e.webp"
+    },
+    {
+     "filename": "yABwdt-09dd54b3.webp",
+     "url": "https://distressonly.deals/media/units/477/f2c3180c253e.webp"
+    },
+    {
+     "filename": "yABwdt-f87e72bf.webp",
+     "url": "https://distressonly.deals/media/units/477/14afab50157d.webp"
+    },
+    {
+     "filename": "yABwdt-k0.webp",
+     "url": "https://distressonly.deals/media/units/477/c6043ed7657e.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN 350 RIVERSIDE CRESCENT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 01.01.2027 (239,077) and 20% on handover, dated 31.12.2027 (478,154; the sheet misprints it 'On Hdover'), of an original price of 2,390,770 (both rows are whole percents of it; the page's Original Price + DLD 4% 2,486,401 is that price x 1.04 and the DLD line 95,671 is 4% of it + 40, rounded). DLD registers 350 Riverside Crescent (Sobha Hartland II) for completion on 30 Jun 2027, 63% built in Dec 2026: the page's Q4 2027 is later and stands. DLD's 2-bed sales in 350 Riverside Crescent over the last 12 months: 11, median 2,712,000 (2,350 per sq ft; this unit 2,187 at its selling price). All checks pass. Source: original price + DLD 4% = AED 2,486,401; selling price AED 2,200,000."
   },
   {
    "ref": "ym6dtf",
