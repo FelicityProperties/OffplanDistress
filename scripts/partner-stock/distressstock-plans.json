@@ -466,6 +466,28 @@
    "totalCosts": 3908162,
    "notes": "All checks pass. Original price 3,895,050 from the DLD line (4% + 40); the page's 'Original Price + DLD 4%' AED 4,050,840 is AED 12 below 3,895,050 x 1.04, a rounding on the page."
   },
+  "5gCY6i": {
+   "image": "https://distressonly.deals/media/units/474/6ede2e284ae4.webp",
+   "transcribedAt": "2026-12-13",
+   "legible": true,
+   "unitPrice": 4800000,
+   "paymentToSeller": 2569594,
+   "dldFee": 223081,
+   "trusteeFee": 5250,
+   "commission": 100800,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 2230406
+    }
+   ],
+   "totalOnTransfer": 2898725,
+   "totalRemaining": 2230406,
+   "totalCosts": 5129131,
+   "notes": "40% on handover (2,230,406) of an original price of 5,576,014 (the DLD line 223,081 is 4% of it + 40, rounded; the page's Original Price + DLD 4% 5,799,055 is that price x 1.04). DLD registers Cotier House 2 (Dubai Islands) for completion on 15 Apr 2027, 20% built in Dec 2026: the page's May 2027 is later and stands. DLD records no 3-bed sale in Cotier House 2 over the last 12 months. All checks pass."
+  },
   "5he5Bc": {
    "image": "https://distressonly.deals/media/units/453/8e91b5a01613.webp",
    "transcribedAt": "2026-11-25",
@@ -1083,6 +1105,43 @@
    "totalRemaining": 0,
    "totalCosts": 10084320,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). This is a ready or fully paid unit: payment to seller equals the unit price. 9500000 + 380040 + 4200 + 199500 + 580 = 10084320, which matches both totals."
+  },
+  "Glpf5M": {
+   "image": "https://distressonly.deals/media/units/476/74f174c27cd2.webp",
+   "transcribedAt": "2026-12-13",
+   "legible": true,
+   "unitPrice": 3550000,
+   "paymentToSeller": 1312050,
+   "dldFee": 162800,
+   "trusteeFee": 5250,
+   "commission": 74550,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "15-DEC-2026",
+     "dueDate": "2026-12-15",
+     "amount": 406900
+    },
+    {
+     "label": "15-APR-2027",
+     "dueDate": "2027-04-15",
+     "amount": 406900
+    },
+    {
+     "label": "15-AUG-2027",
+     "dueDate": "2027-08-15",
+     "amount": 203450
+    },
+    {
+     "label": "On Handover (15-DEC-2027)",
+     "dueDate": "2027-12-15",
+     "amount": 1220700
+    }
+   ],
+   "totalOnTransfer": 1554650,
+   "totalRemaining": 2237950,
+   "totalCosts": 3792600,
+   "notes": "10% on 15-Dec-2026 and 15-Apr-2027 (406,900 each), 5% on 15-Aug-2027 (203,450) and 30% on handover, dated 15-Dec-2027 (1,220,700), of an original price of 4,069,000 (the DLD line 162,800 is 4% of it + 40; the page's Original Price + DLD 4% 4,231,760 is that price x 1.04). The first instalment falls due on 15 Dec 2026, two days after this reading. The plan dates the handover payment 15-Dec-2027; the page says Q3 2028 and DLD registers Bay Grove Residences D - Building 12 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's date is later and stands. DLD's 2-bed sales in Building 12 over the last 12 months: 1, at 4,146,000 (2,590 per sq ft; this unit 2,220 at its selling price). All checks pass."
   },
   "IEUhui": {
    "image": "https://distressonly.deals/media/units/375/17ad70595669.webp",
@@ -3940,6 +3999,28 @@
    "totalCosts": 3029140,
    "notes": "All checks pass: seller + remaining = unit price; 12 × 26 915 + 1 345 722 = 1 668 702; transfer rows sum to 1 360 438; total costs = 1 360 438 + 1 668 702."
   },
+  "plHXvT": {
+   "image": "https://distressonly.deals/media/units/471/76c16e6cf056.webp",
+   "transcribedAt": "2026-12-13",
+   "legible": true,
+   "unitPrice": 1750000,
+   "paymentToSeller": 1181800,
+   "dldFee": 75800,
+   "trusteeFee": 5250,
+   "commission": 36750,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 568200
+    }
+   ],
+   "totalOnTransfer": 1299600,
+   "totalRemaining": 568200,
+   "totalCosts": 1867800,
+   "notes": "30% on handover (568,200) of an original price of 1,894,000 (the DLD line 75,800 is 4% of it + 40; the page's Original Price + DLD 4% 1,969,760 is that price x 1.04). DLD registers Bay Grove Residences - Building 04 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's Q1 2028 (31 Mar 2028) is later and stands. DLD records no 1-bed sale in Building 04 over the last 12 months; across Bay Grove Residences, 1 at 2,000,000 (2,290 per sq ft; this unit 1,991 at its selling price). All checks pass."
+  },
   "roH8Vu": {
    "image": "https://distressonly.deals/media/units/467/be6e22c26f69.webp",
    "transcribedAt": "2026-12-10",
@@ -4484,6 +4565,28 @@
    "totalCosts": 1808520,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). This is a ready or fully paid unit: payment to seller equals the unit price. 1700000 + 68040 + 4200 + 35700 + 580 = 1808520, which matches both totals."
   },
+  "w6Aebw": {
+   "image": "https://distressonly.deals/media/units/475/ee93c0cc56e2.webp",
+   "transcribedAt": "2026-12-13",
+   "legible": true,
+   "unitPrice": 1475000,
+   "paymentToSeller": 545600,
+   "dldFee": 62000,
+   "trusteeFee": 5250,
+   "commission": 30975,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 929400
+    }
+   ],
+   "totalOnTransfer": 643825,
+   "totalRemaining": 929400,
+   "totalCosts": 1573225,
+   "notes": "60% on handover (929,400) of an original price of 1,549,000 (the DLD line 62,000 is 4% of it + 40; the page's Original Price + DLD 4% 1,610,960 is that price x 1.04). DLD registers no completion date for Nautica Two (Maritime City, 85% built in Dec 2026); its twin Nautica One, also 85% built, is registered for 31 Dec 2026, in line with the page's Q4 2026. DLD's 1-bed sales in Nautica Two over the last 12 months: 7, median 1,660,000 (2,650 per sq ft; this unit 2,398 at its selling price). All checks pass."
+  },
   "wR03vQ": {
    "image": "https://distressonly.deals/media/units/411/dd9b5caed711.webp",
    "transcribedAt": "2026-10-27",
@@ -4591,6 +4694,33 @@
    "totalRemaining": 0,
    "totalCosts": 1260070,
    "notes": "No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. Original price 1,250,000: the DLD line (50,040 - 40) / 4%, as the page's Original Price + DLD 4% (1,300,000 / 1.04) gives. Handover Q1 2027 on the page; DLD's register still shows 31 Mar 2026 for Binghatti Starlight (63% built), so the page's later date stands. All checks pass."
+  },
+  "yABwdt": {
+   "image": "https://distressonly.deals/media/units/477/b9fd5a16065f.webp",
+   "transcribedAt": "2026-12-13",
+   "legible": true,
+   "unitPrice": 2200000,
+   "paymentToSeller": 1482769,
+   "dldFee": 95671,
+   "trusteeFee": 5250,
+   "commission": 46200,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "01.01.2027",
+     "dueDate": "2027-01-01",
+     "amount": 239077
+    },
+    {
+     "label": "On Hdover (31.12.2027)",
+     "dueDate": "2027-12-31",
+     "amount": 478154
+    }
+   ],
+   "totalOnTransfer": 1629890,
+   "totalRemaining": 717231,
+   "totalCosts": 2347121,
+   "notes": "10% on 01.01.2027 (239,077) and 20% on handover, dated 31.12.2027 (478,154; the sheet misprints it 'On Hdover'), of an original price of 2,390,770 (both rows are whole percents of it; the page's Original Price + DLD 4% 2,486,401 is that price x 1.04 and the DLD line 95,671 is 4% of it + 40, rounded). DLD registers 350 Riverside Crescent (Sobha Hartland II) for completion on 30 Jun 2027, 63% built in Dec 2026: the page's Q4 2027 is later and stands. DLD's 2-bed sales in 350 Riverside Crescent over the last 12 months: 11, median 2,712,000 (2,350 per sq ft; this unit 2,187 at its selling price). All checks pass."
   },
   "yf9yI9": {
    "image": "https://distressonly.deals/media/units/355/c868beac3606.webp",
