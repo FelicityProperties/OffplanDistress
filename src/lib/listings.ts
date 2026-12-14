@@ -194,7 +194,7 @@ export function parseFilters(params: RawParams): DealFilters {
   };
 }
 
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 24;
 
 /**
  * The listed developers or communities (stored by their English name, config.ts) whose name in either language
