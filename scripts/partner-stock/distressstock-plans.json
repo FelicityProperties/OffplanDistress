@@ -344,14 +344,14 @@
    "notes": "Re-posted image: price cut from 3,150,000 (payment to seller 1,746,456 -> 1,706,456; commission 66,150 -> 65,310); DLD fee and plan unchanged. All checks pass."
   },
   "3NraCZ": {
-   "image": "https://distressonly.deals/media/units/303/906ce0e2580f.webp",
-   "transcribedAt": "2026-10-27",
+   "image": "https://distressonly.deals/media/units/303/9d1e1cce63c4.webp",
+   "transcribedAt": "2026-12-15",
    "legible": true,
-   "unitPrice": 41250000,
-   "paymentToSeller": 41250000,
-   "dldFee": 1650040,
+   "unitPrice": 39500000,
+   "paymentToSeller": 39500000,
+   "dldFee": 1580040,
    "trusteeFee": 4200,
-   "commission": 866250,
+   "commission": 829500,
    "otherOnTransfer": [
     {
      "label": "5. Title Deed Fee",
@@ -359,10 +359,10 @@
     }
    ],
    "instalments": [],
-   "totalOnTransfer": 43771070,
+   "totalOnTransfer": 41914320,
    "totalRemaining": 0,
-   "totalCosts": 43771070,
-   "notes": "The image adds up. It has no Payment Plan section and no Total Remaining Payment Plan row, so totalRemaining is null (in effect 0) and there are no instalments. This is a ready or fully paid unit: payment to seller equals the unit price, so paymentToSeller + 0 = unitPrice. Transfer rows: 41250000 + 1650040 + 4200 + 866250 + 580 = 43771070, which matches Total on Transfer and TOTAL COSTS FOR BUYER. The commission label reads (2%+VAT)."
+   "totalCosts": 41914320,
+   "notes": "The sheet was replaced by 15 Dec 2026 with the price cut from 41,250,000 to 39,500,000. Ready and vacant: no Payment Plan section, so there are no instalments and the payment to the seller is the whole price (paymentToSeller + 0 = unitPrice). The DLD fee (1,580,040, 4% of the price + 40) and the commission (829,500, 2% + VAT) fall with the price; the trustee fee (4,200) and the title deed fee (580) are unchanged. Transfer rows: 39,500,000 + 1,580,040 + 4,200 + 829,500 + 580 = 41,914,320, which matches Total on Transfer and TOTAL COSTS FOR BUYER. All checks pass."
   },
   "43JF8G": {
    "image": "https://distressonly.deals/media/units/351/71062f1b2782.webp",
@@ -2994,14 +2994,14 @@
    "notes": "No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. The DLD line (46,079 - 40) / 4% gives an original price of about 1,150,976, as the page's Original Price + DLD 4% (1,197,015 / 1.04) does. All checks pass."
   },
   "e79ieq": {
-   "image": "https://distressonly.deals/media/units/468/23b182162cfa.webp",
-   "transcribedAt": "2026-12-10",
+   "image": "https://distressonly.deals/media/units/468/4d76bd42fece.webp",
+   "transcribedAt": "2026-12-15",
    "legible": true,
-   "unitPrice": 3490000,
-   "paymentToSeller": 2354580,
-   "dldFee": 174720,
+   "unitPrice": 2990000,
+   "paymentToSeller": 1854580,
+   "dldFee": 174722,
    "trusteeFee": 5250,
-   "commission": 73290,
+   "commission": 62790,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -3020,10 +3020,10 @@
      "amount": 873400
     }
    ],
-   "totalOnTransfer": 2607840,
+   "totalOnTransfer": 2097342,
    "totalRemaining": 1135420,
-   "totalCosts": 3743260,
-   "notes": "3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the DLD line 174,720 is 4% of it + 40; the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft). All checks pass."
+   "totalCosts": 3232762,
+   "notes": "The sheet was replaced by 15 Dec 2026 with the price cut from 3,490,000 to 2,990,000: the payment to the seller falls by the same 500,000 (2,354,580 to 1,854,580) and the commission with the price (62,790); the plan is unchanged. 3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). The new sheet's DLD line reads 174,722, AED 2 more than 4% of that price + 40 (174,720 on the 10 Dec sheet); its Total on Transfer adds up with 174,722, and the rows still make the original price 4,367,000. DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built in Dec 2026: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft; this unit 2,351 at its selling price). All checks pass."
   },
   "eBxh4J": {
    "image": "https://distressonly.deals/media/units/427/a7c7be2746bd.webp",
@@ -3413,14 +3413,14 @@
    "notes": "All checks pass: 3086557+3441443 = 6528000. The instalments add up to 3441443 (3x688289 + 1376576). Transfer rows add up to 3504251. 3504251+3441443 = 6945694. The handover row prints an expected date, 31-DEC-2028, which I used as its dueDate. The third row prints a single-digit day: '7-FEB-2028'."
   },
   "k98rk4": {
-   "image": "https://distressonly.deals/media/units/472/1d690785f517.webp",
-   "transcribedAt": "2026-12-12",
+   "image": "https://distressonly.deals/media/units/472/d337310cb067.webp",
+   "transcribedAt": "2026-12-15",
    "legible": true,
-   "unitPrice": 2760000,
-   "paymentToSeller": 1196480,
+   "unitPrice": 2830000,
+   "paymentToSeller": 1266480,
    "dldFee": 156392,
    "trusteeFee": 5250,
-   "commission": 57960,
+   "commission": 59430,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -3429,10 +3429,10 @@
      "amount": 1563520
     }
    ],
-   "totalOnTransfer": 1416082,
+   "totalOnTransfer": 1487552,
    "totalRemaining": 1563520,
-   "totalCosts": 2979602,
-   "notes": "40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,577 at its selling price). All checks pass."
+   "totalCosts": 3051072,
+   "notes": "The sheet was replaced by 15 Dec 2026 with the price raised from 2,760,000 to 2,830,000: the payment to the seller rises by the same 70,000 (1,196,480 to 1,266,480) and the commission with the price (59,430); the plan is unchanged. 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,642 at its selling price). All checks pass."
   },
   "kBQp6r": {
    "image": "https://distressonly.deals/media/units/417/ff33079e1923.webp",
