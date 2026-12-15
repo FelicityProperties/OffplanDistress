@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-13T01:47:56Z",
+ "generatedAt": "2026-12-15T01:40:16Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -616,9 +616,9 @@
     "sizeSqft": 12000,
     "floor": "B+G+1+R",
     "view": "Burj Khalifa",
-    "originalPrice": 41250000,
-    "amountPaid": 41250000,
-    "askingPrice": 41250000,
+    "originalPrice": 39500000,
+    "amountPaid": 39500000,
+    "askingPrice": 39500000,
     "handoverDate": "2026-07-21",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
@@ -644,7 +644,7 @@
      "url": "https://distressonly.deals/media/units/303/6c73c11ff86f.webp"
     }
    ],
-   "notes": "Posted on DistressStock July 21, 2026: HOT LOT: 7-BR IN PARKWAYS. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
+   "notes": "Posted on DistressStock July 21, 2026: HOT LOT: 7-BR IN PARKWAYS. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price cut from 41,250,000 to 39,500,000. Ready and vacant: no Payment Plan section, so there are no instalments and the payment to the seller is the whole price (paymentToSeller + 0 = unitPrice). The DLD fee (1,580,040, 4% of the price + 40) and the commission (829,500, 2% + VAT) fall with the price; the trustee fee (4,200) and the title deed fee (580) are unchanged. Transfer rows: 39,500,000 + 1,580,040 + 4,200 + 829,500 + 580 = 41,914,320, which matches Total on Transfer and TOTAL COSTS FOR BUYER. All checks pass. Ready property (handover done)."
   },
   {
    "ref": "43JF8G",
@@ -5590,7 +5590,7 @@
     "view": "Sea",
     "originalPrice": 4367000,
     "amountPaid": 3231580,
-    "askingPrice": 2354580,
+    "askingPrice": 1854580,
     "handoverDate": "2027-07-31",
     "nextInstalmentDate": "2027-02-14",
     "nextInstalmentAmount": 131010,
@@ -5636,7 +5636,7 @@
      "url": "https://distressonly.deals/media/units/468/b4ac04417a12.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 09, 2026: DISTRESS DEAL: 1-BR IN DAMAC BAY - TOWER С. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the DLD line 174,720 is 4% of it + 40; the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft). All checks pass. Source: original price + DLD 4% = AED 4,541,720; selling price AED 3,490,000."
+   "notes": "Posted on DistressStock December 09, 2026: DISTRESS DEAL: 1-BR IN DAMAC BAY - TOWER С. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price cut from 3,490,000 to 2,990,000: the payment to the seller falls by the same 500,000 (2,354,580 to 1,854,580) and the commission with the price (62,790); the plan is unchanged. 3% on 14-Feb-2027 and on 15-May-2027 (131,010 each; the sheet lists May before Feb) and 20% on handover (873,400) of an original price of 4,367,000 (the page's Original Price + DLD 4% 4,541,720 is that price x 1.04 + 40). The new sheet's DLD line reads 174,722, AED 2 more than 4% of that price + 40 (174,720 on the 10 Dec sheet); its Total on Transfer adds up with 174,722, and the rows still make the original price 4,367,000. DLD registers Damac Bay Tower C (Marsa Dubai) for completion on 15 Jan 2027, 34% built in Dec 2026: the page's July 2027 is later and stands. DLD's 1-bed sales in Tower C over the last 12 months: 5, median 3,832,000 (4,150 per sq ft; this unit 2,351 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,541,720; selling price AED 2,990,000."
   },
   {
    "ref": "eBxh4J",
@@ -6423,7 +6423,7 @@
     "view": "Burj Al Arab",
     "originalPrice": 3908800,
     "amountPaid": 2345280,
-    "askingPrice": 1196480,
+    "askingPrice": 1266480,
     "handoverDate": "2027-03-31",
     "nextInstalmentDate": "2027-03-29",
     "nextInstalmentAmount": 1563520,
@@ -6459,7 +6459,7 @@
      "url": "https://distressonly.deals/media/units/472/7502040f9b09.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,577 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,760,000."
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price raised from 2,760,000 to 2,830,000: the payment to the seller rises by the same 70,000 (1,196,480 to 1,266,480) and the commission with the price (59,430); the plan is unchanged. 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,642 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,830,000."
   },
   {
    "ref": "kBQp6r",
