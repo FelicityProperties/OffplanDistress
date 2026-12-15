@@ -194,7 +194,7 @@ export function parseFilters(params: RawParams): DealFilters {
   };
 }
 
-export const PAGE_SIZE = 12;
+export const PAGE_SIZE = 24;
 
 /**
  * The listed developers or communities (stored by their English name, config.ts) whose name in either language
@@ -253,7 +253,7 @@ function dealConditions(f: DealFilters): SQL[] {
 // Source provenance is server-side only: manual entries, seller submissions and direct imports are our inventory.
 const directInventory = sql<boolean>`coalesce(${listings.source}->>'import', '') in ('', 'direct')`;
 const directFirst = sql`case when ${directInventory} and ${listings.createdByStaff} then 0 when ${directInventory} then 1 else 2 end asc`;
-const pinnedDirect = sql`case when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 136 then 0 when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 134 then 1 else 2 end asc`;
+const pinnedDirect = sql`case when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 161 then -1 when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 136 then 0 when ${directInventory} and ${listings.status} = 'live' and ${listings.refNo} = 134 then 1 else 2 end asc`;
 
 /** The ORDER BY of a /deals sort; the caller adds the newest first as the last tiebreak. */
 function dealOrder(sort: DealFilters["sort"]): SQL[] {
