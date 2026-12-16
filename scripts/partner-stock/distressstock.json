@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-15T01:40:16Z",
+ "generatedAt": "2026-12-16T01:43:08Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -645,6 +645,75 @@
     }
    ],
    "notes": "Posted on DistressStock July 21, 2026: HOT LOT: 7-BR IN PARKWAYS. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price cut from 41,250,000 to 39,500,000. Ready and vacant: no Payment Plan section, so there are no instalments and the payment to the seller is the whole price (paymentToSeller + 0 = unitPrice). The DLD fee (1,580,040, 4% of the price + 40) and the commission (829,500, 2% + VAT) fall with the price; the trustee fee (4,200) and the title deed fee (580) are unchanged. Transfer rows: 39,500,000 + 1,580,040 + 4,200 + 829,500 + 580 = 41,914,320, which matches Total on Transfer and TOTAL COSTS FOR BUYER. All checks pass. Ready property (handover done)."
+  },
+  {
+   "ref": "3hXS2k",
+   "url": "https://distressonly.deals/u/3hXS2k",
+   "posted": "2026-12-15",
+   "listing": {
+    "projectName": "Canal Crown 1",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Business Bay",
+    "communityOther": null,
+    "unitType": "1br",
+    "sizeSqft": 800,
+    "floor": "10-15",
+    "view": "City",
+    "originalPrice": 2087000,
+    "amountPaid": 1419160,
+    "askingPrice": 982160,
+    "handoverDate": "2027-12-31",
+    "nextInstalmentDate": "2026-12-20",
+    "nextInstalmentAmount": 83480,
+    "paymentPlan": [
+     {
+      "label": "20-DEC-2026",
+      "dueDate": "2026-12-20",
+      "amount": 83480
+     },
+     {
+      "label": "20-MAR-2027",
+      "dueDate": "2027-03-20",
+      "amount": 83480
+     },
+     {
+      "label": "20-JUN-2027",
+      "dueDate": "2027-06-20",
+      "amount": 83480
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 417400
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "3hXS2k-2b0aafdb.webp",
+     "url": "https://distressonly.deals/media/units/479/82175d53e261.webp"
+    },
+    {
+     "filename": "3hXS2k-aaa7c8c5.webp",
+     "url": "https://distressonly.deals/media/units/479/cec9a9e674bd.webp"
+    },
+    {
+     "filename": "3hXS2k-8caf4d9e.webp",
+     "url": "https://distressonly.deals/media/units/479/e204dd201dea.webp"
+    },
+    {
+     "filename": "3hXS2k-1881451d.webp",
+     "url": "https://distressonly.deals/media/units/479/29dd56d81972.webp"
+    },
+    {
+     "filename": "3hXS2k-k0.webp",
+     "url": "https://distressonly.deals/media/units/479/89014bfd7b40.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 15, 2026: DISTRESS DEAL: 1-BR IN CANAL CROWN 1. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 4% on 20.12.2026, 20.03.2027 and 20.06.2027 (83,480 each) and 20% on handover (417,400) of an original price of 2,087,000 (all four rows are whole percents of it; the page's Original Price + DLD 4% 2,170,520 is that price x 1.04 + 40, and the DLD line 83,522 is 4% + 40 of 2,170,520 / 1.04, AED 2 above 4% of 2,087,000 + 40). The first 4% falls due on 20 Dec 2026. DLD registers Canal Crown 1 (Business Bay) for completion on 28 Feb 2027, 42% built in Dec 2026: the page's Q4 2027 is later and stands. DLD's 1-bed sales in Canal Crown 1 over the last 12 months: 6, median 2,260,000 (2,720 per sq ft; this unit 2,063 at its selling price). All checks pass. Source: original price + DLD 4% = AED 2,170,520; selling price AED 1,650,000."
   },
   {
    "ref": "43JF8G",
@@ -2093,7 +2162,7 @@
     "amountPaid": 1831050,
     "askingPrice": 1312050,
     "handoverDate": "2028-09-30",
-    "nextInstalmentDate": "2026-12-15",
+    "nextInstalmentDate": "2027-04-15",
     "nextInstalmentAmount": 406900,
     "paymentPlan": [
      {
@@ -2142,7 +2211,7 @@
      "url": "https://distressonly.deals/media/units/476/096940bd5fcd.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN BAY GROVE RESIDENCES - BUILDING B12. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 15-Dec-2026 and 15-Apr-2027 (406,900 each), 5% on 15-Aug-2027 (203,450) and 30% on handover, dated 15-Dec-2027 (1,220,700), of an original price of 4,069,000 (the DLD line 162,800 is 4% of it + 40; the page's Original Price + DLD 4% 4,231,760 is that price x 1.04). The first instalment falls due on 15 Dec 2026, two days after this reading. The plan dates the handover payment 15-Dec-2027; the page says Q3 2028 and DLD registers Bay Grove Residences D - Building 12 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's date is later and stands. DLD's 2-bed sales in Building 12 over the last 12 months: 1, at 4,146,000 (2,590 per sq ft; this unit 2,220 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,231,760; selling price AED 3,550,000."
+   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN BAY GROVE RESIDENCES - BUILDING B12. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 15-Dec-2026 and 15-Apr-2027 (406,900 each), 5% on 15-Aug-2027 (203,450) and 30% on handover, dated 15-Dec-2027 (1,220,700), of an original price of 4,069,000 (the DLD line 162,800 is 4% of it + 40; the page's Original Price + DLD 4% 4,231,760 is that price x 1.04). The first instalment falls due on 15 Dec 2026, two days after this reading. The plan dates the handover payment 15-Dec-2027; the page says Q3 2028 and DLD registers Bay Grove Residences D - Building 12 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's date is later and stands. DLD's 2-bed sales in Building 12 over the last 12 months: 1, at 4,146,000 (2,590 per sq ft; this unit 2,220 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,231,760; selling price AED 3,550,000. 1 instalment(s) in the posted plan fall before today (15-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "IEUhui",
@@ -3229,7 +3298,7 @@
     "amountPaid": 875750,
     "askingPrice": 830750,
     "handoverDate": "2030-12-31",
-    "nextInstalmentDate": "2026-12-15",
+    "nextInstalmentDate": "2027-01-15",
     "nextInstalmentAmount": 28250,
     "paymentPlan": [
      {
@@ -3453,7 +3522,7 @@
      "url": "https://distressonly.deals/media/units/432/e3750e16d197.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 10, 2026: DISTRESS DEAL: 4-BR IN TAHITI. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Plan over two images: 1% a month (28,250) from 15-DEC-2026 to 15-JAN-2030 with 3% (84,750) in Feb 2027, Aug 2027 and Feb 2028, then 25% on handover; the DLD fee implies an original price of 2,825,000, as the page's 'Original Price + DLD 4%' does. All checks pass. Source: original price + DLD 4% = AED 2,938,000; selling price AED 2,780,000."
+   "notes": "Posted on DistressStock November 10, 2026: DISTRESS DEAL: 4-BR IN TAHITI. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Plan over two images: 1% a month (28,250) from 15-DEC-2026 to 15-JAN-2030 with 3% (84,750) in Feb 2027, Aug 2027 and Feb 2028, then 25% on handover; the DLD fee implies an original price of 2,825,000, as the page's 'Original Price + DLD 4%' does. All checks pass. Source: original price + DLD 4% = AED 2,938,000; selling price AED 2,780,000. 1 instalment(s) in the posted plan fall before today (15-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "QgAGrA",
@@ -5269,6 +5338,75 @@
    "removed": "2026-11-11"
   },
   {
+   "ref": "bPSP4e",
+   "url": "https://distressonly.deals/u/bPSP4e",
+   "posted": "2026-12-15",
+   "listing": {
+    "projectName": "Marina Place 1",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Rashid Yachts & Marina",
+    "unitType": "1br",
+    "sizeSqft": 817,
+    "floor": "5-10",
+    "view": "Community",
+    "originalPrice": 2161888,
+    "amountPaid": 1080945,
+    "askingPrice": 757057,
+    "handoverDate": "2028-12-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "50% Construction",
+      "dueDate": null,
+      "amount": 216189
+     },
+     {
+      "label": "70% Construction",
+      "dueDate": null,
+      "amount": 216189
+     },
+     {
+      "label": "90% Construction",
+      "dueDate": null,
+      "amount": 216189
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 432376
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "bPSP4e-cdc59769.webp",
+     "url": "https://distressonly.deals/media/units/478/69851f5e9120.webp"
+    },
+    {
+     "filename": "bPSP4e-5fb737d2.webp",
+     "url": "https://distressonly.deals/media/units/478/f400363672fe.webp"
+    },
+    {
+     "filename": "bPSP4e-a69dd593.webp",
+     "url": "https://distressonly.deals/media/units/478/0aefc987e755.webp"
+    },
+    {
+     "filename": "bPSP4e-4b82a04a.webp",
+     "url": "https://distressonly.deals/media/units/478/69dc56f180b5.webp"
+    },
+    {
+     "filename": "bPSP4e-k0.webp",
+     "url": "https://distressonly.deals/media/units/478/7bda54ba3641.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 15, 2026: DISTRESS DEAL: 1-BR IN MARINA PLACE 1. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% at 50%, 70% and 90% construction (216,189 each) and 20% on handover (432,376) of an original price of 2,161,888 (the 10% rows are whole percents of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 2,248,364 is that price x 1.04 and the DLD line 86,516 is 4% of it + 40, rounded). None of the remaining instalments has a date: all four are construction milestones or handover. DLD registers Marina Place 1 (Rashid Yachts & Marina) for completion on 31 Dec 2028, 4% built in Dec 2026, in line with the page's Q4 2028. DLD's 1-bed sales in Marina Place 1 over the last 12 months: 1, at 2,238,888 (2,740 per sq ft; this unit 2,250 at its selling price). All checks pass. Source: original price + DLD 4% = AED 2,248,364; selling price AED 1,838,000."
+  },
+  {
    "ref": "d7EGmK",
    "url": "https://distressonly.deals/u/d7EGmK",
    "posted": "2026-11-11",
@@ -6297,8 +6435,8 @@
     "amountPaid": 2389400,
     "askingPrice": 2263400,
     "handoverDate": "2028-03-31",
-    "nextInstalmentDate": "2026-12-15",
-    "nextInstalmentAmount": 367600,
+    "nextInstalmentDate": "2028-08-15",
+    "nextInstalmentAmount": 919000,
     "paymentPlan": [
      {
       "label": "15-DEC-2026",
@@ -6336,7 +6474,7 @@
      "url": "https://distressonly.deals/media/units/349/0c9183c9a44e.webp"
     }
    ],
-   "notes": "Posted on DistressStock August 28, 2026: DISTRESS DEAL: 2-BR IN VERVE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,600,000 to 3,550,000 (payment to seller 2,313,400 -> 2,263,400; commission 75,600 -> 74,550); DLD fee and plan unchanged (10% on 15-DEC-2026 and 25% on 15-AUG-2028 of the original price 3,676,000; no separate On Handover row). All checks pass. Source: original price + DLD 4% = AED 3,823,040; selling price AED 3,550,000."
+   "notes": "Posted on DistressStock August 28, 2026: DISTRESS DEAL: 2-BR IN VERVE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,600,000 to 3,550,000 (payment to seller 2,313,400 -> 2,263,400; commission 75,600 -> 74,550); DLD fee and plan unchanged (10% on 15-DEC-2026 and 25% on 15-AUG-2028 of the original price 3,676,000; no separate On Handover row). All checks pass. Source: original price + DLD 4% = AED 3,823,040; selling price AED 3,550,000. 1 instalment(s) in the posted plan fall before today (15-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "k2wIdV",
