@@ -1,3 +1,5 @@
+import { TransferRequest } from "@/components/TransferRequest";
+import { InvestorReports } from "@/components/BuyerOptions";
 import type { Metadata } from "next";
 import Link from "@/components/LocaleLink";
 import { headers } from "next/headers";
@@ -1243,6 +1245,12 @@ export default async function DealDetail({ params }: PageProps<"/deals/[ref]">) 
               </div>
               <p className="mt-3 text-xs text-muted-foreground">{t("cost.disclaimer")}</p>
               <p className="mt-1.5 text-xs text-muted-foreground">{t("cost.arrearsNote")}</p>
+              {dealBar && l.status === "live" && (
+                <>
+                  <TransferRequest key={l.id} project={l.projectName} reference={refCode(l.refNo)} url={canonicalUrl} />
+                  <InvestorReports locale={locale} placement="deal" />
+                </>
+              )}
             </section>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import { InvestorReports } from "@/components/BuyerOptions";
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { JsonLd } from "@/components/JsonLd";
@@ -52,6 +53,7 @@ export default async function MarketPage() {
       <MarketHero index={index} />
       {index.ready ? <DistressReport index={index} /> : <IndexPending index={index} />}
       {!index.ready && <div className="h-20 sm:h-24" aria-hidden />}
+      <div className="container-page pb-10"><InvestorReports locale={locale} placement="market" /></div>
       <Methodology />
       <CtaBand />
     </>

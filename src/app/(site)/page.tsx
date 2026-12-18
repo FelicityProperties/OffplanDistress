@@ -1,3 +1,4 @@
+import { InvestorReports } from "@/components/BuyerOptions";
 import Link from "@/components/LocaleLink";
 import {
   ArrowRight,
@@ -243,6 +244,7 @@ export default async function Home() {
             </Button>
           </div>
         )}
+        <InvestorReports locale={locale} placement="home" />
       </section>
 
       {/* The WhatsApp deals community, then the daily newsletter: two ways to get the deals above first */}

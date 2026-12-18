@@ -4,6 +4,8 @@ import { defineMessages } from "../define";
 // languages; Arabic counts are written as "label: number" so no plural forms are needed.
 export default defineMessages({
   en: {
+    "wa.place.transfer": "Transfer cost review",
+    "wa.place.shortlist": "Filtered shortlist",
     "meta.title": "Analytics",
     title: "Analytics",
     sub: "Who visits the site, how long they stay, where they come from and which visitors become leads. Your visits are never counted while you're signed in, nor from a device you mark below.",
@@ -191,6 +193,8 @@ export default defineMessages({
     "tile.hint": "Right now: {live} · Leads today: {leads}",
   },
   ar: {
+    "wa.place.transfer": "مراجعة تكاليف نقل الملكية",
+    "wa.place.shortlist": "خيارات مطابقة للبحث",
     "meta.title": "التحليلات",
     title: "التحليلات",
     sub: "من يزور الموقع، وكم يبقى، ومن أين يأتي، وأيّ الزوار يتحولون إلى عملاء محتملين. ولا تُحتسب زياراتك أبداً وأنت مسجّل الدخول، ولا من جهاز تستثنيه أدناه.",
@@ -376,6 +380,8 @@ export default defineMessages({
     "tile.hint": "الآن: {live} · العملاء المحتملون اليوم: {leads}",
   },
   zh: {
+    "wa.place.transfer": "核实过户费用",
+    "wa.place.shortlist": "按条件匹配房源",
     "meta.title": "访问分析",
     title: "访问分析",
     sub: "谁在访问网站、停留多久、来自哪里，以及哪些访客转化为潜在客户。您登录期间的访问一律不计入，您在下方标记的设备也不计入。",
