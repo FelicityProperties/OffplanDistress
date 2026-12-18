@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-16T01:52:14Z",
+ "generatedAt": "2026-12-18T09:11:42Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1254,6 +1254,65 @@
     }
    ],
    "notes": "Posted on DistressStock October 28, 2026: DISTRESS DEAL: 2-BR IN BINGHATTI SKYBLADE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 4,700,000 to 4,580,000 (payment to seller 2,186,173 -> 2,066,173; commission 98,700 -> 96,180); DLD fee and plan unchanged. All checks pass. Source: original price + DLD 4% = AED 5,179,199; selling price AED 4,580,000."
+  },
+  {
+   "ref": "7LO1eC",
+   "url": "https://distressonly.deals/u/7LO1eC",
+   "posted": "2026-12-16",
+   "listing": {
+    "projectName": "Greenway",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Emaar South",
+    "unitType": "townhouse",
+    "sizeSqft": 3512,
+    "floor": "G+2",
+    "view": null,
+    "originalPrice": 3609225,
+    "amountPaid": 2887379,
+    "askingPrice": 2518154,
+    "handoverDate": "2028-03-31",
+    "nextInstalmentDate": "2027-09-18",
+    "nextInstalmentAmount": 360923,
+    "paymentPlan": [
+     {
+      "label": "18-SEP-2027",
+      "dueDate": "2027-09-18",
+      "amount": 360923
+     },
+     {
+      "label": "On Handover (31-MAY-2028)",
+      "dueDate": "2028-05-31",
+      "amount": 360923
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony, Parking. Plot: 2,833 sq.ft. Built-up area: 3,512 sq.ft."
+   },
+   "photos": [
+    {
+     "filename": "7LO1eC-461acf32.webp",
+     "url": "https://distressonly.deals/media/units/481/940ef6fa6a83.webp"
+    },
+    {
+     "filename": "7LO1eC-9cf5650d.webp",
+     "url": "https://distressonly.deals/media/units/481/e68e683a70ca.webp"
+    },
+    {
+     "filename": "7LO1eC-45f8ed09.webp",
+     "url": "https://distressonly.deals/media/units/481/eb4181ed1387.webp"
+    },
+    {
+     "filename": "7LO1eC-f1cd4a26.webp",
+     "url": "https://distressonly.deals/media/units/481/1b62c7e2cd58.webp"
+    },
+    {
+     "filename": "7LO1eC-k0.webp",
+     "url": "https://distressonly.deals/media/units/481/bee4c95c57fc.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 4-BR IN GREENWAY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 18.09.2027 and 10% on handover, dated 31.05.2028 (360,923 each), of an original price of 3,609,225 (the DLD line 144,409 is 4% of it + 40 and both rows are 10% of it to the dirham; the page's Original Price + DLD 4% 3,753,599 is 3,609,230 x 1.04, AED 5 apart). The sheet dates handover 31 May 2028, two months after the page's Q1 2028. DLD registers no completion date for Greenway (Emaar South, 39% built in Dec 2026); its sister phase Greenway 2, 34% built, is registered for 31 May 2028, the sheet's date. With no registered date for Greenway itself, the page's Q1 2028 stands. DLD's 4-bed sales in Greenway over the last 12 months: 4, median 3,928,000 (1,180 per sq ft; this unit 923 at its selling price). All checks pass. Source: original price + DLD 4% = AED 3,753,599; selling price AED 3,240,000."
   },
   {
    "ref": "937kzL",
@@ -4777,7 +4836,8 @@
      "url": "https://distressonly.deals/media/units/448/eea2442766cd.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 20, 2026: DISTRESS DEAL: 1-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 25% (471,488) left to pay on handover, of an original price of 1,885,950: the DLD line (75,478 - 40) / 4%, as the page's Original Price + DLD 4% (1,961,388 / 1.04) gives. Handover Q2 2027 on the page; DLD's register still shows 30 Dec 2025 for Safa One Tower B (72.8% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,961,388; selling price AED 1,550,000."
+   "notes": "Posted on DistressStock November 20, 2026: DISTRESS DEAL: 1-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 25% (471,488) left to pay on handover, of an original price of 1,885,950: the DLD line (75,478 - 40) / 4%, as the page's Original Price + DLD 4% (1,961,388 / 1.04) gives. Handover Q2 2027 on the page; DLD's register still shows 30 Dec 2025 for Safa One Tower B (72.8% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,961,388; selling price AED 1,550,000.",
+   "removed": "2026-12-18"
   },
   {
    "ref": "XPEEyE",
@@ -6220,6 +6280,65 @@
    "notes": "Posted on DistressStock December 07, 2026: DISTRESS DEAL: 1-BR IN MANSORY RESIDENCE. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 09-Jan-2027 (180,889) and 50% on handover (904,445; 50% is 904,444) of an original price of 1,808,888 (the page's Original Price + DLD 4% 1,881,244 / 1.04; the DLD line 72,396 is 4% of it + 40; Amaal prices its units at …888). The page's Discount line (AED 382,244, 20.3%) does not match its own prices (it implies a selling price of 1,499,000); the plan and the page's Selling price agree on 1,465,000. DLD's register has one Amaal Emirates project in Ras Al Khor, Amaal 8, which matches Mansory Residences (same developer and area, Q4 2028 completion, 1-bed units of 660 to 930 sq ft): completion 31 Dec 2028, 11% built, so the page's Q4 2028 stands. DLD's 1-bed sales there over the last 12 months: median 1,989,000 (2,310 per sq ft). All checks pass. Source: original price + DLD 4% = AED 1,881,244; selling price AED 1,465,000."
   },
   {
+   "ref": "g4TrLJ",
+   "url": "https://distressonly.deals/u/g4TrLJ",
+   "posted": "2026-12-16",
+   "listing": {
+    "projectName": "Greenpoint",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Emaar South",
+    "unitType": "townhouse",
+    "sizeSqft": 2450,
+    "floor": "G+1",
+    "view": null,
+    "originalPrice": 3788888,
+    "amountPaid": 2652223,
+    "askingPrice": 2145835,
+    "handoverDate": "2029-03-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "90% Construction",
+      "dueDate": null,
+      "amount": 378889
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 757776
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony, Parking. Plot: 2,012 sq.ft. Built-up area: 2,450 sq.ft."
+   },
+   "photos": [
+    {
+     "filename": "g4TrLJ-3f044f42.webp",
+     "url": "https://distressonly.deals/media/units/480/3d95e57a5d5d.webp"
+    },
+    {
+     "filename": "g4TrLJ-f9024653.webp",
+     "url": "https://distressonly.deals/media/units/480/a51668d0f4a5.webp"
+    },
+    {
+     "filename": "g4TrLJ-1647f264.webp",
+     "url": "https://distressonly.deals/media/units/480/64eb9139f74a.webp"
+    },
+    {
+     "filename": "g4TrLJ-ebe53880.webp",
+     "url": "https://distressonly.deals/media/units/480/4757f2b9e088.webp"
+    },
+    {
+     "filename": "g4TrLJ-k0.webp",
+     "url": "https://distressonly.deals/media/units/480/9151392a807b.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 3-BR IN GREENPOINT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. All checks pass. Source: original price + DLD 4% = AED 3,940,444; selling price AED 3,282,500."
+  },
+  {
    "ref": "gYihWw",
    "url": "https://distressonly.deals/u/gYihWw",
    "posted": "2026-11-10",
@@ -6597,7 +6716,8 @@
      "url": "https://distressonly.deals/media/units/472/7502040f9b09.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price raised from 2,760,000 to 2,830,000: the payment to the seller rises by the same 70,000 (1,196,480 to 1,266,480) and the commission with the price (59,430); the plan is unchanged. 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,642 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,830,000."
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The sheet was replaced by 15 Dec 2026 with the price raised from 2,760,000 to 2,830,000: the payment to the seller rises by the same 70,000 (1,196,480 to 1,266,480) and the commission with the price (59,430); the plan is unchanged. 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the last 12 months: 7, median 3,709,000 (3,180 per sq ft; this unit 2,642 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,830,000.",
+   "removed": "2026-12-18"
   },
   {
    "ref": "kBQp6r",
@@ -7402,7 +7522,7 @@
     "amountPaid": 1181298,
     "askingPrice": 1181298,
     "handoverDate": "2027-12-31",
-    "nextInstalmentDate": "2026-12-17",
+    "nextInstalmentDate": "2027-01-17",
     "nextInstalmentAmount": 26915,
     "paymentPlan": [
      {
@@ -7492,7 +7612,7 @@
      "url": "https://distressonly.deals/media/units/318/28adb6070a11.webp"
     }
    ],
-   "notes": "Posted on DistressStock August 03, 2026: HOT LOT: 2-BR+STUDY IN AGUA 2. Figures are as posted — check the current statement of account with the listing broker before approval. 1 instalment(s) in the posted plan fall before today (17.11.2026): confirm whether they were paid."
+   "notes": "Posted on DistressStock August 03, 2026: HOT LOT: 2-BR+STUDY IN AGUA 2. Figures are as posted — check the current statement of account with the listing broker before approval. 2 instalment(s) in the posted plan fall before today (17.11.2026, 17.12.2026): confirm whether they were paid."
   },
   {
    "ref": "plHXvT",
@@ -8336,7 +8456,8 @@
      "url": "https://distressonly.deals/media/units/454/1437b7225675.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 25, 2026: DISTRESS DEAL: 1-BR IN BINGHATTI STARLIGHT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. Original price 1,250,000: the DLD line (50,040 - 40) / 4%, as the page's Original Price + DLD 4% (1,300,000 / 1.04) gives. Handover Q1 2027 on the page; DLD's register still shows 31 Mar 2026 for Binghatti Starlight (63% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,300,000; selling price AED 1,180,000."
+   "notes": "Posted on DistressStock November 25, 2026: DISTRESS DEAL: 1-BR IN BINGHATTI STARLIGHT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid, nothing left to the developer. Original price 1,250,000: the DLD line (50,040 - 40) / 4%, as the page's Original Price + DLD 4% (1,300,000 / 1.04) gives. Handover Q1 2027 on the page; DLD's register still shows 31 Mar 2026 for Binghatti Starlight (63% built), so the page's later date stands. All checks pass. Source: original price + DLD 4% = AED 1,300,000; selling price AED 1,180,000.",
+   "removed": "2026-12-18"
   },
   {
    "ref": "yABwdt",
@@ -8483,7 +8604,7 @@
     "originalPrice": 1190000,
     "amountPaid": 1190000,
     "askingPrice": 1190000,
-    "handoverDate": "2027-02-28",
+    "handoverDate": "2028-03-31",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
     "paymentPlan": [],
