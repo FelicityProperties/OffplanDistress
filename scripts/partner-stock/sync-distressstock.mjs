@@ -211,7 +211,11 @@ const COM_NAMES = {
   "rashid yachts & marina": "Rashid Yachts & Marina",
 };
 /** Project names misspelt on the site (lower case) → the developer's spelling, so the units share one project page. */
-const PROJECT_NAMES = { "canal flont residences": "Canal Front Residences" };
+const PROJECT_NAMES = {
+  "canal flont residences": "Canal Front Residences",
+  // Emaar South's Greenspoint, as DLD registers it (posted as "Greenpoint" on 16 Dec 2026).
+  greenpoint: "Greenspoint",
+};
 const FEATURE_KEYS = [
   "Balcony",
   "Parking",
@@ -582,6 +586,19 @@ export function planShares(price, rows) {
   }).length;
 }
 
+/**
+ * How many plan rows are a whole half-percent of `price` exactly, nothing rounded off: 360,923 is 10% of 3,609,230, but
+ * of 3,609,225 only rounded (360,922.5). Prices a few dirhams apart can share the same rows (planShares), but a row is an
+ * exact share of at most one of them.
+ */
+export function planExact(price, rows) {
+  return (rows ?? []).filter((r) => {
+    if (!(r?.amount > 0) || !Number.isInteger(price) || price <= 0) return false;
+    const k = Math.round((r.amount * 200) / price);
+    return k >= 1 && k <= 200 && price * k === r.amount * 200;
+  }).length;
+}
+
 function canon(value, list, mapping, names) {
   const v = pyStrip(value);
   if (!v) return [null, null];
@@ -764,13 +781,22 @@ export function buildEntry(u, plan, today, rules) {
   // Both lines are rounded to the dirham, and ÷ 0.04 makes the DLD line's rounding up to AED 50 on the price: between its
   // price and the posted line's readings within that (postedPrices), the instalments decide, as developers bill them in
   // whole half-percents of the SPA price (3,508,888: 10% = 350,889; 4,552,000: 5% = 227,600). The price most rows are a
-  // share of wins; with none better, the DLD line's stands.
+  // share of wins. On a tie, a reading of the posted line wins when the DLD line gives it too (4% of it + 40, to the
+  // dirham), it is more than a dirham from the DLD line's price, and more rows are exact shares of it (planExact).
+  // Greenway, 18 Dec 2026: posted 3,753,599 (3,609,230), DLD line 144,409 (3,609,225), two rows of 360,923, exactly 10% of
+  // 3,609,230. Otherwise the DLD line's price stands, even a few dirhams from the posted line's: that line can be off
+  // (Binghatti Skyblade's 4,980,000 is posted as 5,179,199, a dirham short), and a row billed to the dirham can be an exact
+  // share of a price a dirham away (25% of 4,108,025, 1,027,006.25, billed as 1,027,006, is exactly 25% of 4,108,024),
+  // so a reading a dirham from the DLD line's price never wins a tie.
   if (!ready && op != null) {
     const near = [op, ...postedPrices(origDld).filter((c) => Math.abs(c - op) <= 25 * ROUNDING_AED)];
+    const tieReading = (c) => Math.abs(c - near[0]) > 1 && p.dldFee != null && Math.abs(c * 0.04 + 40 - p.dldFee) <= 0.5;
     let best = planShares(op, p.instalments);
+    let exact = planExact(op, p.instalments);
     for (const c of near.slice(1)) {
       const n = planShares(c, p.instalments);
-      if (n > best) [op, best] = [c, n];
+      const e = planExact(c, p.instalments);
+      if (n > best || (n === best && e > exact && tieReading(c))) [op, best, exact] = [c, n, e];
     }
     // Some sheets work from an "original price" with the purchase's DLD 4% already in it (SPA × 1.04: Volta's 3,466,325
     // for an SPA price of 3,333,000), and the page's "Original Price + DLD 4%" adds the 4% again. The instalments, whole
