@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "@/components/LocaleLink";
 import { ChevronLeft, ChevronRight, Info, RotateCcw, SearchX, SlidersHorizontal, X } from "lucide-react";
+import { ShortlistLink } from "@/components/BuyerOptions";
 import { DealCard } from "@/components/DealCard";
 import { DealsToolbar, FilterPanel, SaveSearchButton } from "@/components/deals/DealFilters";
 import { NewsletterForm } from "@/components/NewsletterForm";
@@ -13,7 +14,7 @@ import { getLocale, getT } from "@/i18n/server";
 import type { TFn } from "@/i18n/translator";
 import { getCurrentUser } from "@/lib/auth";
 import type { MOTIVATION } from "@/lib/config";
-import { formatAEDCompact } from "@/lib/format";
+import { formatAED, formatAEDCompact } from "@/lib/format";
 import { dealFacets, PAGE_SIZE, parseFilters, searchDeals, watchedIds, type DealFilters } from "@/lib/listings";
 import { prefillEmail } from "@/lib/newsletter";
 import { communityName, developerName } from "@/lib/place-names";
@@ -44,9 +45,9 @@ type RawParams = Awaited<PageProps<"/deals">["searchParams"]>;
 type Chip = { key: string; label: string; href: string };
 
 /** The chip label for a cash-at-transfer or upfront range: "From AED 300K at transfer", "≤ AED 1M upfront", "A – B …". */
-function rangeLabel(kind: "transfer" | "cash", min: number | undefined, max: number | undefined, t: TFn<"deals">, locale: Locale) {
-  const lo = min ? formatAEDCompact(min, locale) : null;
-  const hi = max ? formatAEDCompact(max, locale) : null;
+function rangeLabel(kind: "transfer" | "cash", min: number | undefined, max: number | undefined, t: TFn<"deals">, locale: Locale, money = formatAEDCompact) {
+  const lo = min ? money(min, locale) : null;
+  const hi = max ? money(max, locale) : null;
   if (lo && hi) return t(kind === "transfer" ? "chips.transferRange" : "chips.cashRange", { min: lo, max: hi });
   if (hi) return t(kind === "transfer" ? "summary.maxTransfer" : "summary.maxCash", { amount: hi });
   if (lo) return t(kind === "transfer" ? "chips.transferFrom" : "chips.cashFrom", { amount: lo });
@@ -183,7 +184,16 @@ export default async function DealsPage({ searchParams }: PageProps<"/deals">) {
   // Keep the count bold inside the translated sentence: split the template around {count}.
   const [countBefore, countAfter = ""] = t(total === 1 ? "results.one" : "results.many").split("{count}");
   const { chips, clearHref } = activeChips(raw, filters, t, tc, locale);
-  const filterCount = chips.filter((c) => c.key !== "q").length;
+  // Use exact dirham limits in the request. On-screen chips round them to save space.
+  const selections = chips.filter((c) => c.key !== "q");
+  const filterCount = selections.length;
+  const shortlist = (
+    <ShortlistLink locale={locale} labels={selections.map(({ key, label }) => {
+      if (key === "transfer") return rangeLabel("transfer", filters.minTransfer, filters.maxTransfer, t, locale, formatAED);
+      if (key === "cash") return rangeLabel("cash", filters.minCash, filters.maxCash, t, locale, formatAED);
+      return label;
+    })} />
+  );
   const summary = summarize(filters, t, tc, locale);
 
   const pageHref = (page: number) => {
@@ -301,7 +311,12 @@ export default async function DealsPage({ searchParams }: PageProps<"/deals">) {
                     })}
                   </p>
                 )}
-                {rows.length > 0 && <SaveSearchButton summary={summary} />}
+                {rows.length > 0 && (
+                  <div className="flex flex-wrap items-center gap-3">
+                    {shortlist}
+                    <SaveSearchButton summary={summary} />
+                  </div>
+                )}
               </div>
             )}
 
@@ -322,6 +337,7 @@ export default async function DealsPage({ searchParams }: PageProps<"/deals">) {
                       </Link>
                     </Button>
                   )}
+                  {shortlist}
                   <SaveSearchButton summary={summary} tone="cta" />
                 </div>
               </div>

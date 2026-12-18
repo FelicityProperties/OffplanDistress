@@ -11,6 +11,8 @@ export const WHATSAPP_PLACES = [
   "estimate",
   "exit",
   "deal",
+  "transfer",
+  "shortlist",
   "claim",
   "assistant",
   // A join link of the WhatsApp deals community (src/components/WhatsAppCommunity.tsx), on whichever page.

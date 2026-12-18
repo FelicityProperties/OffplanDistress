@@ -3,6 +3,7 @@ import analytics from "./analytics";
 import app from "./app";
 import assistant from "./assistant";
 import auth from "./auth";
+import buyers from "./buyers";
 import common from "./common";
 import community from "./community";
 import dashboard from "./dashboard";
@@ -29,6 +30,7 @@ export const messages = {
   app,
   assistant,
   auth,
+  buyers,
   common,
   community,
   dashboard,
