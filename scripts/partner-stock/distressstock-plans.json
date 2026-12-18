@@ -668,6 +668,33 @@
    "totalCosts": 4880670,
    "notes": "Re-posted image: price cut from 4,700,000 to 4,580,000 (payment to seller 2,186,173 -> 2,066,173; commission 98,700 -> 96,180); DLD fee and plan unchanged. All checks pass."
   },
+  "7LO1eC": {
+   "image": "https://distressonly.deals/media/units/481/e7d214ce838d.webp",
+   "transcribedAt": "2026-12-18",
+   "legible": true,
+   "unitPrice": 3240000,
+   "paymentToSeller": 2518154,
+   "dldFee": 144409,
+   "trusteeFee": 5250,
+   "commission": 68040,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "18-SEP-2027",
+     "dueDate": "2027-09-18",
+     "amount": 360923
+    },
+    {
+     "label": "On Handover (31-MAY-2028)",
+     "dueDate": "2028-05-31",
+     "amount": 360923
+    }
+   ],
+   "totalOnTransfer": 2735853,
+   "totalRemaining": 721846,
+   "totalCosts": 3457699,
+   "notes": "10% on 18.09.2027 and 10% on handover, dated 31.05.2028 (360,923 each). The original price is read from the DLD line: 144,409 is 4% of 3,609,225 + 40, and both rows are 10% of it rounded (360,922.5). The page's Original Price + DLD 4%, 3,753,599, stands for 3,609,230 (x 1.04), which fits the DLD line too and makes both rows exactly 10%; with the rows fitting both prices, the build keeps the DLD line's, so the listing shows 3,609,225, AED 5 under the page's. The sheet dates handover 31 May 2028, two months after the page's Q1 2028. DLD registers no completion date for Greenway (Emaar South, 39% built in Dec 2026); its sister phase Greenway 2, 34% built, is registered for 31 May 2028, the sheet's date. With no registered date for Greenway itself, the page's Q1 2028 stands. DLD's 4-bed sales in Greenway over the last 12 months: 4, median 3,928,000 (1,180 per sq ft; this unit 923 at its selling price). The sheet's sums all check."
+  },
   "937kzL": {
    "image": "https://distressonly.deals/media/units/433/8325fc902d73.webp",
    "transcribedAt": "2026-11-13",
@@ -3296,6 +3323,33 @@
    "totalRemaining": 1085334,
    "totalCosts": 1573411,
    "notes": "10% on 09-Jan-2027 (180,889) and 50% on handover (904,445; 50% is 904,444) of an original price of 1,808,888 (the page's Original Price + DLD 4% 1,881,244 / 1.04; the DLD line 72,396 is 4% of it + 40; Amaal prices its units at …888). The page's Discount line (AED 382,244, 20.3%) does not match its own prices (it implies a selling price of 1,499,000); the plan and the page's Selling price agree on 1,465,000. DLD's register has one Amaal Emirates project in Ras Al Khor, Amaal 8, which matches Mansory Residences (same developer and area, Q4 2028 completion, 1-bed units of 660 to 930 sq ft): completion 31 Dec 2028, 11% built, so the page's Q4 2028 stands. DLD's 1-bed sales there over the last 12 months: median 1,989,000 (2,310 per sq ft). All checks pass."
+  },
+  "g4TrLJ": {
+   "image": "https://distressonly.deals/media/units/480/c6cef60a3ae3.webp",
+   "transcribedAt": "2026-12-18",
+   "legible": true,
+   "unitPrice": 3282500,
+   "paymentToSeller": 2145835,
+   "dldFee": 151596,
+   "trusteeFee": 5250,
+   "commission": 68932,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "90% Construction",
+     "dueDate": null,
+     "amount": 378889
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 757776
+    }
+   ],
+   "totalOnTransfer": 2371613,
+   "totalRemaining": 1136665,
+   "totalCosts": 3508278,
+   "notes": "10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. The listing's project name copies the page's spelling, Greenpoint: change it to Greenspoint at review. All checks pass."
   },
   "gYihWw": {
    "image": "https://distressonly.deals/media/units/434/86fef3113be9.webp",
