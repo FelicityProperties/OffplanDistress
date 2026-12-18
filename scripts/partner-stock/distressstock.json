@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-18T09:21:28Z",
+ "generatedAt": "2026-12-18T10:19:06Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1269,8 +1269,8 @@
     "sizeSqft": 3512,
     "floor": "G+2",
     "view": null,
-    "originalPrice": 3609225,
-    "amountPaid": 2887379,
+    "originalPrice": 3609230,
+    "amountPaid": 2887384,
     "askingPrice": 2518154,
     "handoverDate": "2028-03-31",
     "nextInstalmentDate": "2027-09-18",
@@ -1312,7 +1312,7 @@
      "url": "https://distressonly.deals/media/units/481/bee4c95c57fc.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 4-BR IN GREENWAY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 18.09.2027 and 10% on handover, dated 31.05.2028 (360,923 each). The original price is read from the DLD line: 144,409 is 4% of 3,609,225 + 40, and both rows are 10% of it rounded (360,922.5). The page's Original Price + DLD 4%, 3,753,599, stands for 3,609,230 (x 1.04), which fits the DLD line too and makes both rows exactly 10%; with the rows fitting both prices, the build keeps the DLD line's, so the listing shows 3,609,225, AED 5 under the page's. The sheet dates handover 31 May 2028, two months after the page's Q1 2028. DLD registers no completion date for Greenway (Emaar South, 39% built in Dec 2026); its sister phase Greenway 2, 34% built, is registered for 31 May 2028, the sheet's date. With no registered date for Greenway itself, the page's Q1 2028 stands. DLD's 4-bed sales in Greenway over the last 12 months: 4, median 3,928,000 (1,180 per sq ft; this unit 923 at its selling price). The sheet's sums all check. Source: original price + DLD 4% = AED 3,753,599; selling price AED 3,240,000."
+   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 4-BR IN GREENWAY. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 18.09.2027 and 10% on handover, dated 31.05.2028 (360,923 each), of an original price of 3,609,230: the page's Original Price + DLD 4%, 3,753,599, is that price x 1.04, the DLD line 144,409 is 4% of it + 40, rounded, and both rows are exactly 10% of it. The DLD line alone gives 3,609,225, of which the rows are 10% only rounded (360,922.5). The sheet dates handover 31 May 2028, two months after the page's Q1 2028. DLD registers no completion date for Greenway (Emaar South, 39% built in Dec 2026); its sister phase Greenway 2, 34% built, is registered for 31 May 2028, the sheet's date. With no registered date for Greenway itself, the page's Q1 2028 stands. DLD's 4-bed sales in Greenway over the last 12 months: 4, median 3,928,000 (1,180 per sq ft; this unit 923 at its selling price). All checks pass. Source: original price + DLD 4% = AED 3,753,599; selling price AED 3,240,000."
   },
   {
    "ref": "937kzL",
@@ -6284,7 +6284,7 @@
    "url": "https://distressonly.deals/u/g4TrLJ",
    "posted": "2026-12-16",
    "listing": {
-    "projectName": "Greenpoint",
+    "projectName": "Greenspoint",
     "developer": "Emaar",
     "developerOther": null,
     "community": "Other",
@@ -6336,7 +6336,7 @@
      "url": "https://distressonly.deals/media/units/480/9151392a807b.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 3-BR IN GREENPOINT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. The listing's project name copies the page's spelling, Greenpoint: change it to Greenspoint at review. All checks pass. Source: original price + DLD 4% = AED 3,940,444; selling price AED 3,282,500."
+   "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 3-BR IN GREENPOINT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. DLD spells the project Greenspoint and the page Greenpoint; our import uses DLD's spelling, so if the listing in review still shows Greenpoint, correct it there. All checks pass. Source: original price + DLD 4% = AED 3,940,444; selling price AED 3,282,500."
   },
   {
    "ref": "gYihWw",
