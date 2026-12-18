@@ -171,6 +171,10 @@
   text-transform: uppercase;
   color: oklch(0.98 0.005 85 / 0.62);
 }
+/* The page's figures strip overlaps the end of the film by 3.5rem (page.tsx): the last scene's label keeps above it. */
+.od-film__scene:last-of-type .od-film__caption {
+  bottom: calc(max(var(--app-bottom, 0px), env(safe-area-inset-bottom, 0px), 3.5rem) + 1.25rem);
+}
 html[dir="rtl"] .od-film__caption,
 html[lang^="zh"] .od-film__caption {
   letter-spacing: 0;
@@ -180,10 +184,15 @@ html[lang^="zh"] .od-film__caption {
  * The first scene is the page's hero: its copy is there from the first paint and materialises as the page loads
  * (never from fully transparent: the headline is often the largest text on screen, so it starts faint, not absent).
  * ------------------------------------------------------------------------------------------------------------------ */
+/* A word is a moving box only while it moves (motion.css). */
 @keyframes od-hero-word {
   from {
+    display: inline-block;
     opacity: 0.16;
     translate: 0 0.42em;
+  }
+  to {
+    display: inline-block;
   }
 }
 @keyframes od-hero-in {
@@ -229,6 +238,12 @@ html[lang^="zh"] .od-hero__title {
     opacity: 1;
   }
 }
+@keyframes od-film-up {
+  from,
+  to {
+    z-index: 0;
+  }
+}
 @keyframes od-film-copy-in {
   from {
     opacity: 0;
@@ -245,6 +260,19 @@ html[lang^="zh"] .od-hero__title {
     translate: 0 -2.5rem;
   }
 }
+/* A scene's copy takes no taps or clicks before it has come in and once it has gone (a link nobody can see must not
+   open); keyboard focus still reaches it. Animations of their own on other elements, so the fades stay on the
+   compositor. */
+@keyframes od-film-wait {
+  from {
+    pointer-events: none;
+  }
+}
+@keyframes od-film-gone {
+  to {
+    pointer-events: none;
+  }
+}
 @keyframes od-film-end {
   from {
     opacity: 0;
@@ -254,66 +282,94 @@ html[lang^="zh"] .od-hero__title {
   }
 }
 
-/* Cinematic mode. FilmEngine.tsx checks the same conditions before it loads a clip. */
+/* Cinematic mode. FilmEngine.tsx checks the same conditions before it loads a clip, and turns it off for the film
+   (data-still) when a scene's copy does not fit in its one-screen frame (a short or zoomed window, very large text). */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 500px) {
-    html[data-motion] .od-film__scene {
+    html[data-motion] .od-film:not([data-still]) .od-film__scene {
       height: calc(var(--len, 2.2) * 100svh);
       view-timeline: --scene block;
     }
     /* Each next scene starts one screen early, so its frame is already pinned where the previous one lets go. */
-    html[data-motion] .od-film__scene + .od-film__scene {
+    html[data-motion] .od-film:not([data-still]) .od-film__scene + .od-film__scene {
       margin-top: -100svh;
     }
-    html[data-motion] .od-film__frame {
+    html[data-motion] .od-film:not([data-still]) .od-film__frame {
       position: sticky;
       top: 0;
       height: 100svh;
       min-height: 0;
     }
-    html[data-motion] .od-film__scene + .od-film__scene .od-film__frame {
+    /* Until then the next frame is invisible, and kept under the one on screen so it takes none of its taps and clicks
+       (its own animation lifts it: the opacity one stays on the compositor). */
+    html[data-motion] .od-film:not([data-still]) .od-film__scene + .od-film__scene .od-film__frame {
       opacity: 0;
-      animation: od-film-on linear forwards;
+      z-index: -1;
+      animation:
+        od-film-on linear forwards,
+        od-film-up linear forwards;
       animation-timeline: --scene;
       animation-range: contain 0% contain 100%;
     }
-    html[data-motion] .od-film__video {
+    html[data-motion] .od-film:not([data-still]) .od-film__video {
       display: block;
       opacity: 0;
       transition: opacity 0.3s;
     }
-    html[data-motion] .od-film__media[data-ready] .od-film__video {
+    html[data-motion] .od-film:not([data-still]) .od-film__media[data-ready] .od-film__video {
       opacity: 1;
     }
     /* Until its clip is ready (or if it fails, or on a data-saving connection), a scene dissolves from its first frame
        to its last. */
-    html[data-motion] .od-film__poster-end {
+    html[data-motion] .od-film:not([data-still]) .od-film__poster-end {
       display: block;
       animation: od-film-end linear both;
       animation-timeline: --scene;
       animation-range: contain 15% contain 100%;
     }
-    html[data-motion] .od-film__media[data-ready] .od-film__poster-end {
+    /* Once the clip has faded in over it. */
+    html[data-motion] .od-film:not([data-still]) .od-film__media[data-ready] .od-film__poster-end {
       visibility: hidden;
+      transition: visibility 0s 0.3s;
     }
-    html[data-motion] .od-film__copy-in[data-in] > * {
+    html[data-motion] .od-film:not([data-still]) .od-film__copy-in[data-in] > * {
       animation: od-film-copy-in linear both;
       animation-timeline: --scene;
       animation-range: contain calc(var(--in) * 100% + var(--k, 0) * 3%) contain calc(var(--in) * 100% + var(--k, 0) * 3% + 12%);
     }
-    html[data-motion] .od-film__copy {
+    /* With the copy's last line (ScrollFilm sets --kmax): its buttons take taps from when they are half in. */
+    html[data-motion] .od-film:not([data-still]) .od-film__copy-in[data-in] {
+      animation: od-film-wait linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--in) * 100% + var(--kmax, 0) * 3%) contain calc(var(--in) * 100% + var(--kmax, 0) * 3% + 12%);
+    }
+    html[data-motion] .od-film:not([data-still]) .od-film__copy {
       animation: od-film-copy-out linear both;
       animation-timeline: --scene;
       animation-range: contain calc(var(--out) * 100%) contain calc(var(--out) * 100% + 10%);
     }
-    /* A keyboard user's focus brings the copy back wherever the film is. */
-    html[data-motion] .od-film__copy:focus-within {
+    html[data-motion] .od-film:not([data-still]) .od-film__row {
+      animation: od-film-gone linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--out) * 100%) contain calc(var(--out) * 100% + 10%);
+    }
+    /* A keyboard user's focus brings the scene back wherever the film is: its frame on top of the others, and its copy.
+       Keyboard focus only (:focus-visible): a link clicked with the mouse keeps the focus, and its scene must not stay
+       on top as the film moves on. */
+    html[data-motion] .od-film:not([data-still]) .od-film__scene:has(:focus-visible) .od-film__frame {
+      z-index: 1 !important;
+      opacity: 1 !important;
+    }
+    html[data-motion] .od-film:not([data-still]) .od-film__copy:has(:focus-visible) {
       opacity: 1 !important;
       translate: none !important;
     }
-    html[data-motion] .od-film__copy:focus-within .od-film__copy-in > * {
+    html[data-motion] .od-film:not([data-still]) .od-film__copy:has(:focus-visible) .od-film__copy-in > * {
       opacity: 1 !important;
       translate: none !important;
+    }
+    html[data-motion] .od-film:not([data-still]) .od-film__copy:has(:focus-visible) :is(.od-film__row, .od-film__copy-in) {
+      pointer-events: auto !important;
     }
   }
 }
@@ -340,6 +396,8 @@ html[lang^="zh"] .od-hero__title {
     position: static !important;
     height: auto !important;
     min-height: 0 !important;
+    opacity: 1 !important;
+    animation: none !important;
   }
   .od-film__copy {
     padding-block: 1rem !important;

@@ -65,6 +65,8 @@ function motionRuntime() {
             { clipPath: "inset(-.3em -.3em -.4em -.3em)", translate: "0 0" },
           ];
         case "word":
+          // A word span is inline (motion.css), so a phrase can be found in the page while it waits to appear; play()
+          // makes it a box that can move, for as long as it moves (wordMoving).
           return [
             { opacity: 0, translate: "0 112%" },
             { opacity: 1, translate: "0 0" },
@@ -78,6 +80,10 @@ function motionRuntime() {
           ];
       }
     };
+    var wordMoving: Keyframe[] = [
+      { display: "inline-block", opacity: 0, translate: "0 112%" },
+      { display: "inline-block", opacity: 1, translate: "0 0" },
+    ];
     var num = function (el: Element, attr: string, fallback: number) {
       var v = parseFloat(el.getAttribute(attr) || "");
       return isNaN(v) ? fallback : v;
@@ -167,7 +173,10 @@ function motionRuntime() {
       for (var i = 0; i < p.anims.length; i++) {
         var a = p.anims[i];
         var effect = a.effect as KeyframeEffect | null;
-        if (effect) effect.updateTiming({ delay: base + Math.min(order[i], cap) * step });
+        if (effect) {
+          if (p.targets[i].fx === "word") effect.setKeyframes(wordMoving);
+          effect.updateTiming({ delay: base + Math.min(order[i], cap) * step });
+        }
         a.play();
         a.finished.then(
           (function (x: Animation) {
@@ -180,23 +189,32 @@ function motionRuntime() {
       }
     };
 
+    // Shows a pending element as it is (its animations dropped).
+    var reveal = function (el: Element) {
+      var p = pending.get(el);
+      if (!p) return;
+      pending.delete(el);
+      io.unobserve(el);
+      for (var i = 0; i < p.anims.length; i++) p.anims[i].cancel();
+    };
     var showAll = function () {
-      pending.forEach(function (p) {
-        for (var i = 0; i < p.anims.length; i++) p.anims[i].cancel();
+      pending.forEach(function (_p, el) {
+        reveal(el);
       });
-      pending.clear();
     };
 
+    // Plays an element when it enters the screen (its bottom 7% excepted).
     var io = new IntersectionObserver(
       function (entries) {
         for (var i = 0; i < entries.length; i++) {
           var e = entries[i];
           var el = e.target as HTMLElement;
           if (fresh.has(el)) {
-            // In the page as it loaded: on screen (or above it), it has been seen and stays as it is.
+            // In the page as it loaded: on screen (or above it), it has been seen and stays as it is; further down, it
+            // waits until it comes close.
             fresh.delete(el);
-            if (e.boundingClientRect.top < w.innerHeight) io.unobserve(el);
-            else prepare(el);
+            io.unobserve(el);
+            if (e.boundingClientRect.top >= w.innerHeight) wait(el);
             continue;
           }
           if (e.isIntersecting) {
@@ -207,15 +225,41 @@ function motionRuntime() {
       },
       { rootMargin: "0px 0px -7% 0px" },
     );
-
-    var add = function (el: HTMLElement, dynamic: boolean) {
-      if (known.has(el)) return;
-      known.add(el);
-      if (dynamic) prepare(el);
-      else fresh.add(el);
-      io.observe(el);
+    // An element is hidden (its paused animation made) only once it is within a screen of arriving, so few are at a
+    // time: each one waiting to play is a layer of its own for the compositor.
+    var waiting = new Set<Element>();
+    var near = new IntersectionObserver(
+      function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          var e = entries[i];
+          if (!e.isIntersecting) continue;
+          var el = e.target as HTMLElement;
+          near.unobserve(el);
+          waiting.delete(el);
+          // Already on screen (a jump down the page): it shows as it is.
+          if (e.boundingClientRect.top < w.innerHeight) continue;
+          prepare(el);
+          io.observe(el);
+        }
+      },
+      { rootMargin: "0px 0px 100% 0px" },
+    );
+    var wait = function (el: Element) {
+      waiting.add(el);
+      near.observe(el);
     };
-    var scan = function (node: Node, dynamic: boolean) {
+
+    var off = false;
+    var add = function (el: HTMLElement, dynamic: HTMLElement[] | null) {
+      if (off || known.has(el)) return;
+      known.add(el);
+      if (dynamic) dynamic.push(el);
+      else {
+        fresh.add(el);
+        io.observe(el);
+      }
+    };
+    var scan = function (node: Node, dynamic: HTMLElement[] | null) {
       if (node.nodeType !== 1) return;
       var el = node as HTMLElement;
       if (el.hasAttribute("data-reveal")) add(el, dynamic);
@@ -223,13 +267,50 @@ function motionRuntime() {
       var list = el.querySelectorAll("[data-reveal]");
       for (var i = 0; i < list.length; i++) add(list[i] as HTMLElement, dynamic);
     };
-    new MutationObserver(function (records) {
-      var dynamic = d.readyState !== "loading";
+    // A page that was left takes its waiting elements with it.
+    var sweep = function () {
+      pending.forEach(function (_p, el) {
+        if (!el.isConnected) reveal(el);
+      });
+      waiting.forEach(function (el) {
+        if (el.isConnected) return;
+        near.unobserve(el);
+        waiting.delete(el);
+      });
+    };
+    var mo = new MutationObserver(function (records) {
+      // Added after the page loaded (a client navigation, a result rendered after a form): what is on screen, or close,
+      // starts hidden and plays as soon as it is on screen; the rest waits until it comes close.
+      var dynamic: HTMLElement[] | null = d.readyState !== "loading" ? [] : null;
+      var removed = false;
       for (var i = 0; i < records.length; i++) {
         var added = records[i].addedNodes;
         for (var j = 0; j < added.length; j++) scan(added[j], dynamic);
+        if (records[i].removedNodes.length) removed = true;
       }
-    }).observe(de, { childList: true, subtree: true });
+      if (removed && (pending.size || waiting.size)) sweep();
+      if (!dynamic || !dynamic.length) return;
+      // Every position first, then every change (one layout).
+      var tops: number[] = [];
+      for (i = 0; i < dynamic.length; i++) tops.push(dynamic[i].getBoundingClientRect().top);
+      for (i = 0; i < dynamic.length; i++) {
+        if (tops[i] < w.innerHeight * 2) {
+          prepare(dynamic[i]);
+          io.observe(dynamic[i]);
+        } else wait(dynamic[i]);
+      }
+    });
+    mo.observe(de, { childList: true, subtree: true });
+
+    // Keyboard focus on something still waiting to appear shows it at once (it may sit low on the screen, where
+    // nothing plays yet, and focus does not scroll to what is already on screen).
+    d.addEventListener("focusin", function (e) {
+      if (!pending.size) return;
+      var t = e.target as Node;
+      pending.forEach(function (_p, el) {
+        if (el.contains(t)) reveal(el);
+      });
+    });
 
     // At the very end of the page, whatever is on screen plays (it may never reach the line above the bottom edge).
     var endQueued = 0;
@@ -252,11 +333,17 @@ function motionRuntime() {
     );
 
     w.addEventListener("beforeprint", showAll);
+    // Reduced motion turned on while the site is open: everything shows, and from now on nothing moves (the CSS effects
+    // and the film's cinematic mode go with html[data-motion]).
     var stop = function () {
-      if (reduce.matches) {
-        showAll();
-        io.disconnect();
-      }
+      if (!reduce.matches || off) return;
+      off = true;
+      showAll();
+      io.disconnect();
+      near.disconnect();
+      waiting.clear();
+      mo.disconnect();
+      de.removeAttribute("data-motion");
     };
     if (reduce.addEventListener) reduce.addEventListener("change", stop);
 

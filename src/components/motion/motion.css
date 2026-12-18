@@ -22,14 +22,10 @@
 }
 
 /* ------------------------------------------------------------------------------------------------------------------
- * Split text (SplitText.tsx): every word is a box that can move; the spaces stay text, so lines break as before.
+ * Split text (SplitText.tsx): every word is a span that can move; the spaces stay text, so lines break as before. The
+ * spans stay inline, so find in page and links to a passage of text still match a heading's words together: a word is
+ * a moving box (inline-block) only while its animation runs (the animations set it).
  * ------------------------------------------------------------------------------------------------------------------ */
-[data-word] {
-  display: inline-block;
-}
-[data-word] > span {
-  display: inline-block;
-}
 /* The mask a line slides up behind (only while motion is on; generous, so accents and descenders are never cut). */
 html[data-motion] [data-reveal="lines"] [data-word] {
   clip-path: inset(-0.45em -0.15em -0.32em -0.15em);

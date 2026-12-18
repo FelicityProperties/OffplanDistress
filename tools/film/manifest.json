@@ -3,5 +3,5 @@
   "status": "Stand-in. These four clips are the scroll film of the owner's sister site, reused unchanged (as tools/film/prepare.sh encoded them there) until this site's own clips are approved and made.",
   "source": "AI-generated with Higgsfield for the sister site on 2026-12-18, with the owner's approval.",
   "chain": "Each clip starts on one keyframe and ends on the next, so the four play as one continuous shot: a dawn aerial of the city, down to a tower's open balcony, into the living room, across it to keys on the kitchen island, then back out to the city at dusk.",
-  "replace": "Put the new clips in tools/film/raw/ as scene-1.mp4 .. scene-4.mp4 and run tools/film/prepare.sh: it rewrites public/film/ and src/data/film.json. Record their prompts and job ids here."
+  "replace": "Put the new clips in tools/film/raw/ as scene-1.mp4 .. scene-4.mp4 and run tools/film/prepare.sh: it rewrites public/film/ and src/data/film.json. Record their prompts here. Keep generation job ids and account details out of this file: the repository is public."
 }

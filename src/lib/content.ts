@@ -1,7 +1,6 @@
 // Marketing content shared by several pages. Copy lives in the "home" i18n namespace; this file keeps
 // image URLs, the order of the FAQ and steps, and each step's icon id.
 
-export const HERO_IMAGE = "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=75";
 export const AUTH_IMAGE = "https://images.unsplash.com/photo-1518684079-3c830dcef090?auto=format&fit=crop&w=1400&q=75";
 
 /** FAQ entries, in display order. Question/answer copy: home `faq.<id>.q` / `faq.<id>.a`. */

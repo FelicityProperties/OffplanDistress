@@ -74,6 +74,8 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
   } as CSSProperties;
   let n = 0;
   const k = () => ({ "--k": n++ }) as CSSProperties;
+  // The copy's last line (its buttons, when it has any): film.css lets the copy take taps once that line is half in.
+  const lastLine = { "--kmax": [s.eyebrow, s.title, s.lead, s.cta, s.extra].filter(Boolean).length - 1 } as CSSProperties;
   const parts: TextPart[] = typeof s.title === "string" ? [{ text: s.title }] : s.title;
   return (
     <section
@@ -99,7 +101,7 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
         <div className="od-film__copy container-page">
           <div className="od-film__row">
             {/* The first scene is the page's hero: its copy is there from the first paint and materialises as it loads. */}
-            <div className="od-film__copy-in" data-in={first ? undefined : ""}>
+            <div className="od-film__copy-in" data-in={first ? undefined : ""} style={first ? undefined : lastLine}>
               {s.eyebrow ? (
                 typeof s.eyebrow === "string" ? (
                   <p className={cn("text-xs font-semibold tracking-[0.18em] text-gold uppercase rtl:tracking-normal", first && "od-hero__eyebrow")} style={k()}>

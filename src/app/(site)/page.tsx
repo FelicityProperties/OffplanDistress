@@ -154,8 +154,9 @@ export default async function Home() {
       </Link>
     </Button>
   );
+  // No backdrop blur over the moving film (it would be redrawn on every frame of the clip): a slightly stronger fill.
   const sell = (
-    <Button asChild size="lg" variant="heroOutline">
+    <Button asChild size="lg" variant="heroOutline" className="bg-primary-foreground/10 backdrop-blur-none">
       <Link href="/sell">{tc("sellMyUnit")}</Link>
     </Button>
   );
@@ -188,9 +189,8 @@ export default async function Home() {
           {sell}
         </>
       ),
-      // From 640px: on a phone the film's first screen keeps to the headline, the line under it and the buttons.
       extra: (
-        <ul className="hidden flex-wrap gap-x-6 gap-y-2.5 text-sm text-primary-foreground/80 sm:flex">
+        <ul className="flex flex-col gap-2.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
           {HERO_POINTS.map((id) => (
             <li key={id} className="inline-flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
