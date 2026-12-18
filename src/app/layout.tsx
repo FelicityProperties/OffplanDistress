@@ -5,6 +5,8 @@ import { OfflineBanner } from "@/components/app/OfflineBanner";
 import { ServiceWorkerRegistrar } from "@/components/app/ServiceWorker";
 import { JsonLd, organizationJsonLd } from "@/components/JsonLd";
 import { LocaleGuard } from "@/components/LocaleGuard";
+import { MotionHydrated } from "@/components/motion/MotionHydrated";
+import { MotionScript } from "@/components/motion/MotionScript";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider } from "@/i18n/client";
 import { dirOf, htmlLang, type Locale } from "@/i18n/config";
@@ -74,7 +76,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={htmlLang(locale)}
       dir={dirOf(locale)}
       className={`${inter.variable} ${fraunces.variable} ${plexArabic.variable} ${naskh.variable} h-full antialiased`}
+      // The motion runtime (MotionScript) marks <html data-motion> before hydration when motion is allowed.
+      suppressHydrationWarning
     >
+      <head>
+        <MotionScript />
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={organizationJsonLd()} />
         <I18nProvider locale={locale}>
@@ -87,6 +94,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <InstallPrompt />
           <OfflineBanner />
         </I18nProvider>
+        <MotionHydrated />
       </body>
     </html>
   );

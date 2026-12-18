@@ -7,6 +7,8 @@ export default defineMessages({
     "hero.titleStart": "Buy Dubai off-plan ",
     "hero.titleHighlight": "below launch price",
     "hero.titleEnd": ".",
+    // The home page's scroll film is AI-made and shows no real place or project: it says so in a corner of every scene.
+    "film.caption": "Illustrative film",
     "hero.sub":
       "Take over verified payment plans from owners who need out. We handle the developer NOC, the paperwork and the DLD transfer.",
 
@@ -122,6 +124,7 @@ export default defineMessages({
     "hero.titleStart": "اشترِ عقارات دبي على الخارطة ",
     "hero.titleHighlight": "بأقل من سعر الإطلاق",
     "hero.titleEnd": ".",
+    "film.caption": "فيلم توضيحي",
     "hero.sub":
       "تولَّ خطط دفع موثّقة من مُلّاك يحتاجون إلى البيع، ونحن نتكفّل بشهادة عدم الممانعة من المطوّر والإجراءات الورقية ونقل الملكية لدى دائرة الأراضي والأملاك.",
 
@@ -237,6 +240,7 @@ export default defineMessages({
     "hero.titleStart": "迪拜期房，",
     "hero.titleHighlight": "低于开盘价",
     "hero.titleEnd": "入手。",
+    "film.caption": "示意影片",
     "hero.sub":
       "从急需退出的业主手中，承接已核实的付款计划。开发商无异议函（NOC）、全部文件手续与迪拜土地局（DLD）过户，均由我们为您办理。",
 

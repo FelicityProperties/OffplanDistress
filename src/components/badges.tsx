@@ -3,6 +3,7 @@
 // Client module so the badges can read the visitor's language; every export takes plain, serialisable
 // props, so Server Components keep rendering them as before.
 import { useT } from "@/i18n/client";
+import { SplitText } from "@/components/motion/SplitText";
 import { cn } from "@/lib/utils";
 import type { MOTIVATION } from "@/lib/config";
 
@@ -66,8 +67,11 @@ export function SectionHeading({
   const sequence = /[→←]/.test(title);
   return (
     <div className={cn("max-w-2xl", center && "mx-auto text-center")}>
+      {/* Layered as it enters the screen (src/components/motion): the eyebrow fades in, the title's lines rise behind
+          their masks, the line under it follows. */}
       {eyebrow && (
         <p
+          data-reveal="fade"
           className={cn(
             "inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em]",
             dark ? "border-primary-foreground/15 bg-primary-foreground/5 text-gold" : "border-gold/30 bg-gold-soft/60 text-gold-foreground",
@@ -78,16 +82,23 @@ export function SectionHeading({
         </p>
       )}
       {/* Balanced lines below lg: no one-word (or one-character, in Chinese) last line on a phone. */}
-      <h2
+      <SplitText
+        as="h2"
+        text={title}
+        reveal
+        delay={eyebrow ? 80 : 0}
+        keepAll={sequence}
         className={cn(
           "mt-4 text-3xl font-semibold leading-tight max-lg:text-balance sm:text-[2.6rem]",
           sequence && "max-lg:break-keep",
           dark && "text-primary-foreground",
         )}
-      >
-        {title}
-      </h2>
-      {sub && <p className={cn("mt-3 text-base leading-relaxed", dark ? "text-primary-foreground/70" : "text-muted-foreground")}>{sub}</p>}
+      />
+      {sub && (
+        <p data-reveal="rise" data-reveal-delay="220" className={cn("mt-3 text-base leading-relaxed", dark ? "text-primary-foreground/70" : "text-muted-foreground")}>
+          {sub}
+        </p>
+      )}
     </div>
   );
 }

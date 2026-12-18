@@ -13,6 +13,7 @@ import { NavProgress } from "@/components/app/NavProgress";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Logo } from "@/components/Logo";
 import { MobileMenu } from "@/components/MobileMenu";
+import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { NavLinks } from "@/components/NavLinks";
 import { NotificationBell, type BellItem } from "@/components/NotificationBell";
 import { Button } from "@/components/ui/button";
@@ -193,6 +194,8 @@ export async function SiteHeader() {
             </div>
           </MobileMenu>
         </div>
+        {/* The gold line along the bottom edge that fills as the page is read (motion.css). */}
+        <ScrollProgress />
       </AutoHideHeader>
       {/* Below lg: the bottom tab bar, the on-screen keyboard watch and, everywhere, the navigation progress bar. */}
       <MobileTabBar role={user?.role === "admin" ? "admin" : user ? "user" : "visitor"} unread={bell?.unread ?? 0} />
