@@ -37,7 +37,7 @@
       "from": "k1",
       "to": "k2",
       "prompt": "One smooth, continuous drone flight from the start frame to the end frame. The camera glides down and forward toward the middle of the central tower, where its blue-tinted glass floors and slim balconies are already finished, and levels off square-on in front of one open balcony there. The bare concrete top floors, the construction netting and the yellow crane above stay unfinished and unchanged: they move up and out of the top of the frame as the camera descends, and they are never covered in glass. The tower stays upright, rigid and centred, with no roll and no orbit; its glass, mullions and balconies stay straight and solid. The city, the sea and the other buildings stay rigid and unchanged. Calm water, empty streets. No people, no text, no smoke.",
-      "made": "Generated from the prompt above (the second take), then edited with tools/film/whip.py: the take's frames 28-87 go by in 12 fast frames, blurred along the picture's own movement and more the faster it goes (a swoop toward the balcony); frames 0-27 and 88-120 are as generated. 73 frames in all.",
+      "made": "Generated from the prompt above (the second take), then edited with tools/film/whip.py: the take's frames 28-87 go by in 12 fast frames, each blurred along the picture's own movement and more the faster it goes (a swoop toward the balcony). The first and last of the 12 are a single frame of the take, blurred over its whole share of the swoop; the blur builds up over the four frames before it (the take's frames 24-27) and fades out over the five after it (the take's frames 88-92). Frames 0-23 and 93-120 are as generated. 73 frames in all.",
       "note": "Two takes. The first, aimed at the top floors, turned the bare frame into glass mid-flight; the second still grew a column of glass balconies up the bare floors from about its frame 30 and widened it over them until about frame 87, which the swoop hides."
     },
     "scene-2": {
@@ -53,7 +53,7 @@
     "scene-4": {
       "from": "k4",
       "to": "k5",
-      "made": "Not generated: tools/film/rewind.py builds it from the other three clips. The journey plays backwards (scene 3, 2 and 1 reversed, one sharp frame at a time, timed by how far the picture moves so its speed follows one smooth ease) over 96 frames, then the dawn aerial dissolves over 25 frames into k5. Its first frame is scene 3's last and its last frames are k5 itself.",
+      "made": "Not generated: tools/film/rewind.py builds it from the other three clips. The journey plays backwards (scene 3, 2 and 1 reversed, one whole frame at a time, timed by how far the picture moves in a phone's view so the pace stays even on a phone and on a desktop) over 96 frames: it sets off slowly from scene 3's last frame, plays scene 1's swoop backwards as scene 1's own blurred frames (40 down to 28, every second one), entered and left through scene 1's lightly blurred frames on either side of it (its 43 before, 26 and 24 after), and slows to a stop on the dawn aerial, which then dissolves over 25 frames into k5. Its first frame is scene 3's last and its last frames are k5 itself.",
       "note": "A generated pull-back from the keys to the dusk aerial (5 s) melted the keys and the room and made the facade ripple; the rebuilt clip uses only checked footage."
     }
   },
@@ -64,5 +64,5 @@
     "note": "four clips at 18.75, plus a second take of scene 1; the generated scene 4 was not used"
   },
   "sources": "The original files stay in the owner's Higgsfield library. Generation job ids and account details are kept out of this file: the repository is public.",
-  "replace": "Put new clips in tools/film/raw/ as scene-1.mp4 .. scene-4.mp4 (git-ignored) and run tools/film/prepare.sh: it rewrites public/film/ and src/data/film.json. Scene 1 as made: python3 tools/film/whip.py <second take> tools/film/raw/scene-1.mp4 27 88 12 1.5. To rebuild scene 4 from scenes 1-3: python3 tools/film/rewind.py tools/film/raw/scene-3.mp4 tools/film/raw/scene-2.mp4 tools/film/raw/scene-1.mp4 <k5.png> tools/film/raw/scene-4.mp4 96 121 28-39:5 2. Record prompts here."
+  "replace": "Put new clips in tools/film/raw/ as scene-1.mp4 .. scene-4.mp4 (git-ignored) and run tools/film/prepare.sh: it rewrites public/film/ and src/data/film.json. Scene 1 as made: python3 tools/film/whip.py <second take> tools/film/raw/scene-1.mp4 27 88 12 1.5 0.85,0.5,0.33,0.18,0.08 0.12,0.3,0.6,1.0. To rebuild scene 4 from scenes 1-3: python3 tools/film/rewind.py tools/film/raw/scene-3.mp4 tools/film/raw/scene-2.mp4 tools/film/raw/scene-1.mp4 <k5.png> tools/film/raw/scene-4.mp4 96 121 40,38,36,34,32,30,28. Record prompts here."
 }

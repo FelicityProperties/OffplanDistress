@@ -9,7 +9,7 @@
         "video": "/film/scene-1/wide.mp4",
         "width": 1600,
         "height": 900,
-        "bytes": 2604520,
+        "bytes": 2582095,
         "first": {
           "webp": "/film/scene-1/first-wide.webp",
           "avif": "/film/scene-1/first-wide.avif"
@@ -23,7 +23,7 @@
         "video": "/film/scene-1/tall.mp4",
         "width": 720,
         "height": 1280,
-        "bytes": 1400443,
+        "bytes": 1386240,
         "first": {
           "webp": "/film/scene-1/first-tall.webp",
           "avif": "/film/scene-1/first-tall.avif"
@@ -108,7 +108,7 @@
         "video": "/film/scene-4/wide.mp4",
         "width": 1600,
         "height": 900,
-        "bytes": 3820950,
+        "bytes": 3900762,
         "first": {
           "webp": "/film/scene-4/first-wide.webp",
           "avif": "/film/scene-4/first-wide.avif"
@@ -122,7 +122,7 @@
         "video": "/film/scene-4/tall.mp4",
         "width": 720,
         "height": 1280,
-        "bytes": 2321682,
+        "bytes": 2363525,
         "first": {
           "webp": "/film/scene-4/first-tall.webp",
           "avif": "/film/scene-4/first-tall.avif"
