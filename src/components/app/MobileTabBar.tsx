@@ -5,6 +5,7 @@ import { useLinkStatus } from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Heart, House, Search, ShieldCheck, Tag, UserRound, type LucideIcon } from "lucide-react";
 import Link from "@/components/LocaleLink";
+import { BAR_NAVIGATION } from "@/components/motion/PageTransition";
 import { useT } from "@/i18n/client";
 import { stripLocale } from "@/i18n/paths";
 import { cn } from "@/lib/utils";
@@ -134,6 +135,7 @@ export function MobileTabBar({ role, unread }: { role: TabRole; unread: number }
             <li key={tab.href}>
               <Link
                 href={tab.href}
+                transitionTypes={BAR_NAVIGATION}
                 aria-current={tab.active ? "page" : undefined}
                 onClick={(e) => again(e, tab)}
                 className="flex h-full select-none flex-col items-center justify-center gap-1 rounded-lg text-[11px] font-medium leading-none text-muted-foreground active:opacity-70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring aria-[current=page]:font-semibold aria-[current=page]:text-foreground rtl:text-xs [&:lang(zh)]:text-xs"

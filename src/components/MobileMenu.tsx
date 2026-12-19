@@ -43,6 +43,8 @@ export function MobileMenu({
       </SheetTrigger>
       <SheetContent
         side="end"
+        // One of the site's bars: what opens from it swaps the page at once (src/instrumentation-client.ts).
+        data-bar-nav=""
         className="w-72 overflow-y-auto"
         onClick={closeOnLink}
         onSubmit={() => setOpenOn(null)}

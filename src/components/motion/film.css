@@ -19,9 +19,8 @@
 .od-film[data-under-header] {
   margin-top: calc(var(--app-header-h) * -1);
 }
-.od-film__scene {
-  position: relative;
-}
+/* A scene is not positioned: from the second one on it overlaps the scene before (one screen, in cinematic mode), and a
+   positioned box there, empty as it is, would sit over that scene's frame and take its taps and clicks. */
 .od-film__frame {
   position: relative;
   display: grid;
@@ -59,6 +58,9 @@
 .od-film__scene[data-still="last"] .od-film__poster-end {
   display: block;
 }
+/* The shade behind the copy. In cinematic mode .od-film__shade goes with the copy and the .od-film__scrim in it comes
+   in with it, so a cut, where neither scene shows its copy, shows neither shade: one shade never flips to another. */
+.od-film__shade,
 .od-film__scrim {
   position: absolute;
   inset: 0;
@@ -67,11 +69,23 @@
 .od-film__scene[data-place="top"] .od-film__scrim {
   background: linear-gradient(180deg, oklch(0.16 0.05 262 / 0.88) 0%, oklch(0.16 0.05 262 / 0.55) 38%, transparent 68%);
 }
+/* Copy at the bottom runs high up a phone's frame (a line over its title, a long lead, the closing scene's buttons): its
+   shade reaches high, light over the top of the frame. */
 .od-film__scene[data-place="bottom"] .od-film__scrim {
-  background: linear-gradient(0deg, oklch(0.16 0.05 262 / 0.92) 0%, oklch(0.16 0.05 262 / 0.66) 34%, transparent 68%);
+  background: linear-gradient(0deg, oklch(0.16 0.05 262 / 0.92) 0%, oklch(0.16 0.05 262 / 0.74) 38%, oklch(0.16 0.05 262 / 0.5) 60%, oklch(0.16 0.05 262 / 0.22) 80%, transparent 95%);
+}
+/* On a short screen the same copy fills more of the frame. */
+@media (max-height: 760px) {
+  .od-film__scene[data-place="bottom"] .od-film__scrim {
+    background: linear-gradient(0deg, oklch(0.16 0.05 262 / 0.92) 0%, oklch(0.16 0.05 262 / 0.78) 38%, oklch(0.16 0.05 262 / 0.62) 60%, oklch(0.16 0.05 262 / 0.34) 80%, transparent 95%);
+  }
 }
 .od-film__scene[data-place="middle"] .od-film__scrim {
   background: radial-gradient(90% 70% at 50% 50%, oklch(0.16 0.05 262 / 0.72), oklch(0.16 0.05 262 / 0.35) 60%, transparent 90%);
+}
+/* The hero's copy runs far down a phone's frame, its buttons and checklist over the sea (wider screens: the veil below). */
+.od-film__scene:first-of-type[data-place="top"] .od-film__scrim {
+  background: linear-gradient(180deg, oklch(0.16 0.05 262 / 0.88) 0%, oklch(0.16 0.05 262 / 0.6) 45%, oklch(0.16 0.05 262 / 0.35) 75%, transparent 95%);
 }
 @media (min-width: 1024px) {
   .od-film__scene[data-align="start"][data-place="bottom"] .od-film__scrim,
@@ -92,6 +106,30 @@
     background:
       linear-gradient(270deg, oklch(0.16 0.05 262 / 0.55) 0%, oklch(0.16 0.05 262 / 0.2) 55%, oklch(0.16 0.05 262 / 0.35) 100%),
       linear-gradient(180deg, oklch(0.16 0.05 262 / 0.8) 0%, oklch(0.16 0.05 262 / 0.4) 45%, oklch(0.16 0.05 262 / 0.1) 75%);
+  }
+}
+/* A frame that grows to fit its copy (on a screen under 500px tall, or with the film in still mode because a scene's
+   copy is too tall for one screen: very large text, a zoomed window) can have copy anywhere in it, so the whole frame
+   is shaded, darkest behind where the copy starts. FilmEngine sets data-still without the cinematic mode too (reduced
+   motion, no scroll-driven animations) when a frame has grown past one screen. */
+.od-film[data-still] .od-film__scene[data-place="top"] .od-film__shade {
+  background: linear-gradient(180deg, oklch(0.16 0.05 262 / 0.9) 0%, oklch(0.16 0.05 262 / 0.7) 55%, oklch(0.16 0.05 262 / 0.45) 100%);
+}
+.od-film[data-still] .od-film__scene:not([data-place="top"]) .od-film__shade {
+  background: linear-gradient(0deg, oklch(0.16 0.05 262 / 0.9) 0%, oklch(0.16 0.05 262 / 0.7) 55%, oklch(0.16 0.05 262 / 0.45) 100%);
+}
+.od-film[data-still] .od-film__scrim {
+  display: none;
+}
+@media (max-height: 499.98px) {
+  .od-film__scene[data-place="top"] .od-film__shade {
+    background: linear-gradient(180deg, oklch(0.16 0.05 262 / 0.9) 0%, oklch(0.16 0.05 262 / 0.7) 55%, oklch(0.16 0.05 262 / 0.45) 100%);
+  }
+  .od-film__scene:not([data-place="top"]) .od-film__shade {
+    background: linear-gradient(0deg, oklch(0.16 0.05 262 / 0.9) 0%, oklch(0.16 0.05 262 / 0.7) 55%, oklch(0.16 0.05 262 / 0.45) 100%);
+  }
+  .od-film__scrim {
+    display: none;
   }
 }
 /* The copy keeps clear of the header at the top, and at the bottom of the caption, the floating buttons and, on a
@@ -154,8 +192,17 @@
 .od-film__scene[data-aside] .od-film__copy-in {
   max-width: 48rem;
 }
-/* A gradient clipped to its text would sit under the shadow, which greys the gold: it needs none (it is bright). */
-.od-film__copy-in .text-gradient-gold {
+/* The smaller lines (all but the title) also get a close shadow, which keeps their edges readable over the brightest
+   frames. */
+.od-film__copy-in > :not(h1, h2) {
+  text-shadow:
+    0 1px 3px oklch(0.16 0.05 262 / 0.75),
+    0 1px 24px oklch(0.16 0.05 262 / 0.45);
+}
+/* A gradient clipped to its text would sit under the shadow, which greys the gold: it needs none (it is bright). Nor do
+   the buttons, which draw their own fill (the gold one opaque, Sell's navy): a shadow there only smudges the label. */
+.od-film__copy-in .text-gradient-gold,
+.od-film__copy-in a {
   text-shadow: none;
 }
 /* Bottom start corner in every language: the WhatsApp button holds the bottom end corner on every page. */
@@ -165,15 +212,25 @@
   bottom: calc(max(var(--app-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 1.25rem);
   inset-inline-start: max(1rem, env(safe-area-inset-left, 0px));
   max-width: calc(100% - 7rem);
+  /* It stays while the shades come and go, so it has a small navy backing of its own: it reads the same over every
+     frame, the brightest ones too, shaded or not. */
+  padding: 0.3125rem 0.625rem;
+  border-radius: 1rem;
+  background: oklch(0.16 0.05 262 / 0.66);
   font-size: 0.6875rem;
+  line-height: 1.2;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: oklch(0.98 0.005 85 / 0.62);
+  color: oklch(0.98 0.005 85 / 0.9);
 }
 /* The page's figures strip overlaps the end of the film by 3.5rem (page.tsx): the last scene's label keeps above it. */
 .od-film__scene:last-of-type .od-film__caption {
   bottom: calc(max(var(--app-bottom, 0px), env(safe-area-inset-bottom, 0px), 3.5rem) + 1.25rem);
+}
+/* …and copy placed at the bottom of the last scene keeps above that label. */
+.od-film__scene:last-of-type[data-place="bottom"] .od-film__copy {
+  padding-block-end: calc(max(var(--app-bottom, 0px), env(safe-area-inset-bottom, 0px), 3.5rem) + 4rem);
 }
 html[dir="rtl"] .od-film__caption,
 html[lang^="zh"] .od-film__caption {
@@ -281,6 +338,19 @@ html[lang^="zh"] .od-hero__title {
     opacity: 1;
   }
 }
+@keyframes od-film-shade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes od-film-shade-out {
+  to {
+    opacity: 0;
+  }
+}
 
 /* Cinematic mode. FilmEngine.tsx checks the same conditions before it loads a clip, and turns it off for the film
    (data-still) when a scene's copy does not fit in its one-screen frame (a short or zoomed window, very large text). */
@@ -289,6 +359,10 @@ html[lang^="zh"] .od-hero__title {
     html[data-motion] .od-film:not([data-still]) .od-film__scene {
       height: calc(var(--len, 2.2) * 100svh);
       view-timeline: --scene block;
+      /* Measured over the whole screen, as FilmEngine measures a scene: the default (auto) takes the page's
+         scroll-padding off the top (it keeps anchors clear of the sticky header), and each next frame would then take
+         over that much early, before the clip under it has reached its last frame. */
+      view-timeline-inset: 0px;
     }
     /* Each next scene starts one screen early, so its frame is already pinned where the previous one lets go. */
     html[data-motion] .od-film:not([data-still]) .od-film__scene + .od-film__scene {
@@ -311,13 +385,15 @@ html[lang^="zh"] .od-hero__title {
       animation-timeline: --scene;
       animation-range: contain 0% contain 100%;
     }
+    /* It fades in once its clip is ready, and goes at once when the clip is released: a fade-out would show the first
+       frame of the next clip loaded into it (the tall or wide one after a turn) before it is moved to the right one. */
     html[data-motion] .od-film:not([data-still]) .od-film__video {
       display: block;
       opacity: 0;
-      transition: opacity 0.3s;
     }
     html[data-motion] .od-film:not([data-still]) .od-film__media[data-ready] .od-film__video {
       opacity: 1;
+      transition: opacity 0.3s;
     }
     /* Until its clip is ready (or if it fails, or on a data-saving connection), a scene dissolves from its first frame
        to its last. */
@@ -331,6 +407,12 @@ html[lang^="zh"] .od-hero__title {
     html[data-motion] .od-film:not([data-still]) .od-film__media[data-ready] .od-film__poster-end {
       visibility: hidden;
       transition: visibility 0s 0.3s;
+    }
+    /* Smoothness (FilmEngine): the hidden dissolve also stops. Chrome can't run an animation of a hidden element on the
+       compositor, so it kept re-layering the page on every frame of scrolling. Paused rather than removed: the clip
+       fades in over it where it stands. */
+    html[data-motion] .od-film:not([data-still]) .od-film__media[data-ready] .od-film__poster-end {
+      animation-play-state: paused;
     }
     html[data-motion] .od-film:not([data-still]) .od-film__copy-in[data-in] > * {
       animation: od-film-copy-in linear both;
@@ -353,6 +435,17 @@ html[lang^="zh"] .od-hero__title {
       animation-timeline: --scene;
       animation-range: contain calc(var(--out) * 100%) contain calc(var(--out) * 100% + 10%);
     }
+    /* The shade comes in with the copy's first line (the hero's is there from the start) and goes with the copy. */
+    html[data-motion] .od-film:not([data-still]) .od-film__scene + .od-film__scene .od-film__scrim {
+      animation: od-film-shade-in linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--in) * 100%) contain calc(var(--in) * 100% + 12%);
+    }
+    html[data-motion] .od-film:not([data-still]) .od-film__shade {
+      animation: od-film-shade-out linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--out) * 100%) contain calc(var(--out) * 100% + 10%);
+    }
     /* A keyboard user's focus brings the scene back wherever the film is: its frame on top of the others, and its copy.
        Keyboard focus only (:focus-visible): a link clicked with the mouse keeps the focus, and its scene must not stay
        on top as the film moves on. */
@@ -363,6 +456,9 @@ html[lang^="zh"] .od-hero__title {
     html[data-motion] .od-film:not([data-still]) .od-film__copy:has(:focus-visible) {
       opacity: 1 !important;
       translate: none !important;
+    }
+    html[data-motion] .od-film:not([data-still]) .od-film__frame:has(.od-film__copy :focus-visible) :is(.od-film__shade, .od-film__scrim) {
+      opacity: 1 !important;
     }
     html[data-motion] .od-film:not([data-still]) .od-film__copy:has(:focus-visible) .od-film__copy-in > * {
       opacity: 1 !important;
@@ -376,7 +472,7 @@ html[lang^="zh"] .od-hero__title {
 
 @media print {
   .od-film__media,
-  .od-film__scrim,
+  .od-film__shade,
   .od-film__caption,
   .od-film__aside {
     display: none !important;

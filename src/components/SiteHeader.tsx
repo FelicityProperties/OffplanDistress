@@ -13,6 +13,7 @@ import { NavProgress } from "@/components/app/NavProgress";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { Logo } from "@/components/Logo";
 import { MobileMenu } from "@/components/MobileMenu";
+import { BAR_NAVIGATION } from "@/components/motion/PageTransition";
 import { ScrollProgress } from "@/components/motion/ScrollProgress";
 import { NavLinks } from "@/components/NavLinks";
 import { NotificationBell, type BellItem } from "@/components/NotificationBell";
@@ -98,7 +99,7 @@ export async function SiteHeader() {
               page container's width on any wider screen too). */}
           <div className="flex min-w-0 items-center gap-1 lg:shrink-0">
             <HeaderBack />
-            <Link href="/" aria-label={BRAND.name}>
+            <Link href="/" transitionTypes={BAR_NAVIGATION} aria-label={BRAND.name}>
               <Logo />
             </Link>
           </div>
@@ -117,7 +118,7 @@ export async function SiteHeader() {
                 {user.role === "admin" && (
                   <Button asChild variant="ghost" className="rounded-full max-xl:px-2.5">
                     {/* icon-only below xl so the bar fits on one line at 1024–1279px */}
-                    <Link href="/admin" aria-label={t("admin")} title={t("admin")}>
+                    <Link href="/admin" transitionTypes={BAR_NAVIGATION} aria-label={t("admin")} title={t("admin")}>
                       <ShieldCheck /> <span className="hidden xl:inline">{t("admin")}</span>
                     </Link>
                   </Button>
@@ -126,7 +127,7 @@ export async function SiteHeader() {
                 {/* An admin's bar already names the console beside it: their account button is the icon alone. Anyone
                     else's shows their name from xl, a long one cut short. */}
                 <Button asChild className={user.role === "admin" ? "rounded-full px-3" : "rounded-full max-xl:px-3"}>
-                  <Link href="/dashboard" aria-label={t("myAccount")} title={t("myAccount")}>
+                  <Link href="/dashboard" transitionTypes={BAR_NAVIGATION} aria-label={t("myAccount")} title={t("myAccount")}>
                     <LayoutDashboard />
                     {user.role !== "admin" && (
                       <span className="hidden max-w-48 truncate xl:block">{firstName ? t("accountOf", { name: firstName }) : t("myAccount")}</span>
@@ -142,10 +143,10 @@ export async function SiteHeader() {
             ) : (
               <>
                 <Button asChild variant="ghost" className="rounded-full">
-                  <Link href="/login">{t("logIn")}</Link>
+                  <Link href="/login" transitionTypes={BAR_NAVIGATION}>{t("logIn")}</Link>
                 </Button>
                 <Button asChild className="rounded-full px-4 xl:px-5">
-                  <Link href="/signup">{t("getStarted")}</Link>
+                  <Link href="/signup" transitionTypes={BAR_NAVIGATION}>{t("getStarted")}</Link>
                 </Button>
               </>
             )}
@@ -163,12 +164,12 @@ export async function SiteHeader() {
                 {user ? (
                   <>
                     <Button asChild className="h-11">
-                      <Link href="/dashboard">{t("myAccount")}</Link>
+                      <Link href="/dashboard" transitionTypes={BAR_NAVIGATION}>{t("myAccount")}</Link>
                     </Button>
                     {bell && <NotificationBell variant="full" unread={bell.unread} items={bell.items} />}
                     {user.role === "admin" && (
                       <Button asChild variant="outline" className="h-11">
-                        <Link href="/admin">{t("admin")}</Link>
+                        <Link href="/admin" transitionTypes={BAR_NAVIGATION}>{t("admin")}</Link>
                       </Button>
                     )}
                     <form action={logout} className="grid">
@@ -180,10 +181,10 @@ export async function SiteHeader() {
                 ) : (
                   <>
                     <Button asChild variant="outline" className="h-11">
-                      <Link href="/login">{t("logIn")}</Link>
+                      <Link href="/login" transitionTypes={BAR_NAVIGATION}>{t("logIn")}</Link>
                     </Button>
                     <Button asChild className="h-11">
-                      <Link href="/signup">{t("getStarted")}</Link>
+                      <Link href="/signup" transitionTypes={BAR_NAVIGATION}>{t("getStarted")}</Link>
                     </Button>
                   </>
                 )}

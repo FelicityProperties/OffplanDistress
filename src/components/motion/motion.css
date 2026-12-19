@@ -26,6 +26,18 @@
  * spans stay inline, so find in page and links to a passage of text still match a heading's words together: a word is
  * a moving box (inline-block) only while its animation runs (the animations set it).
  * ------------------------------------------------------------------------------------------------------------------ */
+/* A word never breaks inside itself (after the hyphen of "off-plan"): it cannot while it moves, so its lines stay the
+   same when it stops. The lines still break at the spaces and between Chinese characters (both outside the words). */
+[data-word] {
+  white-space: nowrap;
+}
+/* A gradient clipped to the text paints only inside its box, which while the word moves is no taller than its line:
+   0.3em more above and below (the layout never sees it) keeps the gold on accents and descenders (the hamza of أ, a
+   "p"). */
+[data-word] > .text-gradient-gold {
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
 /* The mask a line slides up behind (only while motion is on; generous, so accents and descenders are never cut). */
 html[data-motion] [data-reveal="lines"] [data-word] {
   clip-path: inset(-0.45em -0.15em -0.32em -0.15em);
@@ -154,6 +166,7 @@ html[data-motion][dir="rtl"] .od-progress {
  * Page transitions (PageTransition.tsx with React's <ViewTransition>, in src/app/(site)/template.tsx): the old page
  * fades and lifts away, the new one rises in. The header and the phone's tab bar are anchored: named only while a
  * transition runs (a named element is a backdrop root, which would stop the header's glass blurring the page).
+ * The bars' own links swap the page at once (BAR_NAVIGATION): a named element takes no taps while the transition runs.
  * ------------------------------------------------------------------------------------------------------------------ */
 ::view-transition {
   pointer-events: none;
@@ -163,6 +176,57 @@ html:active-view-transition [data-app-header] {
 }
 html:active-view-transition [data-tabbar] {
   view-transition-name: od-tabbar;
+}
+/* The bars' own links (BAR_NAVIGATION) swap the page at once and leave the bars live. React passes their type to the
+   transition but can drop it when the navigation suspends, so the tap also marks the page (html[data-od-bar], set in
+   src/instrumentation-client.ts until that transition is over). */
+html:active-view-transition-type(od-bar) :is([data-app-header], [data-tabbar]),
+html[data-od-bar]:active-view-transition :is([data-app-header], [data-tabbar]) {
+  view-transition-name: none;
+}
+html:active-view-transition-type(od-bar)::view-transition-group(*),
+html:active-view-transition-type(od-bar)::view-transition-old(*),
+html:active-view-transition-type(od-bar)::view-transition-new(*),
+html[data-od-bar]::view-transition-group(*),
+html[data-od-bar]::view-transition-old(*),
+html[data-od-bar]::view-transition-new(*) {
+  animation: none !important;
+}
+/* Without the type React names the old and the new page (the template's <ViewTransition>), and with no animation both
+   pictures would be painted at once, over the live bars, until the transition ends. The mark keeps the page unnamed
+   (!important beats the name React sets inline), so the swap captures nothing, as with the type. */
+html[data-od-bar] #main > * {
+  view-transition-name: none !important;
+}
+/* While a page rises in, a tap on a bar must not reach the page under it (a deal card behind the tab bar): an empty
+   shield over each bar takes it, and nothing happens. */
+html:active-view-transition body::before,
+html:active-view-transition body::after {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  /* Above the bars (z-40), below the menu sheet (z-50), the progress line (z-60) and toasts. */
+  z-index: 45;
+}
+html:active-view-transition body::before {
+  top: 0;
+  height: var(--app-header-h);
+}
+/* The language bar above the header (LanguageBar.tsx) is not part of the transition: it stays above the shield and
+   keeps its taps. */
+html:active-view-transition [data-lang-bar] {
+  position: relative;
+  z-index: 46;
+}
+html:active-view-transition body::after {
+  bottom: 0;
+  height: var(--app-bottom, 0px);
+}
+html:active-view-transition-type(od-bar) body::before,
+html:active-view-transition-type(od-bar) body::after,
+html[data-od-bar]:active-view-transition body::before,
+html[data-od-bar]:active-view-transition body::after {
+  content: none;
 }
 ::view-transition-group(od-header),
 ::view-transition-group(od-tabbar) {
@@ -181,7 +245,7 @@ html:active-view-transition [data-tabbar] {
   animation: 160ms var(--ease-in) both od-vt-out;
 }
 ::view-transition-new(.od-page-in) {
-  animation: 420ms var(--ease-out) 90ms both od-vt-in;
+  animation: 360ms var(--ease-out) 60ms both od-vt-in;
 }
 @keyframes od-vt-out {
   to {

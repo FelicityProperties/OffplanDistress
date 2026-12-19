@@ -97,7 +97,10 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
             </>
           ) : null}
         </div>
-        <div className="od-film__scrim" />
+        {/* Two layers, so that the shade can come in with the copy and go with it (film.css). */}
+        <div className="od-film__shade">
+          <div className="od-film__scrim" />
+        </div>
         <div className="od-film__copy container-page">
           <div className="od-film__row">
             {/* The first scene is the page's hero: its copy is there from the first paint and materialises as it loads. */}
