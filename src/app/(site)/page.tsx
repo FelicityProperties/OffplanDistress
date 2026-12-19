@@ -216,7 +216,8 @@ export default async function Home() {
     {
       id: "settled",
       clip: "scene-3",
-      place: "bottom",
+      // At the top: the scene ends on the keys, low in the frame.
+      place: "top",
       align: "end",
       title: t("trust.settlement.title"),
       titleId: "film-settled",
@@ -226,7 +227,8 @@ export default async function Home() {
     {
       id: "transfer",
       clip: "scene-4",
-      place: "top",
+      // At the bottom: the film ends on the finished tower, its lit crown at the top of the frame.
+      place: "bottom",
       align: "center",
       still: "last",
       eyebrow: tc("howItWorks"),
