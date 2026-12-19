@@ -2,6 +2,7 @@
 
 import { ChevronLeft } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
+import { BAR_NAVIGATION } from "@/components/motion/PageTransition";
 import { useLocalePath, useT } from "@/i18n/client";
 import { stripLocale } from "@/i18n/paths";
 
@@ -30,7 +31,7 @@ export function HeaderBack() {
   const path = stripLocale(usePathname() ?? "/");
   if (TAB_ROOTS.has(path)) return null;
   const back = () => {
-    const parent = () => router.push(lp(parentOf(path)));
+    const parent = () => router.push(lp(parentOf(path)), { transitionTypes: BAR_NAVIGATION });
     // history.length also counts entries ahead of this one; navigation.canGoBack (not in every browser) does not.
     const nav = (window as { navigation?: { canGoBack?: boolean } }).navigation;
     if (!(nav?.canGoBack ?? window.history.length > 1)) return parent();

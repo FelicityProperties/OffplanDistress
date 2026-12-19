@@ -19,6 +19,7 @@ import { communityName, DealCard } from "@/components/DealCard";
 import { DealImage } from "@/components/DealImage";
 import { DiscountBadges } from "@/components/DiscountBadges";
 import { FeeCalculator } from "@/components/FeeCalculator";
+import { ScrollFilm, type FilmScene } from "@/components/motion/ScrollFilm";
 import { NewsletterBand } from "@/components/NewsletterBand";
 import { SellerEstimateSection } from "@/components/sell/SellerEstimateSection";
 import { StepsFlow } from "@/components/Steps";
@@ -29,7 +30,7 @@ import { Button } from "@/components/ui/button";
 import { getLocale, getT } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
 import { BRAND, brandName, brokerName, FEES } from "@/lib/config";
-import { BUYER_STEPS, FAQS, HERO_IMAGE, SELLER_STEPS } from "@/lib/content";
+import { BUYER_STEPS, FAQS, SELLER_STEPS } from "@/lib/content";
 import { analyzeDeal, isReady } from "@/lib/deal-math";
 import { formatAEDCompact, formatQuarter, refCode } from "@/lib/format";
 import { featuredDeals, marketStats, watchedIds, type ListingCard } from "@/lib/listings";
@@ -146,53 +147,116 @@ export default async function Home() {
         ...(BRAND.orn ? [[t("stats.orn"), BRAND.orn] as [string, string]] : []),
       ];
 
+  const browse = (
+    <Button asChild size="lg" variant="gold">
+      <Link href="/deals">
+        {tc("browseDeals")} <ArrowRight className="rtl:-scale-x-100" />
+      </Link>
+    </Button>
+  );
+  // No backdrop blur over the moving film (it would be redrawn on every frame of the clip): a navy fill instead, which
+  // keeps its white label readable over the film's brightest frames. Hovered, the fill deepens and the outline brightens
+  // (the variant's white hover fill would pale the label's ground).
+  const sell = (
+    <Button
+      asChild
+      size="lg"
+      variant="heroOutline"
+      className="bg-[oklch(0.16_0.05_262/0.42)] backdrop-blur-none hover:border-primary-foreground/55 hover:bg-[oklch(0.16_0.05_262/0.62)]"
+    >
+      <Link href="/sell">{tc("sellMyUnit")}</Link>
+    </Button>
+  );
+  const caption = t("film.caption");
+  // The film (src/components/motion/ScrollFilm.tsx, clips in public/film/): down to a tower, into a home, across it to
+  // the keys, back out to the city at dusk. Its first scene is the hero, with the page's only h1 and the live deal card;
+  // the others tell the same promises the page makes below, in the page's own words.
+  const scenes: FilmScene[] = [
+    {
+      id: "arrive",
+      clip: "scene-1",
+      eyebrow: (
+        <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-primary-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 text-gold" /> {t("hero.badge")}
+        </p>
+      ),
+      title: [
+        { text: t("hero.titleStart") },
+        // Chinese: the gold phrase (低于开盘价) stays on one line on phones; English and Arabic need to wrap it.
+        { text: t("hero.titleHighlight"), className: "text-gradient-gold", wrapClassName: "max-lg:[&:lang(zh)]:whitespace-nowrap" },
+        { text: t("hero.titleEnd") },
+      ],
+      titleId: "home-title",
+      // Balanced lines on phones (no orphaned last word), sized to fit a short phone screen with the copy under it.
+      titleClassName: "max-w-3xl text-[clamp(2rem,5.6vh,2.6rem)] leading-[1.04] max-lg:text-balance sm:text-6xl lg:text-7xl",
+      lead: t("hero.sub"),
+      cta: (
+        <>
+          {browse}
+          {sell}
+        </>
+      ),
+      extra: (
+        <ul className="flex flex-col gap-2.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {HERO_POINTS.map((id) => (
+            <li key={id} className="inline-flex items-center gap-2">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+              {t(`hero.point.${id}`)}
+            </li>
+          ))}
+        </ul>
+      ),
+      aside: featured[0] ? <HeroDeal deal={featured[0]} locale={locale} /> : undefined,
+      caption,
+    },
+    {
+      id: "verified",
+      clip: "scene-2",
+      place: "bottom",
+      eyebrow: t("trust.eyebrow"),
+      title: t("trust.spa.title"),
+      titleId: "film-verified",
+      lead: t("trust.spa.desc"),
+      caption,
+    },
+    {
+      id: "settled",
+      clip: "scene-3",
+      // At the top: the scene ends on the keys, low in the frame.
+      place: "top",
+      align: "end",
+      title: t("trust.settlement.title"),
+      titleId: "film-settled",
+      lead: t("trust.settlement.desc"),
+      caption,
+    },
+    {
+      id: "transfer",
+      clip: "scene-4",
+      // At the bottom: the film ends on the finished tower, its lit crown at the top of the frame.
+      place: "bottom",
+      align: "center",
+      still: "last",
+      eyebrow: tc("howItWorks"),
+      title: t("how.title"),
+      titleId: "film-transfer",
+      // A sequence: on phones its lines break only between steps (see SectionHeading).
+      titleClassName: "text-3xl leading-[1.08] max-lg:break-keep sm:text-5xl",
+      lead: t("how.sub"),
+      cta: (
+        <>
+          {browse}
+          {sell}
+        </>
+      ),
+      caption,
+    },
+  ];
+
   return (
     <>
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-ink">
-        <div aria-hidden className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: `url(${HERO_IMAGE})` }} />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-hero-overlay" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-dots-dark opacity-40 mask-fade-b" />
-        <div aria-hidden className="absolute -start-40 top-10 -z-10 h-[28rem] w-[28rem] bg-glow-gold opacity-40" />
-        <div className="container-page grid items-center gap-12 pb-28 pt-20 sm:pt-28 lg:grid-cols-[1.25fr_1fr] lg:pb-36">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/15 bg-primary-foreground/10 px-3 py-1.5 text-xs font-medium text-primary-foreground backdrop-blur">
-              <ShieldCheck className="h-3.5 w-3.5 text-gold" /> {t("hero.badge")}
-            </p>
-            {/* Balanced lines on phones: no orphaned last word (or character, in Chinese). */}
-            <h1 className="mt-6 max-w-3xl text-[2.6rem] font-semibold leading-[1.04] text-primary-foreground max-lg:text-balance sm:text-6xl lg:text-7xl">
-              {t("hero.titleStart")}
-              {/* Chinese: the gold phrase (低于开盘价) stays on one line on phones; English and Arabic need to wrap it. */}
-              <span className="text-gradient-gold max-lg:[&:lang(zh)]:whitespace-nowrap">{t("hero.titleHighlight")}</span>
-              {t("hero.titleEnd")}
-            </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">{t("hero.sub")}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="gold">
-                <Link href="/deals">
-                  {tc("browseDeals")} <ArrowRight className="rtl:-scale-x-100" />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="heroOutline">
-                <Link href="/sell">{tc("sellMyUnit")}</Link>
-              </Button>
-            </div>
-            <ul className="mt-9 flex flex-col gap-2.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
-              {HERO_POINTS.map((id) => (
-                <li key={id} className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
-                  {t(`hero.point.${id}`)}
-                </li>
-              ))}
-            </ul>
-          </div>
-          {featured[0] && (
-            <div className="hidden justify-center lg:flex">
-              <HeroDeal deal={featured[0]} locale={locale} />
-            </div>
-          )}
-        </div>
-      </section>
+      {/* The film: the hero, then three scenes scrubbed by the scroll (still frames without motion). */}
+      <ScrollFilm underHeader scenes={scenes} />
 
       {/* Market stats, overlapping the hero */}
       <div className="container-page relative z-10 -mt-14">
@@ -212,10 +276,10 @@ export default async function Home() {
       </div>
 
       {/* Featured deals (sections: 56px apart on phones, 96px from sm as before) */}
-      <section className="container-page py-14 reveal sm:py-24">
+      <section className="container-page py-14 sm:py-24">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow={t("featured.eyebrow")} title={t("featured.title")} sub={t("featured.sub")} />
-          <Button asChild variant="outline" className="rounded-full">
+          <Button asChild variant="outline" className="rounded-full" data-reveal="fade" data-reveal-delay="300">
             <Link href="/deals">
               {t("featured.viewAll")} <ArrowRight className="rtl:-scale-x-100" />
             </Link>
@@ -223,7 +287,7 @@ export default async function Home() {
         </div>
         {featured.length ? (
           <>
-            <div className="mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
+            <div data-reveal="stagger" data-reveal-fx="card" className="mt-8 grid gap-6 sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((d) => (
                 <DealCard key={d.id} deal={d} watching={watched.has(d.id)} />
               ))}
@@ -236,7 +300,7 @@ export default async function Home() {
             )}
           </>
         ) : (
-          <div className="mt-8 rounded-3xl border border-dashed bg-card p-8 text-center sm:mt-12 sm:p-12">
+          <div data-reveal="card" className="mt-8 rounded-3xl border border-dashed bg-card p-8 text-center sm:mt-12 sm:p-12">
             <p className="font-display text-xl font-semibold">{t("featured.emptyTitle")}</p>
             <p className="mt-2 text-sm text-muted-foreground">{t("featured.emptyBody")}</p>
             <Button asChild className="mt-6">
@@ -254,15 +318,15 @@ export default async function Home() {
       {/* How it works */}
       <section className="relative isolate overflow-hidden bg-secondary py-14 sm:py-24">
         <div aria-hidden className="absolute inset-0 -z-10 bg-grid-light mask-fade-b" />
-        <div className="container-page reveal">
+        <div className="container-page">
           <SectionHeading center eyebrow={tc("howItWorks")} title={t("how.title")} sub={t("how.sub")} />
-          <div className="mt-8 grid gap-6 sm:mt-14">
+          <div data-reveal="stagger" data-reveal-fx="card" data-reveal-step="140" className="mt-8 grid gap-6 sm:mt-14">
             <StepsFlow title={t("how.sellers")} steps={SELLER_STEPS} tone="ink" />
             <StepsFlow title={t("how.buyers")} steps={BUYER_STEPS} tone="gold" />
           </div>
           {/* Phones: full-width buttons whose label may wrap ("Behind on payments? Compare your options" is wider
               than a 320px screen and was cut off on both sides). */}
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
+          <div data-reveal="rise" className="mt-8 flex flex-col items-center justify-center gap-3 sm:mt-10 sm:flex-row sm:gap-4">
             <Button
               asChild
               variant="outline"
@@ -289,16 +353,16 @@ export default async function Home() {
       <SellerEstimateSection signedIn={!!user} />
 
       {/* Pricing */}
-      <section className="container-page grid items-center gap-10 overflow-x-clip py-14 reveal sm:gap-12 sm:py-24 lg:grid-cols-2">
+      <section className="container-page grid items-center gap-10 overflow-x-clip py-14 sm:gap-12 sm:py-24 lg:grid-cols-2">
         <div>
           <SectionHeading eyebrow={t("pricing.eyebrow")} title={t("pricing.title")} sub={t("pricing.sub")} />
-          <Button asChild variant="link" className="mt-6 px-0">
+          <Button asChild variant="link" className="mt-6 px-0" data-reveal="fade" data-reveal-delay="300">
             <Link href="/fees">
               {t("pricing.link")} <ArrowRight className="rtl:-scale-x-100" />
             </Link>
           </Button>
         </div>
-        <div className="relative">
+        <div data-reveal="card" className="relative">
           <div aria-hidden className="absolute -inset-6 -z-10 rounded-[2rem] bg-glow-gold opacity-40" />
           <FeeCalculator />
         </div>
@@ -308,10 +372,10 @@ export default async function Home() {
       <section className="relative isolate overflow-hidden bg-ink-gradient py-14 text-primary-foreground sm:py-24">
         <div aria-hidden className="absolute inset-0 -z-10 bg-dots-dark opacity-50 mask-fade-b" />
         <div aria-hidden className="absolute -end-40 -top-20 -z-10 h-96 w-96 bg-glow-gold opacity-30" />
-        <div className="container-page reveal">
+        <div className="container-page">
           <SectionHeading tone="dark" eyebrow={t("trust.eyebrow")} title={t("trust.title")} />
           <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-3">
-            <div className="flex flex-col justify-between rounded-3xl p-7 glass-dark md:row-span-2">
+            <div data-spotlight="" className="flex flex-col justify-between rounded-3xl p-7 glass-dark md:row-span-2">
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gold text-gold-foreground shadow-gold">
                 <ShieldCheck className="h-6 w-6" />
               </span>
@@ -322,7 +386,7 @@ export default async function Home() {
               </div>
             </div>
             {TRUST.map(([Icon, id]) => (
-              <div key={id} className="rounded-3xl p-6 glass-dark transition-colors hover:bg-primary-foreground/[0.07]">
+              <div key={id} data-spotlight="" className="rounded-3xl p-6 glass-dark transition-colors hover:bg-primary-foreground/[0.07]">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-primary-foreground/10 text-gold">
                   <Icon className="h-5 w-5" />
                 </span>
@@ -332,7 +396,7 @@ export default async function Home() {
             ))}
           </div>
           {/* The licence details behind "RERA-licensed", spelled out */}
-          <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-primary-foreground/10 bg-primary-foreground/10 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <dl data-reveal="rise" className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-primary-foreground/10 bg-primary-foreground/10 text-sm sm:grid-cols-2 lg:grid-cols-4">
             {(
               [
                 [t("licence.company"), brandName(locale)],
@@ -353,10 +417,10 @@ export default async function Home() {
       </section>
 
       {/* FAQ */}
-      <section className="container-page grid gap-8 py-14 reveal sm:gap-12 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
+      <section className="container-page grid gap-8 py-14 sm:gap-12 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
         <div>
           <SectionHeading eyebrow={t("faq.eyebrow")} title={t("faq.title")} />
-          <div className="mt-8 rounded-2xl border bg-card p-6 shadow-card">
+          <div data-reveal="card" data-reveal-delay="200" className="mt-8 rounded-2xl border bg-card p-6 shadow-card">
             <p className="font-semibold">{t("faq.more")}</p>
             <Button asChild variant="outline" className="mt-4 rounded-full">
               <Link href="/contact">
@@ -365,7 +429,7 @@ export default async function Home() {
             </Button>
           </div>
         </div>
-        <Accordion type="single" collapsible className="rounded-2xl border bg-card px-6 shadow-card">
+        <Accordion type="single" collapsible data-reveal="card" data-reveal-delay="120" className="rounded-2xl border bg-card px-6 shadow-card">
           {FAQS.map((id) => (
             <AccordionItem key={id} value={id} className="last:border-b-0">
               <AccordionTrigger className="py-5 text-start text-base font-semibold">{t(`faq.${id}.q`)}</AccordionTrigger>

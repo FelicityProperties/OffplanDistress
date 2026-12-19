@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Bell, CheckCheck } from "lucide-react";
 import { toast } from "sonner";
 import { markAllNotificationsRead, markNotificationRead } from "@/app/actions/notifications";
+import { BAR_NAVIGATION } from "@/components/motion/PageTransition";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -54,9 +55,9 @@ function safeHref(href: string | null | undefined) {
 function useGo() {
   const router = useRouter();
   const lp = useLocalePath();
-  return (href: string) => {
+  return (href: string, transitionTypes?: string[]) => {
     // A notice about a public page (a deal, /sell) opens it in the page's language.
-    if (href.startsWith("/")) router.push(lp(href));
+    if (href.startsWith("/")) router.push(lp(href), transitionTypes && { transitionTypes });
     else window.location.assign(href);
   };
 }
@@ -99,7 +100,8 @@ export function NotificationBell({
         const res = await markNotificationRead(item.id);
         if (!res.ok) toast.error(res.error);
       }
-      if (target) go(target);
+      // From the header's list, like its other links (BAR_NAVIGATION).
+      if (target) go(target, BAR_NAVIGATION);
     });
   }
 
@@ -129,7 +131,7 @@ export function NotificationBell({
   if (variant === "full") {
     return (
       <Button asChild variant="outline" className={cn("h-11 justify-between", className)}>
-        <Link href="/dashboard/notifications" aria-label={label}>
+        <Link href="/dashboard/notifications" aria-label={label} transitionTypes={BAR_NAVIGATION}>
           <span className="inline-flex items-center gap-2">
             <Bell />
             {t("title")}
@@ -149,6 +151,8 @@ export function NotificationBell({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
+        // Part of the header: what opens from it swaps the page at once (src/instrumentation-client.ts).
+        data-bar-nav=""
         // Popper alignment is physical: keep the panel growing inwards from the header's end edge in both directions.
         align={dir === "rtl" ? "start" : "end"}
         collisionPadding={16}
@@ -173,6 +177,8 @@ export function NotificationBell({
               <DropdownMenuItem
                 key={n.id}
                 onSelect={() => openItem(n)}
+                // Opens its page after marking it read (a server action): src/instrumentation-client.ts waits for it.
+                data-bar-await={safeHref(n.href) ? "" : undefined}
                 className={cn("cursor-pointer items-start gap-3 px-3 py-2.5", !n.read && "bg-gold-soft/50")}
               >
                 <span
@@ -211,7 +217,7 @@ export function NotificationBell({
             {t("markAllRead")}
           </DropdownMenuItem>
           <DropdownMenuItem asChild className="cursor-pointer text-xs font-medium">
-            <Link href="/dashboard/notifications">
+            <Link href="/dashboard/notifications" transitionTypes={BAR_NAVIGATION}>
               {t("seeAll")}
               <ArrowRight className="rtl:-scale-x-100" />
             </Link>

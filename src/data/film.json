@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "clips": {
+    "scene-1": {
+      "fps": 24,
+      "frames": 73,
+      "duration": 3.042,
+      "wide": {
+        "video": "/film/scene-1/wide.mp4",
+        "width": 1600,
+        "height": 900,
+        "bytes": 2582095,
+        "first": {
+          "webp": "/film/scene-1/first-wide.webp",
+          "avif": "/film/scene-1/first-wide.avif"
+        },
+        "last": {
+          "webp": "/film/scene-1/last-wide.webp",
+          "avif": "/film/scene-1/last-wide.avif"
+        }
+      },
+      "tall": {
+        "video": "/film/scene-1/tall.mp4",
+        "width": 720,
+        "height": 1280,
+        "bytes": 1386240,
+        "first": {
+          "webp": "/film/scene-1/first-tall.webp",
+          "avif": "/film/scene-1/first-tall.avif"
+        },
+        "last": {
+          "webp": "/film/scene-1/last-tall.webp",
+          "avif": "/film/scene-1/last-tall.avif"
+        }
+      }
+    },
+    "scene-2": {
+      "fps": 24,
+      "frames": 121,
+      "duration": 5.042,
+      "wide": {
+        "video": "/film/scene-2/wide.mp4",
+        "width": 1600,
+        "height": 900,
+        "bytes": 3061030,
+        "first": {
+          "webp": "/film/scene-2/first-wide.webp",
+          "avif": "/film/scene-2/first-wide.avif"
+        },
+        "last": {
+          "webp": "/film/scene-2/last-wide.webp",
+          "avif": "/film/scene-2/last-wide.avif"
+        }
+      },
+      "tall": {
+        "video": "/film/scene-2/tall.mp4",
+        "width": 720,
+        "height": 1280,
+        "bytes": 1898727,
+        "first": {
+          "webp": "/film/scene-2/first-tall.webp",
+          "avif": "/film/scene-2/first-tall.avif"
+        },
+        "last": {
+          "webp": "/film/scene-2/last-tall.webp",
+          "avif": "/film/scene-2/last-tall.avif"
+        }
+      }
+    },
+    "scene-3": {
+      "fps": 24,
+      "frames": 121,
+      "duration": 5.042,
+      "wide": {
+        "video": "/film/scene-3/wide.mp4",
+        "width": 1600,
+        "height": 900,
+        "bytes": 3000991,
+        "first": {
+          "webp": "/film/scene-3/first-wide.webp",
+          "avif": "/film/scene-3/first-wide.avif"
+        },
+        "last": {
+          "webp": "/film/scene-3/last-wide.webp",
+          "avif": "/film/scene-3/last-wide.avif"
+        }
+      },
+      "tall": {
+        "video": "/film/scene-3/tall.mp4",
+        "width": 720,
+        "height": 1280,
+        "bytes": 1907271,
+        "first": {
+          "webp": "/film/scene-3/first-tall.webp",
+          "avif": "/film/scene-3/first-tall.avif"
+        },
+        "last": {
+          "webp": "/film/scene-3/last-tall.webp",
+          "avif": "/film/scene-3/last-tall.avif"
+        }
+      }
+    },
+    "scene-4": {
+      "fps": 24,
+      "frames": 121,
+      "duration": 5.042,
+      "wide": {
+        "video": "/film/scene-4/wide.mp4",
+        "width": 1600,
+        "height": 900,
+        "bytes": 3900762,
+        "first": {
+          "webp": "/film/scene-4/first-wide.webp",
+          "avif": "/film/scene-4/first-wide.avif"
+        },
+        "last": {
+          "webp": "/film/scene-4/last-wide.webp",
+          "avif": "/film/scene-4/last-wide.avif"
+        }
+      },
+      "tall": {
+        "video": "/film/scene-4/tall.mp4",
+        "width": 720,
+        "height": 1280,
+        "bytes": 2363525,
+        "first": {
+          "webp": "/film/scene-4/first-tall.webp",
+          "avif": "/film/scene-4/first-tall.avif"
+        },
+        "last": {
+          "webp": "/film/scene-4/last-tall.webp",
+          "avif": "/film/scene-4/last-tall.avif"
+        }
+      }
+    }
+  }
+}

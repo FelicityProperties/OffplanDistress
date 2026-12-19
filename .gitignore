@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Raw clips for tools/film/prepare.sh (only its encoded output in public/film/ is committed)
+/tools/film/raw/

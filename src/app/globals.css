@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+/* The site's motion: reveals, split-text headings, the header's glass, the progress line, page transitions. */
+@import "../components/motion/motion.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Opened from the home screen (an installed app): no browser back button, so the header shows one (HeaderBack). */

@@ -1,0 +1,274 @@
+/*
+ * The site's motion (src/components/motion/), imported by src/app/globals.css. The film has its own file (film.css).
+ *
+ * One rule throughout: nothing here ever hides content that has no way back to visible.
+ * - Reveals on entering the viewport: the inline runtime (runtime.ts) plays Web Animations on [data-reveal] elements.
+ *   The hidden "from" state is a paused animation, never a CSS rule, so without JS, before the runtime runs, in print
+ *   and under reduced motion every element simply shows.
+ * - Scroll-linked effects (the header's glass, the progress line, the film): CSS scroll-driven animations, run by the
+ *   browser's compositor off the main thread, under @supports and html[data-motion] (set by the runtime).
+ * - Only transform-type properties, opacity and clip-path are animated. No filter or backdrop-filter is ever animated,
+ *   and the only backdrop blur is the header's on wide screens: on a phone that is where scrolling loses frames.
+ *   Logical properties keep it mirrored in right-to-left pages.
+ */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  /* The film's night navy (the ink of the brand, deeper). */
+  --od-navy-deep: oklch(0.16 0.05 262);
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Split text (SplitText.tsx): every word is a span that can move; the spaces stay text, so lines break as before. The
+ * spans stay inline, so find in page and links to a passage of text still match a heading's words together: a word is
+ * a moving box (inline-block) only while its animation runs (the animations set it).
+ * ------------------------------------------------------------------------------------------------------------------ */
+/* A word never breaks inside itself (after the hyphen of "off-plan"): it cannot while it moves, so its lines stay the
+   same when it stops. The lines still break at the spaces and between Chinese characters (both outside the words). */
+[data-word] {
+  white-space: nowrap;
+}
+/* A gradient clipped to the text paints only inside its box, which while the word moves is no taller than its line:
+   0.3em more above and below (the layout never sees it) keeps the gold on accents and descenders (the hamza of أ, a
+   "p"). */
+[data-word] > .text-gradient-gold {
+  padding-block: 0.3em;
+  margin-block: -0.3em;
+}
+/* The mask a line slides up behind (only while motion is on; generous, so accents and descenders are never cut). */
+html[data-motion] [data-reveal="lines"] [data-word] {
+  clip-path: inset(-0.45em -0.15em -0.32em -0.15em);
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Spotlight (data-spotlight): a soft gold light follows the mouse over a card (the runtime writes --mx/--my while a
+ * mouse is over it). Touch screens never get it.
+ * ------------------------------------------------------------------------------------------------------------------ */
+[data-spotlight] {
+  position: relative;
+  isolation: isolate;
+}
+[data-spotlight]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(22rem circle at var(--mx, 50%) var(--my, 50%), oklch(0.78 0.12 78 / 0.16), transparent 62%);
+  transition: opacity 0.5s var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-spotlight]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * The header (SiteHeader.tsx, [data-app-header]) and its progress line (ScrollProgress.tsx, inside it).
+ * From 1024px, where the header never hides: solid cream at the top of a page, frosted glass with a gold hairline once
+ * the page scrolls (a crossfade of two drawn layers over the first 96px; nothing is laid out again). On phones the
+ * header keeps its own look and still slides away while reading down (AutoHideHeader.tsx).
+ * ------------------------------------------------------------------------------------------------------------------ */
+.od-progress {
+  display: none;
+}
+html[data-motion] .od-progress {
+  display: block;
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  scale: 0 1;
+  background: linear-gradient(90deg, oklch(0.78 0.12 78 / 0.5), var(--gold) 45%, oklch(0.9 0.1 90));
+}
+html[data-motion][dir="rtl"] .od-progress {
+  transform-origin: 100% 50%;
+  background: linear-gradient(270deg, oklch(0.78 0.12 78 / 0.5), var(--gold) 45%, oklch(0.9 0.1 90));
+}
+@keyframes od-progress {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+@keyframes od-to-0 {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes od-to-1 {
+  to {
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-motion] .od-progress {
+      animation: od-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+    html[data-motion] [data-app-header] {
+      background-color: transparent;
+      border-bottom-color: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    html[data-motion] [data-app-header]::before,
+    html[data-motion] [data-app-header]::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+    /* Longhands: a shorthand would reset the timeline. */
+    html[data-motion] [data-app-header]::before {
+      background-color: var(--background);
+      box-shadow: inset 0 -1px 0 var(--border);
+      animation-name: od-to-0;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 96px;
+    }
+    html[data-motion] [data-app-header]::after {
+      opacity: 0;
+      background-color: color-mix(in oklab, var(--background) 74%, transparent);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      backdrop-filter: blur(20px) saturate(1.5);
+      box-shadow:
+        inset 0 -1px 0 oklch(0.78 0.12 78 / 0.3),
+        0 14px 34px -20px oklch(0.24 0.06 262 / 0.35);
+      animation-name: od-to-1;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 96px;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+ * Page transitions (PageTransition.tsx with React's <ViewTransition>, in src/app/(site)/template.tsx): the old page
+ * fades and lifts away, the new one rises in. The header and the phone's tab bar are anchored: named only while a
+ * transition runs (a named element is a backdrop root, which would stop the header's glass blurring the page).
+ * The bars' own links swap the page at once (BAR_NAVIGATION): a named element takes no taps while the transition runs.
+ * ------------------------------------------------------------------------------------------------------------------ */
+::view-transition {
+  pointer-events: none;
+}
+html:active-view-transition [data-app-header] {
+  view-transition-name: od-header;
+}
+html:active-view-transition [data-tabbar] {
+  view-transition-name: od-tabbar;
+}
+/* The bars' own links (BAR_NAVIGATION) swap the page at once and leave the bars live. React passes their type to the
+   transition but can drop it when the navigation suspends, so the tap also marks the page (html[data-od-bar], set in
+   src/instrumentation-client.ts until that transition is over). */
+html:active-view-transition-type(od-bar) :is([data-app-header], [data-tabbar]),
+html[data-od-bar]:active-view-transition :is([data-app-header], [data-tabbar]) {
+  view-transition-name: none;
+}
+html:active-view-transition-type(od-bar)::view-transition-group(*),
+html:active-view-transition-type(od-bar)::view-transition-old(*),
+html:active-view-transition-type(od-bar)::view-transition-new(*),
+html[data-od-bar]::view-transition-group(*),
+html[data-od-bar]::view-transition-old(*),
+html[data-od-bar]::view-transition-new(*) {
+  animation: none !important;
+}
+/* Without the type React names the old and the new page (the template's <ViewTransition>), and with no animation both
+   pictures would be painted at once, over the live bars, until the transition ends. The mark keeps the page unnamed
+   (!important beats the name React sets inline), so the swap captures nothing, as with the type. */
+html[data-od-bar] #main > * {
+  view-transition-name: none !important;
+}
+/* While a page rises in, a tap on a bar must not reach the page under it (a deal card behind the tab bar): an empty
+   shield over each bar takes it, and nothing happens. */
+html:active-view-transition body::before,
+html:active-view-transition body::after {
+  content: "";
+  position: fixed;
+  inset-inline: 0;
+  /* Above the bars (z-40), below the menu sheet (z-50), the progress line (z-60) and toasts. */
+  z-index: 45;
+}
+html:active-view-transition body::before {
+  top: 0;
+  height: var(--app-header-h);
+}
+/* The language bar above the header (LanguageBar.tsx) is not part of the transition: it stays above the shield and
+   keeps its taps. */
+html:active-view-transition [data-lang-bar] {
+  position: relative;
+  z-index: 46;
+}
+html:active-view-transition body::after {
+  bottom: 0;
+  height: var(--app-bottom, 0px);
+}
+html:active-view-transition-type(od-bar) body::before,
+html:active-view-transition-type(od-bar) body::after,
+html[data-od-bar]:active-view-transition body::before,
+html[data-od-bar]:active-view-transition body::after {
+  content: none;
+}
+::view-transition-group(od-header),
+::view-transition-group(od-tabbar) {
+  z-index: 100;
+  animation: none;
+}
+::view-transition-old(od-header),
+::view-transition-old(od-tabbar) {
+  display: none;
+}
+::view-transition-new(od-header),
+::view-transition-new(od-tabbar) {
+  animation: none;
+}
+::view-transition-old(.od-page-out) {
+  animation: 160ms var(--ease-in) both od-vt-out;
+}
+::view-transition-new(.od-page-in) {
+  animation: 360ms var(--ease-out) 60ms both od-vt-in;
+}
+@keyframes od-vt-out {
+  to {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+@keyframes od-vt-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .od-progress {
+    display: none !important;
+  }
+}
