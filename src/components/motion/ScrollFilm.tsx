@@ -36,7 +36,7 @@ export type FilmScene = {
    * (the last scene: 0.5), out at 0.74 (the first scene: 0.45; the last scene stays). */
   copyIn?: number;
   copyOut?: number;
-  /** The small corner label (the film is illustrative). */
+  /** The small corner label (the film is illustrative); where the corner is too narrow, it ends the copy instead. */
   caption?: string;
 };
 
@@ -122,10 +122,10 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
                   id={s.titleId}
                   parts={parts}
                   style={k()}
-                  className={cn("od-hero__title mt-4 font-semibold text-primary-foreground sm:mt-6", s.titleClassName ?? "text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl")}
+                  className={cn("od-film__title od-hero__title mt-4 font-semibold text-primary-foreground sm:mt-6", s.titleClassName ?? "text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl")}
                 />
               ) : (
-                <H id={s.titleId} style={k()} className={cn("mt-3 font-semibold text-balance text-primary-foreground", s.titleClassName ?? "text-3xl leading-[1.08] sm:text-5xl")}>
+                <H id={s.titleId} style={k()} className={cn("od-film__title mt-3 font-semibold text-balance text-primary-foreground", s.titleClassName ?? "text-3xl leading-[1.08] sm:text-5xl")}>
                   {parts.map((p, i) => (
                     <span key={i} className={cn(p.className, p.wrapClassName)}>
                       {p.text}
@@ -139,7 +139,7 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
                 </div>
               ) : null}
               {s.cta ? (
-                <div className={cn("mt-6 flex flex-wrap gap-3 sm:mt-9", first && "od-hero__actions")} style={k()}>
+                <div className={cn("od-film__cta mt-6 flex flex-wrap gap-3 sm:mt-9", first && "od-hero__actions")} style={k()}>
                   {s.cta}
                 </div>
               ) : null}
@@ -147,6 +147,13 @@ function Scene({ s, clip, index, count }: { s: FilmScene; clip: FilmClip | null;
                 <div className={cn("mt-6 sm:mt-9", first && "od-hero__note")} style={k()}>
                   {s.extra}
                 </div>
+              ) : null}
+              {/* The corner label again, displayed instead of it where the corner is too narrow for it (very large
+                  text or zoom on a narrow phone; film.css). */}
+              {s.caption ? (
+                <p className="od-film__note" aria-hidden={first ? undefined : true} style={k()}>
+                  {s.caption}
+                </p>
               ) : null}
             </div>
             {s.aside ? <div className={cn("od-film__aside", first && "od-hero__card")}>{s.aside}</div> : null}

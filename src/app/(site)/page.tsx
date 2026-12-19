@@ -155,9 +155,15 @@ export default async function Home() {
     </Button>
   );
   // No backdrop blur over the moving film (it would be redrawn on every frame of the clip): a navy fill instead, which
-  // keeps its white label readable over the film's brightest frames.
+  // keeps its white label readable over the film's brightest frames. Hovered, the fill deepens and the outline brightens
+  // (the variant's white hover fill would pale the label's ground).
   const sell = (
-    <Button asChild size="lg" variant="heroOutline" className="bg-[oklch(0.16_0.05_262/0.42)] backdrop-blur-none">
+    <Button
+      asChild
+      size="lg"
+      variant="heroOutline"
+      className="bg-[oklch(0.16_0.05_262/0.42)] backdrop-blur-none hover:border-primary-foreground/55 hover:bg-[oklch(0.16_0.05_262/0.62)]"
+    >
       <Link href="/sell">{tc("sellMyUnit")}</Link>
     </Button>
   );
