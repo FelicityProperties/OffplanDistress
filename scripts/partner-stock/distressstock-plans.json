@@ -1692,6 +1692,27 @@
    "totalCosts": 13503890,
    "notes": "All checks pass. DLD fee 634 040 implies an original price of 15 850 000, which is higher than the 12 600 000 unit price. That is printed this way and is not an error."
   },
+  "PTiruw": {
+   "image": "https://distressonly.deals/media/units/483/04e1d2831545.webp",
+   "transcribedAt": "2026-12-20",
+   "legible": true,
+   "unitPrice": 1980000,
+   "paymentToSeller": 1980000,
+   "dldFee": 84400,
+   "trusteeFee": 4200,
+   "commission": 41580,
+   "otherOnTransfer": [
+    {
+     "label": "5. Title Deed Fee",
+     "amount": 580
+    }
+   ],
+   "instalments": [],
+   "totalOnTransfer": 2110760,
+   "totalRemaining": 0,
+   "totalCosts": 2110760,
+   "notes": "No payment plan section and payment to seller = unit price: the unit is fully paid (ready), nothing left to the developer. 1,980,000 + 84,400 + 4,200 + 41,580 + 580 (5. Title Deed Fee) = 2,110,760, both totals. Original price 2,109,000: the DLD line (84,400 - 40) / 4%, as the page's Original Price + DLD 4% (2,193,360 / 1.04) gives. Commission 2% + VAT on 1,980,000 = 41,580. Handover READY on the page; DLD's register shows Thyme (Meraas) completed 26 Aug 2026, 100% built. All checks pass."
+  },
   "PlDO3D": {
    "image": "https://distressonly.deals/media/units/283/42447a9b48db.webp",
    "transcribedAt": "2026-11-06",
