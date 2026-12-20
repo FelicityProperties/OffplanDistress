@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-19T01:41:12Z",
+ "generatedAt": "2026-12-20T01:42:06Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -3210,6 +3210,54 @@
     }
    ],
    "notes": "Posted on DistressStock July 06, 2026: DISTRESS DEAL: 4-BR+MAID'S IN BAYVIEW - TOWER 1. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 16,484,000; selling price AED 12,600,000."
+  },
+  {
+   "ref": "PTiruw",
+   "url": "https://distressonly.deals/u/PTiruw",
+   "posted": "2026-12-19",
+   "listing": {
+    "projectName": "Thyme",
+    "developer": "Meraas",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "City Walk",
+    "unitType": "1br",
+    "sizeSqft": 769,
+    "floor": "LOW",
+    "view": null,
+    "originalPrice": 2109000,
+    "amountPaid": 2109000,
+    "askingPrice": 1980000,
+    "handoverDate": "2026-12-19",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "PTiruw-fa4b7070.webp",
+     "url": "https://distressonly.deals/media/units/483/91ed0fbd2615.webp"
+    },
+    {
+     "filename": "PTiruw-aa4f7fc9.webp",
+     "url": "https://distressonly.deals/media/units/483/d8bedd430099.webp"
+    },
+    {
+     "filename": "PTiruw-d32688d6.webp",
+     "url": "https://distressonly.deals/media/units/483/5a43c4be3445.webp"
+    },
+    {
+     "filename": "PTiruw-8aa3476d.webp",
+     "url": "https://distressonly.deals/media/units/483/2f00edd07f8d.webp"
+    },
+    {
+     "filename": "PTiruw-k0.webp",
+     "url": "https://distressonly.deals/media/units/483/60d1c66db0dd.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 19, 2026: DISTRESS DEAL: 1-BR IN THYME. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid (ready), nothing left to the developer. 1,980,000 + 84,400 + 4,200 + 41,580 + 580 (5. Title Deed Fee) = 2,110,760, both totals. Original price 2,109,000: the DLD line (84,400 - 40) / 4%, as the page's Original Price + DLD 4% (2,193,360 / 1.04) gives. Commission 2% + VAT on 1,980,000 = 41,580. Handover READY on the page; DLD's register shows Thyme (Meraas) completed 26 Aug 2026, 100% built. All checks pass. Source: original price + DLD 4% = AED 2,193,360; selling price AED 1,980,000. Ready property (handover done)."
   },
   {
    "ref": "PlDO3D",
@@ -6717,7 +6765,8 @@
      "url": "https://distressonly.deals/media/units/472/7502040f9b09.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Back on the site on 19 Dec 2026 (gone on 18 Dec) with a new sheet and the price raised again, from 2,830,000 to 2,850,000: the payment to the seller rises by the same 20,000 (1,266,480 to 1,286,480) and the commission with the price (59,850); the plan is unchanged. (By 15 Dec the price had already gone from 2,760,000 to 2,830,000.) 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the 12 months to 15 Dec 2026: 7, median 3,709,000 (3,180 per sq ft; this unit 2,661 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,850,000."
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN PALM BEACH - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Back on the site on 19 Dec 2026 (gone on 18 Dec) with a new sheet and the price raised again, from 2,830,000 to 2,850,000: the payment to the seller rises by the same 20,000 (1,266,480 to 1,286,480) and the commission with the price (59,850); the plan is unchanged. (By 15 Dec the price had already gone from 2,760,000 to 2,830,000.) 40% on handover, dated 29-Mar-2027 (1,563,520), of an original price of 3,908,800 (the DLD line 156,392 is 4% of it + 40; the page's Original Price + DLD 4% 4,065,152 is that price x 1.04). DLD registers Palm Beach Towers 3 (Palm Jumeirah) for completion on 31 Dec 2026, 74% built in Dec 2026: the page's March 2027 is later and stands. DLD's 1-bed sales in Palm Beach Towers 3 over the 12 months to 15 Dec 2026: 7, median 3,709,000 (3,180 per sq ft; this unit 2,661 at its selling price). All checks pass. Source: original price + DLD 4% = AED 4,065,152; selling price AED 2,850,000.",
+   "removed": "2026-12-20"
   },
   {
    "ref": "kBQp6r",
