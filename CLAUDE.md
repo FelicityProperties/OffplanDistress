@@ -1,0 +1,11 @@
+# Project Rules
+- Stack: Next.js, Tailwind, deployed on Vercel. Do not add new libraries without asking.
+- Brand: Felicity Properties, Dubai. Clean, expensive-looking. No emojis in UI. No gold/renders look.
+- Name spelling on branding: Muhannad. Company: Felicity Properties, RERA ORN 33951.
+- Mobile-first. Test every change at 390px width AND fullscreen before saying done.
+- Never claim "verified live" without checking the actual deployed page.
+- Small changes only: touch the fewest files possible. Do not refactor unrelated code.
+- Before coding: restate the task in 3 lines, list files you will touch, then wait if anything is unclear.
+- After coding: run build/lint, report exactly what changed and how you tested it.
+- If a request is ambiguous, ask ONE question with options instead of guessing.
+- Before finishing, review your own work like a separate QA agent: match every MUST HAVE, mobile 390px check, anything broken nearby, fix problems before reporting done.
