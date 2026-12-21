@@ -1508,6 +1508,118 @@
    "handoverNote": "DLD registers Damac Islands - Fiji 1 and Fiji 2 for completion on 31 Dec 2028, 2% built in Dec 2026; the page says Q2 2028 and the plan's monthly instalments run to 05-Jul-2028.",
    "notes": "1% a month on the 5th from 05-Jan-2027 to 05-Jul-2028 (23,300 each; 5% on 05-Apr-2027, 116,500) and 25% on handover (582,500) of an original price of 2,330,000 (the DLD line 93,240 is 4% of it + 40; the page's Original Price + DLD 4% 2,423,200 is that price x 1.04; DLD's price list for Damac Islands - Fiji 2 has its 4-bed Type A, 2,208 sq ft, at 2,330,000). DLD's 4-bed sales in Damac Islands - Fiji over the last 12 months: 44, median 2,943,000. All checks pass."
   },
+  "MFmAf4": {
+   "image": "https://distressonly.deals/media/units/484/ccc43b941220.webp",
+   "transcribedAt": "2026-12-21",
+   "legible": true,
+   "unitPrice": 2655000,
+   "paymentToSeller": 1164160,
+   "dldFee": 126920,
+   "trusteeFee": 5250,
+   "commission": 55755,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "05-FEB-2027",
+     "dueDate": "2027-02-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-MAR-2027",
+     "dueDate": "2027-03-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-APR-2027",
+     "dueDate": "2027-04-05",
+     "amount": 158600
+    },
+    {
+     "label": "05-MAY-2027",
+     "dueDate": "2027-05-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-JUN-2027",
+     "dueDate": "2027-06-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-JUL-2027",
+     "dueDate": "2027-07-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-AUG-2027",
+     "dueDate": "2027-08-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-SEP-2027",
+     "dueDate": "2027-09-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-OCT-2027",
+     "dueDate": "2027-10-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-NOV-2027",
+     "dueDate": "2027-11-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-DEC-2027",
+     "dueDate": "2027-12-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-JAN-2028",
+     "dueDate": "2028-01-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-FEB-2028",
+     "dueDate": "2028-02-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-MAR-2028",
+     "dueDate": "2028-03-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-APR-2028",
+     "dueDate": "2028-04-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-MAY-2028",
+     "dueDate": "2028-05-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-JUN-2028",
+     "dueDate": "2028-06-05",
+     "amount": 31720
+    },
+    {
+     "label": "05-JUL-2028",
+     "dueDate": "2028-07-05",
+     "amount": 31720
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 793000
+    }
+   ],
+   "totalOnTransfer": 1352085,
+   "totalRemaining": 1490840,
+   "totalCosts": 2842925,
+   "notes": "1% a month on the 5th from 05-Feb-2027 to 05-Jul-2028 (31,720 each; 5% on 05-Apr-2027, 158,600) and 25% on handover (793,000) of an original price of 3,172,000 (the DLD line 126,920 is 4% of it + 40; the page's Original Price + DLD 4% 3,298,880 is that price x 1.04). The image is small (472x746), so it was enlarged and re-read to confirm the digits. The plan has the same shape as listed Fiji unit M3Rc1p's but starts a month later: no 05-Jan-2027 row, so 53% is paid. DLD registers Damac Islands - Fiji 1 and 2 for completion on 31 Dec 2028 (about 2% built): the page's Dec 2028 matches. DLD's 5-bed Type A in Fiji is 3,178 sq ft (the page posts BUA 3,164, plot 2,364). DLD's 5-bed sales in Damac Islands - Fiji over the last 12 months: 20, median 3,775,000. All checks pass."
+  },
   "MrEW6c": {
    "image": "https://distressonly.deals/media/units/452/df4a4bb5d00a.webp",
    "transcribedAt": "2026-12-05",
