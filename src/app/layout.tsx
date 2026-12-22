@@ -17,6 +17,7 @@ import { alternatesFor, openGraphBase } from "@/lib/seo";
 import { SITE_DESCRIPTION, SITE_TAGLINE } from "@/lib/site-copy";
 import { siteUrl } from "@/lib/site-url";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 
 /** The toast region's accessible name, in the page's language. */
 const NOTIFICATIONS: Record<Locale, string> = { en: "Notifications", ar: "الإشعارات", zh: "通知" };
@@ -95,6 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <OfflineBanner />
         </I18nProvider>
         <MotionHydrated />
+      <Analytics />
       </body>
     </html>
   );

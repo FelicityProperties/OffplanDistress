@@ -2571,6 +2571,73 @@
    "totalCosts": 2839506,
    "notes": "All checks pass. Instalments are tied to construction milestones, so they have no calendar dates."
   },
+  "UyCqTa": {
+   "image": "https://distressonly.deals/media/units/485/1231b949f453.webp",
+   "transcribedAt": "2026-12-22",
+   "legible": true,
+   "unitPrice": 3160000,
+   "paymentToSeller": 1801240,
+   "dldFee": 139400,
+   "trusteeFee": 5250,
+   "commission": 66360,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "06-FEB-2027",
+     "dueDate": "2027-02-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-MAR-2027",
+     "dueDate": "2027-03-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-APR-2027",
+     "dueDate": "2027-04-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-MAY-2027",
+     "dueDate": "2027-05-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-JUN-2027",
+     "dueDate": "2027-06-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-JUL-2027",
+     "dueDate": "2027-07-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-AUG-2027",
+     "dueDate": "2027-08-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-SEP-2027",
+     "dueDate": "2027-09-06",
+     "amount": 34840
+    },
+    {
+     "label": "06-OCT-2027",
+     "dueDate": "2027-10-06",
+     "amount": 34840
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 1045200
+    }
+   ],
+   "totalOnTransfer": 2012250,
+   "totalRemaining": 1358760,
+   "totalCosts": 3371010,
+   "notes": "1% a month on the 6th from 06-Feb-2027 to 06-Oct-2027 (34,840 each) and 30% on handover (1,045,200) of an original price of 3,484,000 (the DLD line 139,400 is 4% of it + 40; the page's Original Price + DLD 4% 3,623,360 is that price x 1.04), so 61% is paid. Commission 2% + VAT on 3,160,000 = 66,360. The page says handover Q4 2027; DLD registers Canal Crown 2 (Damac) for completion on 31 Mar 2027 at about 33% built, earlier than the page, so the page's date stands. All checks pass."
+  },
   "V2Hu4o": {
    "image": "https://distressonly.deals/media/units/372/67bb8539e5b2.webp",
    "transcribedAt": "2026-10-27",
