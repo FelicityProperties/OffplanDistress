@@ -407,6 +407,10 @@ const adminEditSchema = (t: T, range: ExpiryRange, rangeMessage: string, stored:
       .optional(),
     formAExpiresAt: expiryDate(t, { ...range, stored: stored.formA }, rangeMessage),
     images: z.array(z.string().max(500)).max(20),
+    // The sell form's rule for the name. Left out = unchanged.
+    projectName: z.string().trim().min(2, t("field.projectName")).max(120).optional(),
+    // A bulk deal's number of units (schema.ts lot_units). Empty = not known.
+    lotUnits: z.coerce.number(t("field.lotUnits")).int(t("field.lotUnits")).min(2, t("field.lotUnits")).max(10_000, t("field.lotUnits")).optional(),
     // Mapping a seller's "Other" to a listed name (or correcting it). Left out = unchanged.
     developer: z.string().max(80).optional(),
     community: z.string().max(80).optional(),
@@ -463,6 +467,9 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
       dldPermitExpiresAt: formData.get("dldPermitExpiresAt") || undefined,
       dldPermitUrl: formData.get("dldPermitUrl") || undefined,
       formAExpiresAt: formData.get("formAExpiresAt") || undefined,
+      // Cleared, it is asked for ("" fails the rule); only a form without the field leaves the name as it is.
+      projectName: formText(formData.get("projectName")) ?? undefined,
+      lotUnits: formData.get("lotUnits") || undefined,
       developer: formData.get("developer") || undefined,
       community: formData.get("community") || undefined,
       developerOther: formData.get("developerOther") || undefined,
@@ -482,6 +489,8 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
       ...listingNoticeColumns,
       developer: listings.developer,
       community: listings.community,
+      unitType: listings.unitType,
+      lotUnits: listings.lotUnits,
       originalPrice: listings.originalPrice,
       amountPaid: listings.amountPaid,
       overdueAmount: listings.overdueAmount,
@@ -616,6 +625,9 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
     dldPermitExpiresAt: v.dldPermitExpiresAt ?? null,
     dldPermitUrl: v.dldPermitUrl || null,
     formAExpiresAt: v.formAExpiresAt ?? null,
+    projectName: v.projectName ?? current.projectName,
+    // Only a bulk deal has a number of units, and only a form with the field changes it.
+    ...(current.unitType === "bulk" && formData.has("lotUnits") ? { lotUnits: v.lotUnits ?? null } : {}),
     developer,
     community,
     // Only an "Other" keeps a typed name; mapping to a listed name clears it. Left out of the form = unchanged.
@@ -651,6 +663,8 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
       diff: { via: "owner_attestation", statement: PERMIT_ATTESTATION, version: ATTESTATION_VERSION },
     });
   }
+  // The messages below name the unit as saved.
+  current.projectName = values.projectName;
   // The balance owed to the developer changed, so the open deal's sale value (and our fee on it) follows.
   if (amountPaid !== current.amountPaid) await syncSaleValue(me.id, v.listingId);
 
