@@ -15,11 +15,12 @@ import { MINUTE } from "@/lib/throttle";
 // Google, /api/auth/google/callback takes the answer.
 //
 // - A Google account opens one of ours only through its google_accounts row. That row is written when someone signs up
-//   with Google, or once an existing account is proven theirs: its password entered, or a new one chosen from the reset
-//   email. Google confirming the same email address is not enough: our sign-up never checks that an address belongs to
-//   whoever typed it, so a stranger may have made that account first and would still hold its password. The same goes
-//   for an account our team made for a seller, whose address may have a typo (issueReset in src/app/actions/password.ts).
-//   A new password from that email, or from our team, ends the link again: it shuts out whoever got in before.
+//   with Google, or once an existing account is proven theirs: its password entered on the page that asks for it, or a new
+//   one chosen from the reset email. Google confirming the same email address is not enough: our sign-up never checks
+//   that an address belongs to whoever typed it, so a stranger may have made that account first and would still hold its
+//   password. The same goes for an account our team made for a seller, whose address may have a typo (issueReset in
+//   src/app/actions/password.ts). A new password from that email, or from our team, ends the link again: it shuts out
+//   whoever got in before.
 // - Someone new gets the sign-up page's last step: their name, what they want to do and the same terms box.
 // - The owner's and other admin accounts log in with their password only.
 
@@ -215,12 +216,13 @@ export async function googleUser(sub: string) {
 
 /**
  * For an account just proven to be the visitor's (its password, or the reset email): the Google account that is waiting
- * for it, with the same address, opens it from now on. Never gets in the way of the log-in itself.
+ * for it, with the same address, opens it from now on. `shown` is the address they were told about, or the one the reset
+ * email went to. Never gets in the way of the log-in itself.
  */
-export async function linkGoogle(userId: string) {
+export async function linkGoogle(userId: string, shown: unknown) {
   const google = await pendingGoogle();
   await forgetGoogle();
-  if (!google) return;
+  if (!google || google.email !== shown) return;
   try {
     const [user] = await db.select({ email: users.email, role: users.role }).from(users).where(eq(users.id, userId)).limit(1);
     if (!user || user.email.toLowerCase() !== google.email || passwordOnly(user)) return;
@@ -241,11 +243,10 @@ export function reason(err: unknown) {
 }
 
 /**
- * Google no longer opens the account; true if it did. With a new password from the reset email or from our team, which
- * shuts everyone else out (the address, and a Google account made with it, may have been someone else's), and when the
- * person becomes an admin. Before the sessions go, so that nobody logs in between the two.
+ * Google no longer opens the account: with a new password from the reset email or from our team, which shuts everyone else
+ * out (the address, and a Google account made with it, may have been someone else's). Before the sessions go, so that
+ * nobody logs in between the two. Becoming an admin ends the link too (setUserRole in src/app/actions/admin.ts).
  */
 export async function unlinkGoogle(userId: string) {
-  const gone = await db.delete(googleAccounts).where(eq(googleAccounts.userId, userId)).returning({ sub: googleAccounts.sub });
-  return gone.length > 0;
+  await db.delete(googleAccounts).where(eq(googleAccounts.userId, userId));
 }

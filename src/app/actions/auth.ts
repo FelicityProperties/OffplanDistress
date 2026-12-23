@@ -190,8 +190,9 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
     return { error: t("login.invalid") };
   }
   await clear(fromHere);
-  // They came from "Continue with Google", which found this account by its address: Google opens it from now on.
-  await linkGoogle(user.id);
+  // They came from "Continue with Google", which found this account by its address: Google opens it from now on. Only when
+  // the page said so (its hidden field), never for a Google account someone else left waiting at this computer.
+  await linkGoogle(user.id, formData.get("google"));
   // Emails follow the language the user last used on the site.
   const locale = await getLocale();
   if (user.locale !== locale) await db.update(users).set({ locale }).where(eq(users.id, user.id));

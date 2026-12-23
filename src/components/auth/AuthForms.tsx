@@ -50,6 +50,7 @@ export function LoginForm({ next, lead, email }: { next?: string; lead?: string;
     <form ref={formRef} action={action} onSubmit={submit} className="space-y-4">
       {next && <input type="hidden" name="next" value={next} />}
       {lead && <input type="hidden" name="lead" value={lead} />}
+      {email && <input type="hidden" name="google" value={email} />}
       {/* The keyboard's return key reads "next" on the address and "go" on the password (it submits from either). */}
       <Field label={t("field.email")} htmlFor="email" error={fe.email}>
         <Input id="email" name="email" type="email" dir="ltr" required autoComplete="email" enterKeyHint="next" defaultValue={email} />

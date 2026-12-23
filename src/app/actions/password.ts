@@ -184,7 +184,7 @@ export async function resetPassword(_prev: PasswordFormState, formData: FormData
   await unlinkGoogle(row.userId);
   await db.delete(sessions).where(eq(sessions.userId, row.userId));
   // Asked for from the log-in page's "you already have an account" line, after "Continue with Google": as a log-in does.
-  await linkGoogle(row.userId);
+  await linkGoogle(row.userId, row.email.toLowerCase());
   await createSession(row.userId);
   await rememberLocale(locale);
   redirect(localePath(safeNext(formData.get("next"), "/dashboard"), locale));

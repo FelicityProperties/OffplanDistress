@@ -44,7 +44,7 @@ export default defineMessages({
     "google.expired": "That took too long. Please continue with Google again.",
     "google.password": "This account logs in with its email and password, not with Google.",
     "google.link":
-      "{email} already has an account. Log in with its password once, and Google will work from then on. If you don't know the password, choose a new one with “Forgot password?”.",
+      "{email} already has an account here. Log in once with its password, not your Google password, and Google will work from then on. If you don't know the account's password, choose a new one with “Forgot password?”.",
     "google.finish": "Google confirmed your email. Choose what you want to do and accept the terms to finish.",
 
     "shell.headline": "Exit an off-plan unit, or buy one below launch price — with the paperwork handled.",
@@ -94,7 +94,7 @@ export default defineMessages({
     "google.expired": "انتهت المهلة. يُرجى المتابعة باستخدام Google مرة أخرى.",
     "google.password": "يُسجَّل الدخول إلى هذا الحساب بالبريد الإلكتروني وكلمة المرور، وليس عبر Google.",
     "google.link":
-      "يوجد حساب بالفعل بالبريد ⁨{email}⁩. سجّل الدخول بكلمة مروره مرة واحدة، وبعدها يمكنك الدخول عبر Google. وإن كنت لا تعرف كلمة المرور، فاختر كلمة جديدة من «نسيت كلمة المرور؟».",
+      "يوجد لدينا حساب بالفعل بالبريد ⁨{email}⁩. سجّل الدخول مرة واحدة بكلمة مرور هذا الحساب، لا بكلمة مرور Google، وبعدها يمكنك الدخول عبر Google. وإن كنت لا تعرف كلمة مرور هذا الحساب، فاختر كلمة مرور جديدة عبر «نسيت كلمة المرور؟».",
     "google.finish": "أكّدت Google بريدك الإلكتروني. اختر ما ترغب فيه ووافق على الشروط لإكمال التسجيل.",
 
     "shell.headline": "بِع وحدتك على الخارطة بسرعة، أو اشترِ وحدة بأقل من سعر الإطلاق — ونتولى عنك جميع الإجراءات.",
@@ -144,7 +144,7 @@ export default defineMessages({
     "google.expired": "操作超时。请重新使用 Google 账号继续。",
     "google.password": "此账户须使用邮箱和密码登录，不能使用 Google 登录。",
     "google.link":
-      "{email} 已注册账户。请先用该账户的密码登录一次，之后即可使用 Google 登录。如果不知道密码，请通过“忘记密码？”设置新密码。",
+      "{email} 在本站已有账户。请先用该账户的密码（不是您的 Google 密码）登录一次，之后即可使用 Google 登录。如果不知道该账户的密码，请通过“忘记密码？”设置新密码。",
     "google.finish": "Google 已确认您的邮箱。请选择您的需求并同意条款以完成注册。",
 
     "shell.headline": "转让您的期房，或以低于开发商当前售价的价格买入——手续由我们全程办理。",

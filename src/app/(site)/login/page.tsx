@@ -31,7 +31,8 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       {waiting ? (
         <GoogleMessage>{t("google.link", { email: waiting.email })}</GoogleMessage>
       ) : (
-        <GoogleOption page="login" notice={google} next={target} lead={leadId} />
+        // Someone new with a lead is selling, as in authHref below.
+        <GoogleOption page="login" notice={google} next={target} lead={leadId} intent={leadId ? "sell" : undefined} />
       )}
       <LoginForm next={target || undefined} lead={leadId} email={waiting?.email} />
       <AuthAltLink lead={t("login.newHere")} href={authHref("/signup", target, leadId)}>
