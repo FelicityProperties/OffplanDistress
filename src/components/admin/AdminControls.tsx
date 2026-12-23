@@ -265,6 +265,9 @@ type EditProps = {
   askingPrice: number;
   /** Paid to the developer so far: corrected here from its statement of account (only shown, and saved, when given). */
   amountPaid?: number;
+  projectName: string;
+  /** A bulk deal's number of units, null when not known. Left out for any other unit type: the field isn't shown. */
+  lotUnits?: number | null;
   developer: string;
   developerOther: string | null;
   community: string;
@@ -393,6 +396,20 @@ export function AdminListingForm(p: EditProps) {
       <Field label={t("form.askingPrice")} htmlFor="askingPrice" error={fe.askingPrice}>
         <Input id="askingPrice" name="askingPrice" type="number" inputMode="numeric" min={0} defaultValue={p.askingPrice} />
       </Field>
+      <Field
+        label={t("create.projectName")}
+        htmlFor="projectName"
+        error={fe.projectName}
+        className={p.lotUnits === undefined ? "sm:col-span-2" : undefined}
+      >
+        <Input id="projectName" name="projectName" dir="auto" maxLength={120} defaultValue={p.projectName} />
+      </Field>
+      {p.lotUnits !== undefined && (
+        // Not type="number": the browser posts "" for what it can't read ("20-"), and that would clear the count.
+        <Field label={t("history.field.lotUnits")} htmlFor="lotUnits" error={fe.lotUnits}>
+          <Input id="lotUnits" name="lotUnits" inputMode="numeric" defaultValue={p.lotUnits ?? ""} />
+        </Field>
+      )}
       <NamePicker
         kind="developer"
         label={t("form.developer")}

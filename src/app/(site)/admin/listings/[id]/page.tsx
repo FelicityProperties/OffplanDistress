@@ -490,6 +490,8 @@ export default async function AdminListingPage({ params, searchParams }: PagePro
           launchPrice={l.launchPrice}
           askingPrice={l.askingPrice}
           amountPaid={l.amountPaid}
+          projectName={l.projectName}
+          lotUnits={l.unitType === "bulk" ? l.lotUnits : undefined}
           developer={l.developer}
           developerOther={l.developerOther}
           community={l.community}
