@@ -40,6 +40,27 @@ of the sell form (enforced in `createListing`), and a short notice under the off
 binding until Form F / MOU is signed; the contact form links to the Privacy Policy. **The texts are templates
 for a Dubai real-estate brokerage — have them reviewed by a UAE-qualified lawyer before relying on them.**
 
+### Log in with Google
+
+"Continue with Google" sits above the email form on `/login` and `/signup` once `GOOGLE_CLIENT_ID` and
+`GOOGLE_CLIENT_SECRET` are set (`src/lib/google.ts`; no Google script on our pages). Set up once:
+
+1. In the [Google Cloud console](https://console.cloud.google.com/auth/clients): Google Auth Platform → Clients → Create
+   client → Web application, with the authorised redirect URI `https://offplandistress.com/api/auth/google/callback`,
+   exactly (one client can serve another site too: add that site's address as well). Copy the client secret right then:
+   Google shows it only once. Under Audience, choose External (Internal lets in only our own organisation) and press
+   "Publish app". Under Branding, give the home page, `/privacy` and `/terms` addresses, then press "Verify Branding" and
+   "Publish branding" (the domain has to be verified in Search Console): until then Google shows visitors our domain, not
+   our name.
+2. In Vercel → Settings → Environment Variables: both values, for Production, then redeploy.
+
+Someone new finishes on the sign-up page: name, buy / sell, and the same terms box. An email that already has an account
+is never opened by Google alone, since sign-up doesn't check who an address belongs to: its password (or a new one from
+the reset email) is asked for once, and Google works from then on (`google_accounts`). Any new password, from that email
+or from our team, ends the link, so whoever got in before is out; the next "Continue with Google" asks for it once.
+Admin accounts log in with their password only. Instagram's, TikTok's and other apps' built-in browsers get a line asking
+to open the page in Safari or Chrome, because Google refuses log-ins there.
+
 ### Advertising compliance (RERA / DLD)
 
 Every deal page shows who is advertising it — Felicity Properties L.L.C, RERA ORN 33951, broker Muhannad Al Nwilati
@@ -499,6 +520,7 @@ and deploy; browsers drop the worker on their next visit.
      each preview has its own Neon branch, set `PREVIEW_DB_ISOLATED=true` for Preview.
    - `RESEND_API_KEY` + `EMAIL_FROM` for email: `EMAIL_FROM` must be a sender on a domain you verified in Resend
      (e.g. `OffplanDistress <deals@felicitypro.com>`), or sellers and buyers get no emails in production.
+   - Optional: `GOOGLE_CLIENT_ID` + `GOOGLE_CLIENT_SECRET` show "Continue with Google" (see "Log in with Google").
    - Optional: `NEXT_PUBLIC_SITE_URL` (e.g. `https://offplandistress.com`; defaults to the domain assigned to the project on Vercel) for
      links in emails, canonical URLs and the redirect of other host names; `ANALYTICS_SALT` for the visit statistics.
    - Optional: `NEXT_PUBLIC_TURNSTILE_SITE_KEY` + `TURNSTILE_SECRET_KEY` (a Managed or Invisible Turnstile widget made

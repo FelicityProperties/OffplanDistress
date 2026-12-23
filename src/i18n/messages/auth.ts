@@ -36,6 +36,17 @@ export default defineMessages({
     "signup.acceptTerms.error": "Please accept the Terms of Use and Privacy Policy to create an account.",
     "signup.haveAccount": "Already have an account?",
 
+    "google.continue": "Continue with Google",
+    "google.or": "or",
+    "google.elsewhere": "To continue with Google, open this page in Safari or Chrome.",
+    "google.cancelled": "You left Google before finishing. Try again, or use your email.",
+    "google.failed": "That didn't work with Google. Please try again, or use your email.",
+    "google.expired": "That took too long. Please continue with Google again.",
+    "google.password": "This account logs in with its email and password, not with Google.",
+    "google.link":
+      "{email} already has an account. Log in with its password once, and Google will work from then on. If you don't know the password, choose a new one with “Forgot password?”.",
+    "google.finish": "Google confirmed your email. Choose what you want to do and accept the terms to finish.",
+
     "shell.headline": "Exit an off-plan unit, or buy one below launch price — with the paperwork handled.",
     "shell.point.verified": "SPA and payment history verified",
     "shell.point.noc": "Developer NOC and DLD transfer handled",
@@ -75,6 +86,17 @@ export default defineMessages({
     "signup.acceptTerms.error": "يرجى الموافقة على شروط الاستخدام وسياسة الخصوصية لإنشاء الحساب.",
     "signup.haveAccount": "لديك حساب بالفعل؟",
 
+    "google.continue": "المتابعة باستخدام Google",
+    "google.or": "أو",
+    "google.elsewhere": "للمتابعة باستخدام Google، افتح هذه الصفحة في متصفح Safari أو Chrome.",
+    "google.cancelled": "غادرتَ صفحة Google قبل إكمال العملية. حاول مرة أخرى، أو استخدم بريدك الإلكتروني.",
+    "google.failed": "تعذّرت المتابعة باستخدام Google. يُرجى المحاولة مرة أخرى، أو استخدام بريدك الإلكتروني.",
+    "google.expired": "انتهت المهلة. يُرجى المتابعة باستخدام Google مرة أخرى.",
+    "google.password": "يُسجَّل الدخول إلى هذا الحساب بالبريد الإلكتروني وكلمة المرور، وليس عبر Google.",
+    "google.link":
+      "يوجد حساب بالفعل بالبريد ⁨{email}⁩. سجّل الدخول بكلمة مروره مرة واحدة، وبعدها يمكنك الدخول عبر Google. وإن كنت لا تعرف كلمة المرور، فاختر كلمة جديدة من «نسيت كلمة المرور؟».",
+    "google.finish": "أكّدت Google بريدك الإلكتروني. اختر ما ترغب فيه ووافق على الشروط لإكمال التسجيل.",
+
     "shell.headline": "بِع وحدتك على الخارطة بسرعة، أو اشترِ وحدة بأقل من سعر الإطلاق — ونتولى عنك جميع الإجراءات.",
     "shell.point.verified": "التحقق من اتفاقية البيع والشراء وسجل الدفعات",
     "shell.point.noc": "نتولى شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك",
@@ -113,6 +135,17 @@ export default defineMessages({
     "signup.acceptTerms.privacy": "隐私政策",
     "signup.acceptTerms.error": "请先接受《使用条款》和《隐私政策》，再创建账户。",
     "signup.haveAccount": "已有账户？",
+
+    "google.continue": "使用 Google 账号继续",
+    "google.or": "或",
+    "google.elsewhere": "如需使用 Google 账号继续，请在 Safari 或 Chrome 中打开此页面。",
+    "google.cancelled": "您在完成之前离开了 Google。请重试，或使用您的邮箱。",
+    "google.failed": "未能通过 Google 继续。请重试，或使用您的邮箱。",
+    "google.expired": "操作超时。请重新使用 Google 账号继续。",
+    "google.password": "此账户须使用邮箱和密码登录，不能使用 Google 登录。",
+    "google.link":
+      "{email} 已注册账户。请先用该账户的密码登录一次，之后即可使用 Google 登录。如果不知道密码，请通过“忘记密码？”设置新密码。",
+    "google.finish": "Google 已确认您的邮箱。请选择您的需求并同意条款以完成注册。",
 
     "shell.headline": "转让您的期房，或以低于开发商当前售价的价格买入——手续由我们全程办理。",
     "shell.point.verified": "买卖协议（SPA）及付款记录已核实",

@@ -19,6 +19,7 @@ import { emailEnabled, sendEmail } from "@/lib/email";
 import { awaitingOwnerSql, isImportOwner } from "@/lib/import";
 import { IMPORT_KEY_RE } from "@/lib/import-format";
 import { formatDate, formatNumber, refCode } from "@/lib/format";
+import { unlinkGoogle } from "@/lib/google";
 import { notifyInquiryReceived } from "@/lib/inquiries";
 import { isUuid } from "@/lib/utils";
 import { whatsappNumber } from "@/lib/leads";
@@ -754,6 +755,8 @@ export async function setUserRole(userId: string, role: "user" | "admin") {
   const [target] = await db.select({ email: users.email, role: users.role }).from(users).where(eq(users.id, userId));
   if (target && isOwnerEmail(target.email) && role !== "admin") return { error: t("admin.ownerAlwaysAdmin") };
   await db.update(users).set({ role }).where(eq(users.id, userId));
+  // Admins log in with their password only (src/lib/google.ts): whoever Google let in until now logs in again with one.
+  if (role === "admin" && (await unlinkGoogle(userId))) await db.delete(sessions).where(eq(sessions.userId, userId));
   if (target && target.role !== role) {
     await audit({ actorId: me.id, action: "user.role", entityType: "user", entityId: userId, diff: { role: [target.role, role] } });
   }
@@ -771,6 +774,7 @@ export async function resetUserPassword(userId: string) {
   if (isOwnerEmail(target.email)) return { error: t("admin.ownerPassword") };
   const temp = randomBytes(9).toString("base64url");
   await db.update(users).set({ passwordHash: await hashPassword(temp) }).where(eq(users.id, userId));
+  await unlinkGoogle(userId);
   await db.delete(sessions).where(eq(sessions.userId, userId));
   // That it happened, never the password.
   await audit({ actorId: me.id, action: "user.password_reset", entityType: "user", entityId: userId });

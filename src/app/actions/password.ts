@@ -17,6 +17,7 @@ import { createSession, findUserByEmail, getCurrentUser, hashPassword, isOwnerEm
 import { findClaim, isPlaceholderEmail } from "@/lib/claim";
 import { canEmail, sendEmail } from "@/lib/email";
 import { refCode } from "@/lib/format";
+import { forgetGoogle, linkGoogle, unlinkGoogle } from "@/lib/google";
 import { renderTemplate } from "@/lib/notification-templates";
 import { notifyAdmins } from "@/lib/notify";
 import { clientIp, hit, MINUTE } from "@/lib/throttle";
@@ -179,8 +180,11 @@ export async function resetPassword(_prev: PasswordFormState, formData: FormData
   await db
     .delete(passwordResets)
     .where(and(eq(passwordResets.userId, row.userId), ne(passwordResets.id, id), eq(passwordResets.purpose, "reset")));
-  // Sign out everywhere (including whoever may have the old password), then sign this browser in.
+  // Sign out everywhere (including whoever may have the old password, or Google linked), then sign this browser in.
+  await unlinkGoogle(row.userId);
   await db.delete(sessions).where(eq(sessions.userId, row.userId));
+  // Asked for from the log-in page's "you already have an account" line, after "Continue with Google": as a log-in does.
+  await linkGoogle(row.userId);
   await createSession(row.userId);
   await rememberLocale(locale);
   redirect(localePath(safeNext(formData.get("next"), "/dashboard"), locale));
@@ -264,6 +268,7 @@ export async function claimListing(_prev: PasswordFormState, formData: FormData)
   await confirmOwnership(claim);
   await db.delete(sessions).where(eq(sessions.userId, claim.userId));
   await createSession(claim.userId);
+  await forgetGoogle();
   await rememberLocale(await getLocale());
   redirect(`/dashboard/listings/${claim.listingId}`);
 }

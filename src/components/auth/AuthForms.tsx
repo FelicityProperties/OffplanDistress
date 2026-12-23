@@ -36,7 +36,8 @@ function useFocusFirstError(form: RefObject<HTMLFormElement | null>, state: Form
   }, [form, state]);
 }
 
-export function LoginForm({ next, lead }: { next?: string; lead?: string }) {
+/** `email`: the address Google confirmed, when it already has an account here. */
+export function LoginForm({ next, lead, email }: { next?: string; lead?: string; email?: string }) {
   const t = useT("auth");
   const tc = useT("common");
   const [state, action] = useActionState(login, {});
@@ -51,7 +52,7 @@ export function LoginForm({ next, lead }: { next?: string; lead?: string }) {
       {lead && <input type="hidden" name="lead" value={lead} />}
       {/* The keyboard's return key reads "next" on the address and "go" on the password (it submits from either). */}
       <Field label={t("field.email")} htmlFor="email" error={fe.email}>
-        <Input id="email" name="email" type="email" dir="ltr" required autoComplete="email" enterKeyHint="next" />
+        <Input id="email" name="email" type="email" dir="ltr" required autoComplete="email" enterKeyHint="next" defaultValue={email} />
       </Field>
       <div className="space-y-1.5 max-lg:space-y-2">
         <div className="flex items-center justify-between gap-2">
@@ -94,7 +95,18 @@ const roles = [
   { v: "both", icon: Repeat },
 ] as const;
 
-export function SignupForm({ next, intent, lead }: { next?: string; intent?: string; lead?: string }) {
+/** `google`: the last step after "Continue with Google", with the address it confirmed and no password. */
+export function SignupForm({
+  next,
+  intent,
+  lead,
+  google,
+}: {
+  next?: string;
+  intent?: string;
+  lead?: string;
+  google?: { email: string; name: string };
+}) {
   const t = useT("auth");
   const tl = useT("legal");
   const [state, action] = useActionState(signup, {});
@@ -126,6 +138,7 @@ export function SignupForm({ next, intent, lead }: { next?: string; intent?: str
       {next && <input type="hidden" name="next" value={next} />}
       <input type="hidden" name="intent" value={role} />
       {lead && <input type="hidden" name="lead" value={lead} />}
+      {google && <input type="hidden" name="google" value={google.email} />}
       <AttributionField />
       <div className="grid grid-cols-3 gap-2" role="radiogroup" aria-label={t("signup.roleGroup")}>
         {roles.map((r) => (
@@ -147,17 +160,24 @@ export function SignupForm({ next, intent, lead }: { next?: string; intent?: str
       </div>
       {/* The return key reads "next" down the form and "go" on the password, the last field typed in. */}
       <Field label={t("field.fullName")} htmlFor="fullName" error={fe.fullName}>
-        <Input id="fullName" name="fullName" required maxLength={120} autoComplete="name" enterKeyHint="next" />
+        <Input id="fullName" name="fullName" required maxLength={120} autoComplete="name" enterKeyHint="next" defaultValue={google?.name} />
       </Field>
       <Field label={t("field.email")} htmlFor="email" error={fe.email}>
-        <Input id="email" name="email" type="email" dir="ltr" required autoComplete="email" enterKeyHint="next" />
+        {google ? (
+          // Only shown: the server takes the address from Google's answer.
+          <Input id="email" type="email" dir="ltr" readOnly value={google.email} className="bg-muted text-muted-foreground" />
+        ) : (
+          <Input id="email" name="email" type="email" dir="ltr" required autoComplete="email" enterKeyHint="next" />
+        )}
       </Field>
       <Field label={t("field.phone")} htmlFor="phone" error={fe.phone}>
-        <Input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" placeholder="+971 5X XXX XXXX" enterKeyHint="next" />
+        <Input id="phone" name="phone" type="tel" dir="ltr" autoComplete="tel" placeholder="+971 5X XXX XXXX" enterKeyHint={google ? "go" : "next"} />
       </Field>
-      <Field label={t("field.password")} htmlFor="password" error={fe.password} hint={t("field.passwordHint")}>
-        <Input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" enterKeyHint="go" />
-      </Field>
+      {!google && (
+        <Field label={t("field.password")} htmlFor="password" error={fe.password} hint={t("field.passwordHint")}>
+          <Input id="password" name="password" type="password" required minLength={8} autoComplete="new-password" enterKeyHint="go" />
+        </Field>
+      )}
       <div className="space-y-1.5">
         <label
           htmlFor="acceptTerms"

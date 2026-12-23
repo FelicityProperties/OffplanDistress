@@ -74,7 +74,7 @@ async function load(ref: string) {
 /**
  * The request comes from this advert's own page on this site, in any language: the language switch reloading it in
  * another one, not a new view. A same-site referrer is the full address (Referrer-Policy strict-origin-when-cross-origin
- * in next.config.ts); a browser that sends none counts the reload. No cookie is needed (the Cookie Policy lists two).
+ * in next.config.ts); a browser that sends none counts the reload. No cookie is needed (the Cookie Policy lists three).
  */
 function fromThisAdvert(h: Awaited<ReturnType<typeof headers>>, ref: string) {
   const from = h.get("referer");
