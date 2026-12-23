@@ -2105,14 +2105,14 @@
    "notes": "Plan over two images: 1% a month (28,250) from 15-DEC-2026 to 15-JAN-2030 with 3% (84,750) in Feb 2027, Aug 2027 and Feb 2028, then 25% on handover; the DLD fee implies an original price of 2,825,000, as the page's 'Original Price + DLD 4%' does. All checks pass."
   },
   "QgAGrA": {
-   "image": "https://distressonly.deals/media/units/312/ae029de11846.webp",
-   "transcribedAt": "2026-11-27",
+   "image": "https://distressonly.deals/media/units/312/e07d8b9d8702.webp",
+   "transcribedAt": "2026-12-23",
    "legible": true,
-   "unitPrice": 3390000,
-   "paymentToSeller": 1896445,
+   "unitPrice": 3370000,
+   "paymentToSeller": 1876445,
    "dldFee": 149396,
    "trusteeFee": 5250,
-   "commission": 71190,
+   "commission": 70770,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -2136,10 +2136,10 @@
      "amount": 373388
     }
    ],
-   "totalOnTransfer": 2122281,
+   "totalOnTransfer": 2101861,
    "totalRemaining": 1493555,
-   "totalCosts": 3615836,
-   "notes": "Re-posted image: price cut from 3,440,000 to 3,390,000 (payment to seller 1,946,445 -> 1,896,445; commission 72,240 -> 71,190); DLD fee and plan unchanged (undated construction-percentage milestones; this image misspells them '40% Construcion' etc., kept as 'Construction'). All checks pass."
+   "totalCosts": 3595416,
+   "notes": "Re-posted image: price cut from 3,390,000 to 3,370,000 (payment to seller 1,896,445 -> 1,876,445; commission 71,190 -> 70,770); DLD fee and plan unchanged (undated construction-percentage milestones; this image misspells them '40% Construcion' etc., kept as 'Construction'). All checks pass."
   },
   "Qhtgvw": {
    "image": "https://distressonly.deals/media/units/57/f0cdeb3cf468.webp",
@@ -2570,6 +2570,30 @@
    "totalRemaining": 1775332,
    "totalCosts": 2839506,
    "notes": "All checks pass. Instalments are tied to construction milestones, so they have no calendar dates."
+  },
+  "UG0XZ1": {
+   "image": "https://distressonly.deals/media/units/486/d35624974acd.webp",
+   "transcribedAt": "2026-12-23",
+   "legible": true,
+   "unitPrice": 41258341,
+   "paymentToSeller": 31533139,
+   "dldFee": 1945080,
+   "trusteeFee": 5250,
+   "commission": 866425,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 9725202
+    }
+   ],
+   "totalOnTransfer": 34349895,
+   "totalRemaining": 9725202,
+   "totalCosts": 44075097,
+   "notes": "Bulk deal: a full floor of 8 apartments as the page lists them (1-BR x 3, 2-BR x 3, 3-BR x 2); the figures are for the whole lot. One undated 'On Handover' instalment, 20% of the original price (80% paid). All checks pass: 31,533,139 + 9,725,202 = 41,258,341; the transfer rows sum to 34,349,894, AED 1 under the printed total (VAT rounding); 34,349,895 + 9,725,202 = 44,075,097.",
+   "handoverDate": "2028-04-30",
+   "handoverNote": "DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027."
   },
   "UyCqTa": {
    "image": "https://distressonly.deals/media/units/485/1231b949f453.webp",

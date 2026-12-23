@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-22T07:52:28Z",
+ "generatedAt": "2026-12-23T01:40:58Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -3530,7 +3530,8 @@
      "url": "https://distressonly.deals/media/units/469/06a8ed3fb340.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 2-BR IN SOBHA SEAHAVEN - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The page posts this table under KEYPLAN and the unit's floor plan under PAYMENT PLAN (the broker swapped the two images): the figures are read from the KEYPLAN image (tableImage) and the listing's keyplan is the floor plan. 20% on handover (1,252,745) of an original price of 6,263,725 (the DLD line 250,589 is 4% of it + 40; the page's Original Price + DLD 4% 6,514,273 is that price x 1.04, AED 1 under). DLD's 2-bed sales in Sobha Seahaven Tower A over the last 12 months: 5, median 5,681,000 (3,900 per sq ft; this unit 3,603 at its selling price). All checks pass. Source: original price + DLD 4% = AED 6,514,273; selling price AED 5,250,000. Handover: the page says Q4 2027; the listing shows 2028-04-30 (DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027.)."
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 2-BR IN SOBHA SEAHAVEN - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: The page posts this table under KEYPLAN and the unit's floor plan under PAYMENT PLAN (the broker swapped the two images): the figures are read from the KEYPLAN image (tableImage) and the listing's keyplan is the floor plan. 20% on handover (1,252,745) of an original price of 6,263,725 (the DLD line 250,589 is 4% of it + 40; the page's Original Price + DLD 4% 6,514,273 is that price x 1.04, AED 1 under). DLD's 2-bed sales in Sobha Seahaven Tower A over the last 12 months: 5, median 5,681,000 (3,900 per sq ft; this unit 3,603 at its selling price). All checks pass. Source: original price + DLD 4% = AED 6,514,273; selling price AED 5,250,000. Handover: the page says Q4 2027; the listing shows 2028-04-30 (DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027.).",
+   "removed": "2026-12-23"
   },
   {
    "ref": "QIUbNB",
@@ -3792,7 +3793,7 @@
     "view": "Community",
     "originalPrice": 3733888,
     "amountPaid": 2240333,
-    "askingPrice": 1896445,
+    "askingPrice": 1876445,
     "handoverDate": "2028-07-31",
     "nextInstalmentDate": null,
     "nextInstalmentAmount": null,
@@ -3843,7 +3844,7 @@
      "url": "https://distressonly.deals/media/units/312/6c1406f23968.webp"
     }
    ],
-   "notes": "Posted on DistressStock July 24, 2026: DISTRESS DEAL: 3-BR IN OCEAN STAR - BUILDING 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,440,000 to 3,390,000 (payment to seller 1,946,445 -> 1,896,445; commission 72,240 -> 71,190); DLD fee and plan unchanged (undated construction-percentage milestones; this image misspells them '40% Construcion' etc., kept as 'Construction'). All checks pass. Source: original price + DLD 4% = AED 3,883,244; selling price AED 3,390,000."
+   "notes": "Posted on DistressStock July 24, 2026: DISTRESS DEAL: 3-BR IN OCEAN STAR - BUILDING 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 3,390,000 to 3,370,000 (payment to seller 1,896,445 -> 1,876,445; commission 71,190 -> 70,770); DLD fee and plan unchanged (undated construction-percentage milestones; this image misspells them '40% Construcion' etc., kept as 'Construction'). All checks pass. Source: original price + DLD 4% = AED 3,883,244; selling price AED 3,370,000."
   },
   {
    "ref": "Qhtgvw",
@@ -4379,7 +4380,8 @@
      "url": "https://distressonly.deals/media/units/439/c6d5e505acf4.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 11, 2026: DISTRESS DEAL: 4-BR IN BULK DEAL - 6 TOWNHOUSES IN MOROCCO 1. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Bulk deal of 6 townhouses; the figures are for the whole lot. SPA price AED 17,088,000 for the 6: the instalments are 2%, 1% and 20% of it. The sheet works from 17,771,520 = 17,088,000 x 1.04 (the purchase DLD 4% counted into the price): its DLD line and the page's Original Price + DLD 4% (18,482,381) overstate the original price, and the posted 9.1% discount with them. All checks pass: 12,869,760 + 3,930,240 = 16,800,000; 341,760 + 170,880 + 3,417,600 = 3,930,240; transfer rows sum to 13,938,711; 13,938,711 + 3,930,240 = 17,868,951. The 80% and 90% construction milestones carry no date. Source: original price + DLD 4% = AED 18,482,381; selling price AED 16,800,000."
+   "notes": "Posted on DistressStock November 11, 2026: DISTRESS DEAL: 4-BR IN BULK DEAL - 6 TOWNHOUSES IN MOROCCO 1. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Bulk deal of 6 townhouses; the figures are for the whole lot. SPA price AED 17,088,000 for the 6: the instalments are 2%, 1% and 20% of it. The sheet works from 17,771,520 = 17,088,000 x 1.04 (the purchase DLD 4% counted into the price): its DLD line and the page's Original Price + DLD 4% (18,482,381) overstate the original price, and the posted 9.1% discount with them. All checks pass: 12,869,760 + 3,930,240 = 16,800,000; 341,760 + 170,880 + 3,417,600 = 3,930,240; transfer rows sum to 13,938,711; 13,938,711 + 3,930,240 = 17,868,951. The 80% and 90% construction milestones carry no date. Source: original price + DLD 4% = AED 18,482,381; selling price AED 16,800,000.",
+   "removed": "2026-12-23"
   },
   {
    "ref": "SlA4Fo",
@@ -4593,6 +4595,56 @@
     }
    ],
    "notes": "Posted on DistressStock June 26, 2026: DISTRESS DEAL: 2-BR IN HILLSEDGE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,077,244; selling price AED 2,660,000."
+  },
+  {
+   "ref": "UG0XZ1",
+   "url": "https://distressonly.deals/u/UG0XZ1",
+   "posted": "2026-12-22",
+   "listing": {
+    "projectName": "Bulk Deal - Full Floor In Sobha Seahaven - Tower A",
+    "developer": "Sobha",
+    "developerOther": null,
+    "community": "Emaar Beachfront",
+    "communityOther": null,
+    "unitType": "bulk",
+    "sizeSqft": 11499,
+    "floor": "27-32",
+    "view": "Sea, Palm, Ain Dubai, City, Canal",
+    "originalPrice": 48626012,
+    "amountPaid": 38900810,
+    "askingPrice": 31533139,
+    "handoverDate": "2028-04-30",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 9725202
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Bulk deal: several units sold together (1-BR (3), 2-BR (3), 3-BR (2)), 11,499 sq.ft in total. The price, size and payment plan are for the whole lot. Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "UG0XZ1-51883ff3.webp",
+     "url": "https://distressonly.deals/media/units/486/6cbc50d2d2a7.webp"
+    },
+    {
+     "filename": "UG0XZ1-b22c7c1c.webp",
+     "url": "https://distressonly.deals/media/units/486/ad71f9d75120.webp"
+    },
+    {
+     "filename": "UG0XZ1-de870f56.webp",
+     "url": "https://distressonly.deals/media/units/486/9e30b227b27b.webp"
+    },
+    {
+     "filename": "UG0XZ1-d2b32014.webp",
+     "url": "https://distressonly.deals/media/units/486/4c6ef645bb25.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 22, 2026: DISTRESS DEAL: BULK DEAL - FULL FLOOR IN SOBHA SEAHAVEN - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Bulk deal: a full floor of 8 apartments as the page lists them (1-BR x 3, 2-BR x 3, 3-BR x 2); the figures are for the whole lot. One undated 'On Handover' instalment, 20% of the original price (80% paid). All checks pass: 31,533,139 + 9,725,202 = 41,258,341; the transfer rows sum to 34,349,894, AED 1 under the printed total (VAT rounding); 34,349,895 + 9,725,202 = 44,075,097. Source: original price + DLD 4% = AED 50,571,052; selling price AED 41,258,341. Handover: the page says Q4 2027; the listing shows 2028-04-30 (DLD registers Sobha Seahaven Tower A for completion on 30 Apr 2028, 45% built in Dec 2026; the page says Q4 2027.). Bulk deal: the number of units can't be read from the page; the cost estimates count one transfer until it is known."
   },
   {
    "ref": "UyCqTa",
