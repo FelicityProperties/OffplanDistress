@@ -4,7 +4,7 @@ import { defineMessages } from "../define";
 // come from the model in the visitor's language (src/lib/assistant.ts); this is the window around them.
 export default defineMessages({
   en: {
-    launcher: "Ask FeliBot, our AI assistant",
+    aiChat: "AI chat",
     title: "FeliBot",
     subtitle: "AI assistant for deals, fees and selling, in English, Arabic or Chinese",
     // The full-screen chat on phones: one short line under the name.
@@ -32,7 +32,7 @@ export default defineMessages({
     "error.refusal": "I can't help with that one. For anything about our deals, our team is on WhatsApp: {whatsapp}",
   },
   ar: {
-    launcher: "اسأل ⁨FeliBot⁩، مساعدنا الذكي",
+    aiChat: "دردشة ذكية",
     title: "FeliBot",
     subtitle: "المساعد الذكي للصفقات والرسوم والبيع، بالعربية أو الإنجليزية أو الصينية",
     subtitleShort: "المساعد الذكي",
@@ -59,7 +59,7 @@ export default defineMessages({
     "error.refusal": "لا أستطيع المساعدة في هذا الطلب. لأي سؤال عن صفقاتنا، فريقنا متاح عبر واتساب: ⁨{whatsapp}⁩",
   },
   zh: {
-    launcher: "咨询 AI 助手 FeliBot",
+    aiChat: "AI 咨询",
     title: "FeliBot",
     subtitle: "AI 助手：房源、费用与出售咨询，支持中文、英文和阿拉伯语",
     subtitleShort: "AI 助手",

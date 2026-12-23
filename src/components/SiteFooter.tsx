@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 
 /** The company's site for Dubai Hills Estate; its Arabic and Chinese pages sit under /ar and /zh, as this site's do. */
 const DUBAI_HILLS_SITE = "https://www.dubaihillsoffplan.com";
+/** The company's site for what a home could sell or rent for; its Arabic and Chinese pages sit under /ar and /zh too. */
+const HOME_VALUATION_SITE = "https://www.dubaihomevaluation.com";
 
 /**
  * The signed-in user (for the newsletter field's email), or null. As in the header, a database blip leaves the field
@@ -187,6 +189,18 @@ export async function SiteFooter() {
                 className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
               >
                 {t("sisterDubaiHills")}
+              </a>
+            </p>
+            {/* And its home valuation site, in the same way. On a line of its own: next to each other, the two links ran
+                together and one's tap area covered part of the other's text. */}
+            <p className="w-0 min-w-full text-balance">
+              <a
+                href={locale === "en" ? HOME_VALUATION_SITE : `${HOME_VALUATION_SITE}/${locale}`}
+                target="_blank"
+                rel="noopener"
+                className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
+              >
+                {t("sisterHomeValuation")}
               </a>
             </p>
           </div>
