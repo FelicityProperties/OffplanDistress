@@ -43,7 +43,9 @@ self.addEventListener("fetch", (event) => {
   if (request.mode !== "navigate" || request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/_next/")) {
+  // The trip to Google and back (/api/auth/google) is part of a page visit, so it gets the offline page like any page.
+  const api = url.pathname.startsWith("/api/") && !url.pathname.startsWith("/api/auth/google");
+  if (api || url.pathname.startsWith("/_next/")) {
     // Opened in a tab but not a page (a document, a CSV export): the server's answer as it is, never the offline page.
     // Taken from the navigation preload already on its way: leaving the request to the browser would send it to the
     // server a second time (Chrome doesn't reuse the preload), and some of these record each view.

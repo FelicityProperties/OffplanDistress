@@ -170,6 +170,23 @@ export const sessions = pgTable(
   (t) => [index("sessions_user_idx").on(t.userId)],
 );
 
+/**
+ * "Continue with Google" (src/lib/google.ts): which Google account opens which of ours. Keyed by Google's own id for the
+ * person (`sub`), never their email, which can pass to someone else. A table of its own rather than a column on users,
+ * so a preview build, which runs no migrations, can still log people in with their password.
+ */
+export const googleAccounts = pgTable(
+  "google_accounts",
+  {
+    sub: text("sub").primaryKey(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("google_accounts_user_idx").on(t.userId)],
+);
+
 export type PlanInstalment = { label: string; dueDate: string | null; amount: number };
 
 export const listings = pgTable(

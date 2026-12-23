@@ -62,6 +62,20 @@ export function leadFromAuthParams(lead: unknown, next: unknown) {
   return isLeadId(fromNext) ? fromNext : undefined;
 }
 
+/**
+ * The free estimate's thank-you link carries the lead's id through sign-up or log-in. The account takes the lead over
+ * only while nobody has claimed it; a malformed id is ignored. Returns the well-formed id (the sell form checks again
+ * whose lead it is before using its numbers).
+ */
+export async function claimLead(lead: unknown, userId: string, email: string) {
+  if (!isLeadId(lead)) return null;
+  await db
+    .update(sellerLeads)
+    .set({ userId, email: sql`coalesce(${sellerLeads.email}, ${email.toLowerCase()})`, updatedAt: new Date() })
+    .where(and(eq(sellerLeads.id, lead), isNull(sellerLeads.userId)));
+  return lead;
+}
+
 /** Link between the sign-up and log-in pages that keeps where to go next and the estimate's lead. */
 export function authHref(path: "/login" | "/signup", next: string, lead?: string) {
   const q = new URLSearchParams();

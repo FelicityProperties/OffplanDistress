@@ -1,11 +1,12 @@
 "use server";
 
+import { randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { and, eq, isNull, sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { sellerLeads, users } from "@/db/schema";
+import { googleAccounts, users } from "@/db/schema";
 import { LOCALE_COOKIE, type Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { getLocale, getT } from "@/i18n/server";
@@ -14,6 +15,8 @@ import { LEGAL_UPDATED } from "@/content/legal/brand";
 import { sourceFromForm } from "@/lib/attribution";
 import { isPlaceholderEmail } from "@/lib/claim";
 import { formText } from "@/lib/clean-text";
+import { forgetGoogle, googlePage, googleUser, linkGoogle, passwordOnly, pendingGoogle } from "@/lib/google";
+import { claimLead } from "@/lib/leads";
 import { attempts, clear, clientIp, hit, MINUTE, record } from "@/lib/throttle";
 import {
   createSession,
@@ -71,13 +74,26 @@ const signupSchema = (t: T, ta: TFn<"auth">) =>
 
 export async function signup(_prev: FormState, formData: FormData): Promise<FormState> {
   const [t, ta] = await Promise.all([getT("errors"), getT("auth")]);
+  // The last step after "Continue with Google": the address is the one Google confirmed, whatever the form says. The form
+  // only says which one it showed: when that one is no longer waiting (too late, or another Google account was chosen
+  // since, in another tab), the page comes back as it is now.
+  const shown = formData.get("google");
+  const google = shown ? await pendingGoogle() : null;
+  if (shown && shown !== google?.email) {
+    const keep = (name: string) => {
+      const value = formData.get(name);
+      return typeof value === "string" ? value : undefined;
+    };
+    redirect(googlePage("signup", "finish", { next: keep("next"), lead: keep("lead"), intent: keep("intent") }, await getLocale()));
+  }
   const parsed = signupSchema(t, ta).safeParse(
     {
       // Without the control characters Postgres can't store (a NUL byte in a name would be a server error).
       fullName: formText(formData.get("fullName")),
-      email: formData.get("email"),
+      email: google ? google.email : formData.get("email"),
       phone: formText(formData.get("phone")) || undefined,
-      password: formData.get("password"),
+      // With Google, a password nobody knows: the account counts as one that can log in, and "Forgot password?" works.
+      password: google ? randomBytes(32).toString("base64url") : formData.get("password"),
       intent: formData.get("intent") || "both",
       acceptTerms: formData.get("acceptTerms"),
     },
@@ -93,11 +109,14 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   // .invalid addresses are our own placeholders (src/lib/claim.ts, src/lib/import.ts) and never receive email: taken
   // first by a sign-up, an import's placeholder owner address would stop that source's import.
   if (isPlaceholderEmail(email)) return { fieldErrors: { email: [t("field.email")] } };
-  if (await findUserByEmail(email)) {
+  // Sent again because the first answer got lost on the way (a weak signal): this Google account already opens the account
+  // it made. Found by Google's id, never by the address.
+  const made = google && (await googleUser(google.sub));
+  if (made ? passwordOnly(made) : await findUserByEmail(email)) {
     return { fieldErrors: { email: [t("signup.exists")] } };
   }
 
-  const [user] = await db
+  const insert = db
     .insert(users)
     .values({
       fullName,
@@ -113,6 +132,17 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
       source: sourceFromForm(formData),
     })
     .returning({ id: users.id });
+  // The account and its Google log-in in one statement: both or neither (neon-http has no transactions).
+  const [user] = made
+    ? [made]
+    : google
+      ? (
+          await db.execute<{ id: string }>(sql`
+            with created as ${insert}
+            insert into ${googleAccounts} (sub, user_id) select ${google.sub}::text, id from created returning user_id as id`)
+        ).rows
+      : await insert;
+  await forgetGoogle();
 
   // Signed up from the free estimate's thank-you link: that lead is now this account's (if nobody claimed it yet),
   // and the sell form starts from its numbers.
@@ -123,21 +153,6 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   const fallback = lead ? `/sell?lead=${lead}` : intent === "sell" ? "/sell" : "/dashboard";
   // A public page in the language of the page they signed up on (/ar/… from /ar/signup).
   redirect(localePath(safeNext(formData.get("next"), fallback), await getLocale()));
-}
-
-/**
- * The free estimate's thank-you link carries the lead's id through sign-up or log-in. The account takes the lead over
- * only while nobody has claimed it; a malformed id is ignored. Returns the well-formed id (the sell form checks again
- * whose lead it is before using its numbers).
- */
-async function claimLead(raw: FormDataEntryValue | null, userId: string, email: string) {
-  const lead = z.uuid().safeParse(raw);
-  if (!lead.success) return null;
-  await db
-    .update(sellerLeads)
-    .set({ userId, email: sql`coalesce(${sellerLeads.email}, ${email.toLowerCase()})`, updatedAt: new Date() })
-    .where(and(eq(sellerLeads.id, lead.data), isNull(sellerLeads.userId)));
-  return lead.data;
 }
 
 const loginSchema = (t: T) =>
@@ -175,6 +190,9 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
     return { error: t("login.invalid") };
   }
   await clear(fromHere);
+  // They came from "Continue with Google", which found this account by its address: Google opens it from now on. Only when
+  // the page said so (its hidden field), never for a Google account someone else left waiting at this computer.
+  await linkGoogle(user.id, formData.get("google"));
   // Emails follow the language the user last used on the site.
   const locale = await getLocale();
   if (user.locale !== locale) await db.update(users).set({ locale }).where(eq(users.id, user.id));
@@ -191,5 +209,6 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
 
 export async function logout() {
   await destroySession();
+  await forgetGoogle();
   redirect(localePath("/", await getLocale()));
 }

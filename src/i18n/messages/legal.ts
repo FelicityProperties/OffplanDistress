@@ -12,7 +12,7 @@ export default defineMessages({
       "How we collect, use, share and protect your personal data under the UAE Personal Data Protection Law, and how to exercise your rights.",
     "meta.cookies.title": "Cookie Policy",
     "meta.cookies.description":
-      "The only two cookies we use, both strictly necessary, and how to delete or block them. No analytics, advertising or third-party cookies.",
+      "The only three cookies we use, all strictly necessary, and how to delete or block them. No analytics, advertising or third-party cookies.",
 
     eyebrow: "Legal",
     "nav.label": "Legal documents",
@@ -42,7 +42,7 @@ export default defineMessages({
       "كيف نجمع بياناتك الشخصية ونستخدمها ونشاركها ونحميها وفقاً لقانون حماية البيانات الشخصية الإماراتي، وكيف تمارس حقوقك.",
     "meta.cookies.title": "سياسة ملفات تعريف الارتباط",
     "meta.cookies.description":
-      "ملفا تعريف الارتباط الوحيدان اللذان نستخدمهما، وكلاهما ضروري تماماً، وكيفية حذفهما أو حظرهما. لا ملفات للتحليلات أو الإعلانات أو لأطراف أخرى.",
+      "ملفات تعريف الارتباط الثلاثة الوحيدة التي نستخدمها، وكلها ضرورية تماماً، وكيفية حذفها أو حظرها. لا ملفات للتحليلات أو الإعلانات أو لأطراف أخرى.",
 
     eyebrow: "الشؤون القانونية",
     "nav.label": "المستندات القانونية",
@@ -72,7 +72,7 @@ export default defineMessages({
       "我们如何依据《阿联酋个人数据保护法》收集、使用、共享和保护您的个人数据，以及您如何行使自己的权利。",
     "meta.cookies.title": "Cookie 政策",
     "meta.cookies.description":
-      "我们仅使用两个 Cookie（均为严格必要），本政策说明如何删除或阻止它们。不使用分析、广告或第三方 Cookie。",
+      "我们仅使用三个 Cookie（均为严格必要），本政策说明如何删除或阻止它们。不使用分析、广告或第三方 Cookie。",
 
     eyebrow: "法律信息",
     "nav.label": "法律文件",

@@ -23,7 +23,7 @@ export const privacyPolicy: LegalContent = {
         heading: "The personal data we collect",
         paragraphs: ["We collect the following categories of personal data:"],
         bullets: [
-          "Account data: your full name, email address, mobile number (if you give one), whether you want to buy, sell or both, your preferred language, a hashed form of your password, your identity-verification (KYC) status and the date and time you accepted our Terms of Use and this Policy.",
+          "Account data: your full name, email address, mobile number (if you give one), whether you want to buy, sell or both, your preferred language, a hashed form of your password, the identifier of your Google account if you continue with Google, your identity-verification (KYC) status and the date and time you accepted our Terms of Use and this Policy.",
           "Listing data: details of your Unit (developer, project, community, type, size, floor and view), the purchase price, the amount paid, the payment plan, the asking price, how quickly you need to sell, whether any instalments have been missed (this is noted in the public Listing description) and the description you write.",
           "Documents: files you upload, such as the SPA, Oqood certificate, statement of account, passport or Emirates ID and any other supporting document. These are stored in our database and, on the Platform, are visible only to you and our authorised staff.",
           "Listing photographs: photographs of the Unit that you upload with a Listing. These are published with the Listing and anyone can view them; even while the Listing is under review, anyone who has a photograph’s web address can view it.",
@@ -31,7 +31,7 @@ export const privacyPolicy: LegalContent = {
           "Activity and preferences: your watchlist, saved searches and alert settings, and the in-app notifications and emails we send you.",
           "Newsletter data: if you subscribe to our daily deals newsletter, the email address you enter, the language you subscribed in, where on the Platform you subscribed, the date and time and your IP address at that moment (together, your consent record), whether you have confirmed the subscription from the email we send you, and when each issue was sent to you. If you subscribe while signed in, the subscription is linked to your account.",
           "Enquiries: the name, email address, telephone number and message you send through our contact, viewing-request or seller assessment forms (for the seller assessment form, also the figures you enter about your Unit, such as the purchase price, the amount paid and whether you have received a default notice), or when you call us or message us on WhatsApp (including any figures you choose to send, such as those pre-filled from the exit calculator).",
-          "Technical data: server logs containing your IP address, the pages requested and the date and time; rate-limit records containing your IP address and, for sign-in attempts and newsletter sign-ups, the email address entered; the two cookies described in our Cookie Policy; and, when you send one of our forms, how your visit reached us (the campaign tags of the link you followed, a partner’s referral code, the first page you opened and the referring website), which your browser keeps for that visit in session storage rather than in a cookie.",
+          "Technical data: server logs containing your IP address, the pages requested and the date and time; rate-limit records containing your IP address and, for sign-in attempts and newsletter sign-ups, the email address entered; the cookies described in our Cookie Policy; and, when you send one of our forms, how your visit reached us (the campaign tags of the link you followed, a partner’s referral code, the first page you opened and the referring website), which your browser keeps for that visit in session storage rather than in a cookie.",
           "Visit statistics: for each page you view outside your dashboard, the page’s address (without any query string), the website whose link brought you to us (if you arrived from another site), the campaign tags and partner referral code in the link you followed, your country and city as derived from your IP address by our hosting provider, the type of device (mobile, tablet or desktop) and browser, the language you use on the Platform and how long the page was shown on your screen. Pages are grouped into visits by a random identifier that your browser keeps in session storage for that tab (a new one after 30 minutes of inactivity), and visitors are told apart by an anonymous identifier calculated from your IP address and browser details together with the date and a secret key, which changes every day. We use no cookies for this, and we do not store your IP address or your browser’s full identification string (its user agent) with these statistics, only the device type and browser name. When you send one of our forms, the identifier of your visit is sent with it, so that we can see which pages were viewed before the form was sent. When you tap one of our WhatsApp buttons, we also record which button, on which page (and the deal’s reference on a deal page), with the same visit identifier, country, city, device and language; we never see what you write or send in WhatsApp. Nothing is recorded for our signed-in staff or for automated browsers.",
           "AI assistant (FeliBot): if you use the chat on our public pages, the messages you type, with the assistant’s earlier answers in the same conversation (up to the last 12 messages), the address of the page you are on and the language you use. They are sent to our AI provider so that it can write each answer. We do not keep the conversation on our servers: it stays in your browser’s session storage for that tab until you close it or start a new chat. To prevent misuse, we count the messages sent from each IP address in the rate-limit records described above. Please do not type personal details, such as your phone number, identity document numbers or payment details, into the chat.",
         ],
@@ -40,7 +40,7 @@ export const privacyPolicy: LegalContent = {
         id: "sources",
         heading: "Where the data comes from",
         paragraphs: [
-          "Most of the personal data we hold is provided by you when you register, list a Unit, make an Offer, upload documents or contact us. Some is generated automatically when you use the Platform, such as server logs, rate-limit records, visit statistics and notifications.",
+          "Most of the personal data we hold is provided by you when you register, list a Unit, make an Offer, upload documents or contact us. If you choose “Continue with Google”, Google gives us your name, email address and account identifier, never your Google password. Some is generated automatically when you use the Platform, such as server logs, rate-limit records, visit statistics and notifications.",
           "In the course of a transaction we also receive information from Developers (for example, statements of account and NOC conditions), from the DLD and trustee offices, and from the other party to the transaction. To meet our legal obligations we may also check public sources, such as sanctions lists.",
         ],
       },
@@ -76,6 +76,7 @@ export const privacyPolicy: LegalContent = {
           "Parties to your transaction: when the MOU is prepared, we disclose each party’s identity details to the other as needed to sign RERA Form F and complete the Transfer. When a deal proceeds, we also share what is needed with the Developer (to obtain the NOC and record the assignment), with the DLD and the trustee office (to register the Transfer) and with any bank the Buyer chooses for financing or payment.",
           "Service providers: Vercel hosts the Platform, Neon provides our database, Resend sends our transactional emails and Anthropic, our AI provider, writes the answers of our AI assistant (FeliBot) from the messages you send it. They process personal data on our instructions in order to provide their services to us.",
           "WhatsApp: if you message us on WhatsApp, the conversation is carried by WhatsApp (Meta Platforms), which processes it under its own terms and privacy policy. Nothing is sent to WhatsApp unless you choose to open it and send the message.",
+          "Google: if you choose “Continue with Google”, your browser goes to Google’s log-in page, so Google learns that you are logging in to the Platform and handles that under its own privacy policy. We use the name, email address and account identifier it gives us to create your account and log you in; the name and email address are then part of your account data, used as this Policy describes. Its answer also contains a link to your profile picture, which we do not keep. We send Google nothing about what you do on the Platform.",
           "Image hosting: some photographs on the Platform, namely the background images of the home page and of the sign-in, sign-up and password-reset pages and some photographs on sample listings, are loaded by your browser directly from the servers of Unsplash. Unsplash therefore receives your IP address and browser details when your browser fetches them, and handles that information under its own privacy policy.",
           "Authorities: courts, regulators, law-enforcement bodies and the competent anti-money-laundering authorities, where the law requires or permits it.",
           "Advisers and successors: our professional advisers, who owe us a duty of confidentiality, and any buyer of all or part of our business, which would be bound by this Policy.",
@@ -85,7 +86,7 @@ export const privacyPolicy: LegalContent = {
         id: "international-transfers",
         heading: "International transfers",
         paragraphs: [
-          "Some of our service providers store or process data outside the UAE. In particular, the servers of our database provider, Neon, may be located outside the UAE, our hosting and email providers operate internationally, Unsplash, which serves some photographs directly to your browser, operates outside the UAE, and so does WhatsApp (Meta Platforms) if you message us there. Anthropic, our AI provider, processes the messages you send our AI assistant in the United States.",
+          "Some of our service providers store or process data outside the UAE. In particular, the servers of our database provider, Neon, may be located outside the UAE, our hosting and email providers operate internationally, Unsplash, which serves some photographs directly to your browser, operates outside the UAE, and so do WhatsApp (Meta Platforms) if you message us there and Google if you choose to continue with it. Anthropic, our AI provider, processes the messages you send our AI assistant in the United States.",
           "When personal data is transferred outside the UAE, we transfer it only as the PDPL permits: to a country with an adequate level of data protection, or subject to appropriate safeguards, such as contractual commitments requiring the recipient to protect the data to a standard consistent with the PDPL, or otherwise on a ground the PDPL allows.",
         ],
       },
@@ -146,7 +147,7 @@ export const privacyPolicy: LegalContent = {
         id: "cookies",
         heading: "Cookies",
         paragraphs: [
-          "We use only two cookies, both strictly necessary: od_session keeps you logged in and od_locale remembers your language. We do not use analytics, advertising or third-party cookies; our visit statistics work without cookies. Our Cookie Policy explains them in detail.",
+          "We use only three cookies, all strictly necessary: od_session keeps you logged in, od_locale remembers your language and od_google, set for up to 30 minutes only if you choose “Continue with Google”, lets us finish logging you in. We do not use analytics, advertising or third-party cookies; our visit statistics work without cookies. Our Cookie Policy explains them in detail.",
         ],
       },
       {
@@ -199,7 +200,7 @@ export const privacyPolicy: LegalContent = {
         heading: "البيانات الشخصية التي نجمعها",
         paragraphs: ["نجمع الفئات الآتية من البيانات الشخصية:"],
         bullets: [
-          "بيانات الحساب: اسمك الكامل، وعنوان بريدك الإلكتروني، ورقم هاتفك المتحرك (إن قدّمته)، ورغبتك في الشراء أو البيع أو كليهما، ولغتك المفضّلة، وقيمة التجزئة المشفّرة لكلمة المرور (لا كلمة المرور نفسها)، وحالة التحقق من هويتك، وتاريخ موافقتك على شروط الاستخدام وهذه السياسة ووقتها.",
+          `بيانات الحساب: اسمك الكامل، وعنوان بريدك الإلكتروني، ورقم هاتفك المتحرك (إن قدّمته)، ورغبتك في الشراء أو البيع أو كليهما، ولغتك المفضّلة، وقيمة التجزئة المشفّرة لكلمة المرور (لا كلمة المرور نفسها)، ومعرّف حسابك لدى ${iso("Google")} إذا تابعت باستخدامه، وحالة التحقق من هويتك، وتاريخ موافقتك على شروط الاستخدام وهذه السياسة ووقتها.`,
           "بيانات الإعلان: تفاصيل وحدتك (المطوّر والمشروع والمنطقة والنوع والمساحة والطابق والإطلالة)، وسعر الشراء، والمبلغ المدفوع، وخطة الدفع، والسعر المطلوب، ومدى استعجالك في البيع، وما إذا كان قد فات سداد أي قسط (ويُذكر ذلك في الوصف المنشور للإعلان)، والوصف الذي تكتبه.",
           "المستندات: الملفات التي ترفعها، مثل اتفاقية البيع والشراء وشهادة أوقود وكشف الحساب وجواز السفر أو بطاقة الهوية الإماراتية وأي مستند مؤيِّد آخر، وتُحفظ في قاعدة بياناتنا، ولا يطّلع عليها على المنصة سواك والموظفون المخوَّلون لدينا.",
           "صور الإعلان: صور الوحدة التي ترفعها مع الإعلان، وتُنشر معه ويمكن لأي شخص مشاهدتها، بل يمكن لكل من لديه رابط الصورة مشاهدتها حتى أثناء مراجعة الإعلان.",
@@ -207,7 +208,7 @@ export const privacyPolicy: LegalContent = {
           "النشاط والتفضيلات: قائمة المتابعة، وعمليات البحث المحفوظة وإعدادات التنبيه، والإشعارات داخل المنصة والرسائل الإلكترونية التي نرسلها إليك.",
           "بيانات النشرة الإخبارية: إذا اشتركت في نشرة الصفقات اليومية، عنوان البريد الإلكتروني الذي تُدخله، واللغة التي اشتركت بها، ومكان اشتراكك في المنصة، وتاريخ الاشتراك ووقته وعنوان IP الخاص بك في تلك اللحظة (وهذه مجتمعةً سجل موافقتك)، وما إذا كنت قد أكّدت الاشتراك من الرسالة التي نرسلها إليك، وموعد إرسال كل عدد إليك. وإذا اشتركت وأنت مسجّل الدخول، يُربط الاشتراك بحسابك.",
           "الاستفسارات: الاسم وعنوان البريد الإلكتروني ورقم الهاتف والرسالة التي ترسلها عبر نموذج التواصل أو نموذج طلب المعاينة أو نموذج تقييم البائع (وفي نموذج تقييم البائع أيضاً الأرقام التي تُدخلها عن وحدتك، كسعر الشراء والمبلغ المدفوع وما إذا كنت قد تسلّمت إخطاراً بالتعثّر في السداد)، أو عند اتصالك بنا هاتفياً أو مراسلتنا عبر واتساب (بما في ذلك أي أرقام تختار إرسالها، كالأرقام المعبّأة مسبقاً من حاسبة الخروج).",
-          "البيانات التقنية: سجلات الخادم التي تتضمن عنوان IP الخاص بك والصفحات المطلوبة وتاريخ الطلب ووقته؛ وسجلات الحدّ من المحاولات المتكررة التي تتضمن عنوان IP الخاص بك، وكذلك عنوان البريد الإلكتروني المُدخَل في محاولات تسجيل الدخول وعند الاشتراك في النشرة الإخبارية؛ وملفّا تعريف الارتباط المبيّنان في سياسة ملفات تعريف الارتباط؛ وعند إرسالك أحد نماذجنا، طريقة وصول زيارتك إلينا (وسوم الحملة في الرابط الذي اتبعته، ورمز الإحالة الخاص بأحد الشركاء، وأول صفحة فتحتها، والموقع الذي أحالك إلينا)، ويحتفظ بها متصفحك طوال تلك الزيارة في مساحة تخزين الجلسة لا في ملف تعريف ارتباط.",
+          "البيانات التقنية: سجلات الخادم التي تتضمن عنوان IP الخاص بك والصفحات المطلوبة وتاريخ الطلب ووقته؛ وسجلات الحدّ من المحاولات المتكررة التي تتضمن عنوان IP الخاص بك، وكذلك عنوان البريد الإلكتروني المُدخَل في محاولات تسجيل الدخول وعند الاشتراك في النشرة الإخبارية؛ وملفات تعريف الارتباط المبيّنة في سياسة ملفات تعريف الارتباط؛ وعند إرسالك أحد نماذجنا، طريقة وصول زيارتك إلينا (وسوم الحملة في الرابط الذي اتبعته، ورمز الإحالة الخاص بأحد الشركاء، وأول صفحة فتحتها، والموقع الذي أحالك إلينا)، ويحتفظ بها متصفحك طوال تلك الزيارة في مساحة تخزين الجلسة لا في ملف تعريف ارتباط.",
           "إحصاءات الزيارات: نسجّل لكل صفحة تتصفحها خارج لوحة التحكم الخاصة بك عنوانها (دون أي معاملات استعلام)، والموقع الذي أوصلك رابطه إلينا (إن جئت من موقع آخر)، ووسوم الحملة ورمز إحالة الشريك في الرابط الذي اتبعته، والدولة والمدينة كما يستنتجهما مزوّد الاستضافة من عنوان IP الخاص بك، ونوع الجهاز (هاتف محمول أو جهاز لوحي أو حاسوب) والمتصفح، واللغة التي تستخدمها على المنصة، والمدة التي ظلّت فيها الصفحة معروضة على شاشتك. وتُجمَع الصفحات في زيارات بواسطة معرّف عشوائي يحتفظ به متصفحك في مساحة تخزين الجلسة لعلامة التبويب تلك (ويُستبدل بآخر بعد 30 دقيقة دون أي نشاط)، ويُميَّز الزوار بعضهم من بعض بمعرّف مجهول يُحتسب من عنوان IP وبيانات المتصفح مع التاريخ ومفتاح سري، ويتغيّر كل يوم. ولا نستخدم لذلك أي ملفات تعريف ارتباط، ولا نخزّن مع هذه الإحصاءات عنوان IP الخاص بك ولا سلسلة تعريف متصفحك الكاملة (وكيل المستخدم)، بل نوع الجهاز واسم المتصفح فقط. وعند إرسالك أحد نماذجنا، يُرسَل معه معرّف زيارتك لنتمكن من معرفة الصفحات التي تُصفِّحت قبل إرساله. ووعندما تنقر على أحد أزرار WhatsApp لدينا، نسجّل أيضاً الزر الذي نقرت عليه والصفحة التي كان فيها (ورقم مرجع الصفقة إن كان في صفحة صفقة)، مع معرّف الزيارة نفسه والبلد والمدينة والجهاز واللغة؛ ولا نرى أبداً ما تكتبه أو ترسله في WhatsApp. لا يُسجَّل شيء لموظفينا المسجّلين الدخول ولا للمتصفحات الآلية.",
           `المساعد الذكي (${iso("FeliBot")}): إذا استخدمت المحادثة في صفحاتنا العامة، الرسائل التي تكتبها، مع إجابات المساعد السابقة في المحادثة نفسها (حتى آخر 12 رسالة)، وعنوان الصفحة التي تتصفحها واللغة التي تستخدمها. وتُرسَل هذه البيانات إلى مزوّد الذكاء الاصطناعي لدينا ليكتب كل إجابة. ولا نحتفظ بالمحادثة على خوادمنا، بل تبقى في مساحة تخزين الجلسة في متصفحك لعلامة التبويب تلك حتى تغلقها أو تبدأ محادثة جديدة. ولمنع إساءة الاستخدام، نحصي الرسائل المرسلة من كل عنوان IP في سجلات الحدّ من المحاولات المتكررة المذكورة أعلاه. يُرجى عدم كتابة بيانات شخصية في المحادثة، كرقم هاتفك أو أرقام وثائق هويتك أو بيانات الدفع.`,
         ],
@@ -216,7 +217,7 @@ export const privacyPolicy: LegalContent = {
         id: "sources",
         heading: "مصادر البيانات",
         paragraphs: [
-          "تقدّم أنت معظم البيانات الشخصية التي نحتفظ بها عند التسجيل أو إدراج وحدة أو تقديم عرض أو رفع المستندات أو التواصل معنا، ويُنشأ بعضها تلقائياً عند استخدامك للمنصة، مثل سجلات الخادم وسجلات الحدّ من المحاولات وإحصاءات الزيارات والإشعارات.",
+          `تقدّم أنت معظم البيانات الشخصية التي نحتفظ بها عند التسجيل أو إدراج وحدة أو تقديم عرض أو رفع المستندات أو التواصل معنا. وإذا اخترت «المتابعة باستخدام ${iso("Google")}»، فإن ${iso("Google")} تزوّدنا باسمك وعنوان بريدك الإلكتروني ومعرّف حسابك، ولا تزوّدنا أبداً بكلمة مرورك لديها. ويُنشأ بعض البيانات تلقائياً عند استخدامك للمنصة، مثل سجلات الخادم وسجلات الحدّ من المحاولات وإحصاءات الزيارات والإشعارات.`,
           "وفي سياق المعاملة، نتلقى أيضاً معلومات من المطوّرين (مثل كشوف الحساب وشروط إصدار شهادة عدم الممانعة)، ومن دائرة الأراضي والأملاك ومكاتب أمناء التسجيل، ومن الطرف الآخر في المعاملة. وقد نرجع كذلك إلى مصادر عامة، مثل قوائم العقوبات، للوفاء بالتزاماتنا القانونية.",
         ],
       },
@@ -252,6 +253,7 @@ export const privacyPolicy: LegalContent = {
           "أطراف معاملتك: عند إعداد مذكرة التفاهم، نُفصح لكل طرف عن بيانات هوية الطرف الآخر بالقدر اللازم لتوقيع النموذج (F) وإتمام نقل الملكية. وعند المضي في الصفقة، نشارك كذلك القدر اللازم من البيانات مع المطوّر (للحصول على شهادة عدم الممانعة وتسجيل التنازل)، ومع دائرة الأراضي والأملاك ومكتب أمين التسجيل (لتسجيل نقل الملكية)، ومع أي بنك يختاره المشتري للتمويل أو للدفع.",
           `مزوّدو الخدمات: تستضيف شركة ${iso("Vercel")} المنصة، وتوفّر شركة ${iso("Neon")} قاعدة بياناتنا، وترسل شركة ${iso("Resend")} رسائلنا الإلكترونية الخدمية، وتكتب شركة ${iso("Anthropic")}، مزوّد الذكاء الاصطناعي لدينا، إجابات مساعدنا الذكي (${iso("FeliBot")}) من الرسائل التي ترسلها إليه. ويعالج هؤلاء البيانات الشخصية وفق تعليماتنا لتقديم خدماتهم لنا.`,
           `واتساب: إذا راسلتنا عبر ${iso("WhatsApp")} فإن المحادثة تمر عبر خدمة ${iso("WhatsApp")} (شركة ${iso("Meta Platforms")})، التي تعالجها وفق شروطها وسياسة الخصوصية الخاصة بها. ولا يُرسل أي شيء إلى ${iso("WhatsApp")} ما لم تختر فتحه وإرسال الرسالة بنفسك.`,
+          `${iso("Google")}: إذا اخترت «المتابعة باستخدام ${iso("Google")}»، ينتقل متصفحك إلى صفحة تسجيل الدخول لدى ${iso("Google")}، فتعلم ${iso("Google")} أنك تسجّل الدخول إلى المنصة، وتتعامل مع ذلك وفق سياسة الخصوصية الخاصة بها. ونستخدم الاسم وعنوان البريد الإلكتروني ومعرّف الحساب التي تزوّدنا بها لإنشاء حسابك وتسجيل دخولك، ثم يصبح الاسم وعنوان البريد الإلكتروني جزءاً من بيانات حسابك ويُستخدمان على النحو المبيّن في هذه السياسة. ويتضمن ردّها أيضاً رابطاً لصورة ملفك الشخصي لا نحتفظ به. ولا نرسل إلى ${iso("Google")} أي شيء عما تفعله على المنصة.`,
           `استضافة الصور: يُحمّل متصفحك بعض الصور المعروضة على المنصة مباشرةً من خوادم ${iso("Unsplash")}، وهي صور الخلفية في الصفحة الرئيسية وفي صفحات تسجيل الدخول وإنشاء الحساب وإعادة تعيين كلمة المرور، وبعض صور الإعلانات التوضيحية. ولذلك تتلقى ${iso("Unsplash")} عنوان IP الخاص بك وبيانات متصفحك عند تحميل هذه الصور، وتتعامل مع هذه المعلومات وفق سياسة الخصوصية الخاصة بها.`,
           "الجهات الرسمية: المحاكم والجهات التنظيمية وجهات إنفاذ القانون والسلطات المختصة بمكافحة غسل الأموال، متى أوجب القانون ذلك أو أجازه.",
           "المستشارون والخلفاء: مستشارونا المهنيون الملتزمون بواجب السرية، وأي جهة تستحوذ على أعمالنا كلياً أو جزئياً وتلتزم بهذه السياسة.",
@@ -261,7 +263,7 @@ export const privacyPolicy: LegalContent = {
         id: "international-transfers",
         heading: "نقل البيانات إلى خارج الدولة",
         paragraphs: [
-          `يخزّن بعض مزوّدي خدماتنا البيانات أو يعالجونها خارج دولة الإمارات العربية المتحدة؛ فقد تقع خوادم مزوّد قاعدة البيانات ${iso("Neon")} خارج الدولة، ويعمل مزوّدا الاستضافة والبريد الإلكتروني على نطاق دولي، كما تعمل ${iso("Unsplash")}، التي تقدّم بعض الصور مباشرةً إلى متصفحك، من خارج الدولة، وكذلك ${iso("WhatsApp")} (شركة ${iso("Meta Platforms")}) إن راسلتنا عبرها. وتعالج شركة ${iso("Anthropic")}، مزوّد الذكاء الاصطناعي لدينا، الرسائل التي ترسلها إلى مساعدنا الذكي في الولايات المتحدة الأمريكية.`,
+          `يخزّن بعض مزوّدي خدماتنا البيانات أو يعالجونها خارج دولة الإمارات العربية المتحدة؛ فقد تقع خوادم مزوّد قاعدة البيانات ${iso("Neon")} خارج الدولة، ويعمل مزوّدا الاستضافة والبريد الإلكتروني على نطاق دولي، كما تعمل ${iso("Unsplash")}، التي تقدّم بعض الصور مباشرةً إلى متصفحك، من خارج الدولة، وكذلك ${iso("WhatsApp")} (شركة ${iso("Meta Platforms")}) إن راسلتنا عبرها، و${iso("Google")} إن اخترت المتابعة باستخدامها. وتعالج شركة ${iso("Anthropic")}، مزوّد الذكاء الاصطناعي لدينا، الرسائل التي ترسلها إلى مساعدنا الذكي في الولايات المتحدة الأمريكية.`,
           "وعند نقل البيانات الشخصية إلى خارج الدولة، لا ننقلها إلا وفق ما يجيزه قانون حماية البيانات الشخصية: إلى دولة توفّر مستوى ملائماً من الحماية، أو مع ضمانات مناسبة، كالتزامات تعاقدية تُلزم الجهة المستلمة بحماية البيانات وفق معايير تتسق مع القانون، أو استناداً إلى أي أساس آخر يجيزه القانون.",
         ],
       },
@@ -322,7 +324,7 @@ export const privacyPolicy: LegalContent = {
         id: "cookies",
         heading: "ملفات تعريف الارتباط",
         paragraphs: [
-          `لا نستخدم سوى ملفَّي تعريف ارتباط، وكلاهما ضروري تماماً: ${iso("od_session")} لإبقائك مسجّلاً الدخول، و${iso("od_locale")} لتذكّر لغتك. ولا نستخدم ملفات تعريف ارتباط للتحليلات أو الإعلانات أو تابعة لأطراف أخرى، ولا تعتمد إحصاءات الزيارات لدينا على أي ملفات تعريف ارتباط. وتوضّحها سياسة ملفات تعريف الارتباط بالتفصيل.`,
+          `لا نستخدم سوى ثلاثة ملفات تعريف ارتباط، وكلها ضرورية تماماً: ${iso("od_session")} لإبقائك مسجّلاً الدخول، و${iso("od_locale")} لتذكّر لغتك، و${iso("od_google")} الذي يُضبط لمدة 30 دقيقة كحد أقصى، فقط إذا اخترت «المتابعة باستخدام ${iso("Google")}»، لإكمال تسجيل دخولك. ولا نستخدم ملفات تعريف ارتباط للتحليلات أو الإعلانات أو تابعة لأطراف أخرى، ولا تعتمد إحصاءات الزيارات لدينا على أي ملفات تعريف ارتباط. وتوضّحها سياسة ملفات تعريف الارتباط بالتفصيل.`,
         ],
       },
       {
@@ -375,7 +377,7 @@ export const privacyPolicy: LegalContent = {
         heading: "我们收集的个人数据",
         paragraphs: ["我们收集以下类别的个人数据："],
         bullets: [
-          "账户数据：您的全名、电子邮箱地址、手机号码（如您提供）、您希望购买、出售还是两者兼有、您的首选语言、您密码的哈希值、您的身份核验（了解您的客户，KYC）状态，以及您接受我们《使用条款》和本政策的日期和时间。",
+          "账户数据：您的全名、电子邮箱地址、手机号码（如您提供）、您希望购买、出售还是两者兼有、您的首选语言、您密码的哈希值、您的 Google 账号标识符（如您使用 Google 账号继续）、您的身份核验（了解您的客户，KYC）状态，以及您接受我们《使用条款》和本政策的日期和时间。",
           "房源数据：您单元的详细信息（开发商、项目、社区、类型、面积、楼层和景观）、购买价格、已付金额、付款计划、要价、您需要出售的紧急程度、是否有任何分期款逾期未付（这一点会在公开的房源描述中注明），以及您撰写的描述。",
           "文件：您上传的文件，例如买卖协议（SPA）、Oqood 期房登记证书、付款对账单、护照或阿联酋身份证（Emirates ID）以及任何其他证明文件。这些文件存储在我们的数据库中，在本平台上仅您本人和我们的授权员工可以查看。",
           "房源照片：您随房源上传的单元照片。这些照片与房源一并发布，任何人均可查看；即使房源仍在审核中，任何持有照片网址的人也都可以查看。",
@@ -383,7 +385,7 @@ export const privacyPolicy: LegalContent = {
           "活动和偏好：您的关注列表、已保存的搜索和提醒设置，以及我们发送给您的站内通知和电子邮件。",
           "每日资讯订阅数据：如果您订阅我们的每日资讯，则包括您输入的电子邮箱地址、您订阅时所用的语言、您在本平台上订阅的位置、订阅的日期和时间以及当时的 IP 地址（以上合称您的同意记录）、您是否已通过我们发送的邮件确认订阅，以及每期资讯发送给您的时间。如果您在登录状态下订阅，该订阅将与您的账户关联。",
           "咨询：您通过我们的联系表单、看房预约表单或卖家评估表单发送的姓名、电子邮箱地址、电话号码和留言（对于卖家评估表单，还包括您输入的有关您单元的数字，例如购买价格、已付金额以及您是否已收到违约通知），或者您致电我们或通过 WhatsApp 向我们发送消息时提供的信息（包括您选择发送的任何数字，例如从退出测算器预填的数字）。",
-          "技术数据：包含您的 IP 地址、所请求页面以及日期和时间的服务器日志；包含您的 IP 地址以及（对于登录尝试和每日资讯订阅）所输入电子邮箱地址的频率限制记录；我们《Cookie 政策》中所述的两个 Cookie；以及当您提交我们的任一表单时，您的访问是如何到达我们的（您所点击链接的推广活动标签、合作伙伴的推荐码、您打开的第一个页面以及来源网站）——这些信息由您的浏览器在该次访问期间保存在会话存储（session storage）中，而非保存在 Cookie 中。",
+          "技术数据：包含您的 IP 地址、所请求页面以及日期和时间的服务器日志；包含您的 IP 地址以及（对于登录尝试和每日资讯订阅）所输入电子邮箱地址的频率限制记录；我们《Cookie 政策》中所述的 Cookie；以及当您提交我们的任一表单时，您的访问是如何到达我们的（您所点击链接的推广活动标签、合作伙伴的推荐码、您打开的第一个页面以及来源网站）——这些信息由您的浏览器在该次访问期间保存在会话存储（session storage）中，而非保存在 Cookie 中。",
           "访问统计：对于您在“我的账户”之外浏览的每个页面，我们记录该页面的地址（不含任何查询字符串）、将您带到我们网站的来源网站（如果您来自其他网站）、您所点击链接中的推广活动标签和合作伙伴推荐码、我们的托管服务商根据您的 IP 地址推算的国家和城市、设备类型（手机、平板或台式电脑）和浏览器、您在本平台上使用的语言，以及该页面在您屏幕上显示的时长。各页面通过一个随机标识符归并为一次访问，该标识符由您的浏览器为该标签页保存在会话存储中（闲置 30 分钟后生成新的标识符）；不同访客则通过一个匿名标识符加以区分，该标识符由您的 IP 地址和浏览器信息连同日期和一个每天更换的密钥计算得出。我们不为此使用任何 Cookie，也不会将您的 IP 地址或浏览器的完整标识字符串（用户代理，user agent）与这些统计数据一并存储，仅存储设备类型和浏览器名称。当您提交我们的任一表单时，您本次访问的标识符会随表单一并发送，以便我们了解表单提交前浏览过哪些页面。当您点击我们的某个 WhatsApp 按钮时，我们还会记录您点击的是哪个按钮、所在页面（如在房源页面，还包括该房源的编号），以及同一访问标识、国家、城市、设备和语言；我们绝不会看到您在 WhatsApp 中填写或发送的内容。对于我们已登录的员工和自动化浏览器，不记录任何内容。",
           "AI 助手（FeliBot）：如果您在我们的公开页面上使用聊天功能，则包括您输入的消息、同一对话中 AI 助手此前的回答（最多为最近 12 条消息）、您所在页面的地址以及您使用的语言。这些数据会发送给我们的 AI 服务提供商，以便其撰写每一条回答。我们不会在服务器上保存对话：对话保存在您浏览器中该标签页的会话存储中，直至您关闭该标签页或开始新的对话。为防止滥用，我们会在上文所述的频率限制记录中统计每个 IP 地址发送的消息数量。请勿在聊天中输入个人信息，例如您的电话号码、身份证件号码或付款信息。",
         ],
@@ -392,7 +394,7 @@ export const privacyPolicy: LegalContent = {
         id: "sources",
         heading: "数据来源",
         paragraphs: [
-          "我们持有的大部分个人数据由您在注册、发布房源、提出报价、上传文件或联系我们时提供。部分数据在您使用本平台时自动生成，例如服务器日志、频率限制记录、访问统计和通知。",
+          "我们持有的大部分个人数据由您在注册、发布房源、提出报价、上传文件或联系我们时提供。如果您选择“使用 Google 账号继续”，Google 会向我们提供您的姓名、电子邮箱地址和账号标识符，但绝不会提供您的 Google 密码。部分数据在您使用本平台时自动生成，例如服务器日志、频率限制记录、访问统计和通知。",
           "在交易过程中，我们还会从开发商（例如付款对账单和无异议函的条件）、迪拜土地局（DLD）和产权登记受托机构以及交易相对方处获取信息。为履行我们的法律义务，我们还可能查询公开来源，例如制裁名单。",
         ],
       },
@@ -428,6 +430,7 @@ export const privacyPolicy: LegalContent = {
           "您交易的各方：在准备谅解备忘录时，我们会在签署 RERA F 表和完成过户所需的范围内，向交易各方相互披露对方的身份信息。当交易推进时，我们还会在必要范围内与开发商（为取得无异议函并登记转让）、迪拜土地局和产权登记受托机构（为登记过户）以及买家为融资或付款所选择的任何银行共享所需信息。",
           "服务提供商：Vercel 托管本平台，Neon 提供我们的数据库，Resend 发送我们的事务性电子邮件，我们的 AI 服务提供商 Anthropic 根据您发送的消息撰写 AI 助手（FeliBot）的回答。它们按照我们的指示处理个人数据，以向我们提供其服务。",
           "WhatsApp：如果您通过 WhatsApp 向我们发送消息，该对话由 WhatsApp（Meta Platforms 公司）传输，并由其根据自身的条款和隐私政策进行处理。除非您选择打开 WhatsApp 并发送消息，否则不会有任何内容发送至 WhatsApp。",
+          "Google：如果您选择“使用 Google 账号继续”，您的浏览器将前往 Google 的登录页面，因此 Google 会知道您正在登录本平台，并根据其自身的隐私政策处理该信息。我们将 Google 提供的姓名、电子邮箱地址和账号标识符用于创建您的账户和让您登录；此后，姓名和电子邮箱地址即属于您的账户数据，并按本政策所述使用。其回复中还包含您个人资料照片的链接，我们不会保留。我们不会向 Google 发送您在本平台上的任何活动信息。",
           "图片托管：本平台上的部分照片，即首页以及登录、注册和密码重置页面的背景图片和部分示例房源的照片，由您的浏览器直接从 Unsplash 的服务器加载。因此，当您的浏览器获取这些图片时，Unsplash 会收到您的 IP 地址和浏览器信息，并根据其自身的隐私政策处理该等信息。",
           "主管机关：在法律要求或允许的情况下，向法院、监管机构、执法机关以及反洗钱主管机关提供。",
           "顾问和继受方：对我们负有保密义务的专业顾问，以及收购我们全部或部分业务的任何收购方（该收购方将受本政策约束）。",
@@ -437,7 +440,7 @@ export const privacyPolicy: LegalContent = {
         id: "international-transfers",
         heading: "跨境传输",
         paragraphs: [
-          "我们的部分服务提供商在阿联酋境外存储或处理数据。特别是，我们的数据库提供商 Neon 的服务器可能位于阿联酋境外，我们的托管和电子邮件服务提供商在全球范围内运营，直接向您的浏览器提供部分照片的 Unsplash 在阿联酋境外运营，如果您通过 WhatsApp 向我们发送消息，WhatsApp（Meta Platforms 公司）同样在阿联酋境外运营。我们的 AI 服务提供商 Anthropic 在美国处理您发送给我们 AI 助手的消息。",
+          "我们的部分服务提供商在阿联酋境外存储或处理数据。特别是，我们的数据库提供商 Neon 的服务器可能位于阿联酋境外，我们的托管和电子邮件服务提供商在全球范围内运营，直接向您的浏览器提供部分照片的 Unsplash 在阿联酋境外运营，如果您通过 WhatsApp 向我们发送消息，WhatsApp（Meta Platforms 公司）同样在阿联酋境外运营；如果您选择使用 Google 账号继续，Google 亦在阿联酋境外运营。我们的 AI 服务提供商 Anthropic 在美国处理您发送给我们 AI 助手的消息。",
           "当个人数据被传输至阿联酋境外时，我们仅按《个人数据保护法》允许的方式进行传输：传输至具有充分数据保护水平的国家，或在适当的保障措施（例如要求接收方按照与《个人数据保护法》相一致的标准保护数据的合同承诺）之下传输，或基于《个人数据保护法》允许的其他依据进行传输。",
         ],
       },
@@ -498,7 +501,7 @@ export const privacyPolicy: LegalContent = {
         id: "cookies",
         heading: "Cookie 的使用",
         paragraphs: [
-          "我们仅使用两个 Cookie，且均为严格必要：od_session 用于保持您的登录状态，od_locale 用于记住您的语言。我们不使用分析、广告或第三方 Cookie；我们的访问统计无需 Cookie 即可运行。我们的《Cookie 政策》对此有详细说明。",
+          "我们仅使用三个 Cookie，且均为严格必要：od_session 用于保持您的登录状态，od_locale 用于记住您的语言，od_google 仅在您选择“使用 Google 账号继续”时设置（最长 30 分钟），用于完成您的登录。我们不使用分析、广告或第三方 Cookie；我们的访问统计无需 Cookie 即可运行。我们的《Cookie 政策》对此有详细说明。",
         ],
       },
       {

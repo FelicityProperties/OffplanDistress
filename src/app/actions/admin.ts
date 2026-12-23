@@ -5,7 +5,7 @@ import { refresh } from "next/cache";
 import { and, desc, eq, inArray, isNull, or, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { auditEvents, files, inquiries, listings, offers, passwordResets, sellerLeads, sessions, users, type Source } from "@/db/schema";
+import { auditEvents, files, googleAccounts, inquiries, listings, offers, passwordResets, sellerLeads, sessions, users, type Source } from "@/db/schema";
 import { dirOf, isLocale, LOCALES } from "@/i18n/config";
 import { getLocale, getT } from "@/i18n/server";
 import type { TFn } from "@/i18n/translator";
@@ -19,6 +19,7 @@ import { emailEnabled, sendEmail } from "@/lib/email";
 import { awaitingOwnerSql, isImportOwner } from "@/lib/import";
 import { IMPORT_KEY_RE } from "@/lib/import-format";
 import { formatDate, formatNumber, refCode } from "@/lib/format";
+import { unlinkGoogle } from "@/lib/google";
 import { notifyInquiryReceived } from "@/lib/inquiries";
 import { isUuid } from "@/lib/utils";
 import { whatsappNumber } from "@/lib/leads";
@@ -753,6 +754,13 @@ export async function setUserRole(userId: string, role: "user" | "admin") {
   if (me.id === userId && role !== "admin") return { error: t("admin.ownAccess") };
   const [target] = await db.select({ email: users.email, role: users.role }).from(users).where(eq(users.id, userId));
   if (target && isOwnerEmail(target.email) && role !== "admin") return { error: t("admin.ownerAlwaysAdmin") };
+  // Admins log in with their password only (src/lib/google.ts): whoever Google let in until now logs in again with one.
+  // One statement, and before the role: if it fails, nothing has changed and choosing Admin again does all of it.
+  if (role === "admin") {
+    await db.execute(sql`
+      with gone as (delete from ${googleAccounts} where user_id = ${userId} returning user_id)
+      delete from ${sessions} where user_id in (select user_id from gone)`);
+  }
   await db.update(users).set({ role }).where(eq(users.id, userId));
   if (target && target.role !== role) {
     await audit({ actorId: me.id, action: "user.role", entityType: "user", entityId: userId, diff: { role: [target.role, role] } });
@@ -771,6 +779,7 @@ export async function resetUserPassword(userId: string) {
   if (isOwnerEmail(target.email)) return { error: t("admin.ownerPassword") };
   const temp = randomBytes(9).toString("base64url");
   await db.update(users).set({ passwordHash: await hashPassword(temp) }).where(eq(users.id, userId));
+  await unlinkGoogle(userId);
   await db.delete(sessions).where(eq(sessions.userId, userId));
   // That it happened, never the password.
   await audit({ actorId: me.id, action: "user.password_reset", entityType: "user", entityId: userId });

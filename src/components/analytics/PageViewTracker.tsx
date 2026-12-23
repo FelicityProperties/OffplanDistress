@@ -46,7 +46,7 @@ export function keepPageView() {
   } catch {}
   // The server needs nothing more: a deal page reloaded in another language comes from that same advert's page, which
   // its referrer says (src/app/(site)/deals/[ref]/page.tsx), so its view isn't counted again. No cookie: the Cookie
-  // Policy lists the site's only two.
+  // Policy lists the site's only three.
 }
 
 /** The page view a language switch handed to this load, when it is this page's, this visit's and recent; read once. */
