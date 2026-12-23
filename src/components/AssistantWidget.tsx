@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { MessageCircle, RotateCcw, Send, X } from "lucide-react";
 import type { AssistantEvent } from "@/app/api/assistant/route";
 import { useLocale, useT } from "@/i18n/client";
 import {
@@ -448,9 +448,9 @@ export function AssistantWidget() {
           dismissNudge();
           setOpen(true);
         }}
-        aria-label={open ? t("close") : t("launcher")}
+        aria-label={open ? t("close") : `${t("title")} · ${t("aiChat")}`}
         aria-expanded={open}
-        title={open ? t("close") : t("launcher")}
+        title={open ? t("close") : undefined}
         data-assistant="launcher"
         // Floating column (WhatsAppButton.tsx): above the WhatsApp button, in its slot where that one is not shown; hides
         // while scrolling down (globals.css) and over the page's controls on phones.
@@ -458,13 +458,26 @@ export function AssistantWidget() {
         data-fab-autohide=""
         className={cn(
           FAB_VARS,
-          "fixed z-40 grid place-items-center rounded-full bg-ink text-primary-foreground shadow-lift ring-4 ring-background/70 transition-[bottom,opacity,translate,scale,visibility] duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-ring motion-reduce:transition-none print:hidden",
+          // The Felicity chat button, the same on all our sites: navy, a thin gold line, the FP emblem, the name in gold.
+          // Below lg only the emblem shows.
+          "fixed z-40 flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#D9B46A]/60 bg-[#0B1A33] text-sm text-white shadow-lift transition-[bottom,opacity,translate,scale,visibility] duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B46A] motion-reduce:transition-none print:hidden",
+          open ? "w-[var(--fab-size,var(--fab-fb-size))]" : "max-lg:w-[var(--fab-size,var(--fab-fb-size))] lg:ps-2 lg:pe-4",
           !BRAND.whatsapp && "[--fab-wa-slot:0px]",
           place === "desktop" ? "max-lg:hidden" : !launcherClear && !open && FAB_AWAY,
         )}
-        style={{ insetInlineEnd: FAB.edge, bottom: `calc(${FAB.base} + ${FAB.edge} + ${FAB.waSlot})`, width: FAB.size, height: FAB.size }}
+        style={{ insetInlineEnd: FAB.edge, bottom: `calc(${FAB.base} + ${FAB.edge} + ${FAB.waSlot})`, height: FAB.size }}
       >
-        {open ? <X className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden /> : <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />}
+        {open ? (
+          <X className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
+        ) : (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/felicity-emblem.png" alt="" width={38} height={38} className="h-9.5 w-9.5 shrink-0 rounded-full" />
+            <span className="max-lg:hidden">
+              <b className="font-semibold text-[#D9B46A]">{t("title")}</b> · {t("aiChat")}
+            </span>
+          </>
+        )}
       </button>
 
       {open && (
@@ -492,9 +505,14 @@ export function AssistantWidget() {
             className={cn("flex gap-3 bg-ink px-4 py-3 text-primary-foreground", full ? "items-center pe-2" : "items-start")}
             style={full ? { paddingTop: "max(0.75rem, env(safe-area-inset-top, 0px))" } : undefined}
           >
-            <span className={cn("grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gold text-gold-foreground", !full && "mt-0.5")}>
-              <Sparkles className="h-4 w-4" aria-hidden />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/brand/felicity-emblem.png"
+              alt=""
+              width={36}
+              height={36}
+              className={cn("h-9 w-9 shrink-0 rounded-full bg-[#0B1A33]", !full && "mt-0.5")}
+            />
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold">{t("title")}</h2>
               {/* Phones: one short line, so the conversation keeps the room. */}
@@ -644,13 +662,15 @@ export function AssistantWidget() {
             FAB_VARS,
             "fixed z-40 flex items-center gap-1 rounded-2xl rounded-ee-md border bg-background py-1.5 ps-3 pe-1 text-sm shadow-lift max-lg:py-1 print:hidden",
             nudge === "on" ? "animate-in fade-in slide-in-from-bottom-2 duration-300" : "invisible",
+            // Beside the round launcher; from lg, where the launcher is a wide pill, above it.
+            "[--nudge-up:0.4rem] [--nudge-in:calc(var(--fab-size,var(--fab-fb-size))_+_0.5rem)] lg:[--nudge-up:calc(var(--fab-size,var(--fab-fb-size))_+_0.5rem)] lg:[--nudge-in:0px]",
             !BRAND.whatsapp && "[--fab-wa-slot:0px]",
             place === "desktop" ? "max-lg:hidden" : !launcherClear && FAB_AWAY,
           )}
           // Beside the launcher, at least one edge's width from the other side of the screen (16 px on a 320 px phone).
           style={{
-            bottom: `calc(${FAB.base} + ${FAB.edge} + ${FAB.waSlot} + 0.4rem)`,
-            insetInlineEnd: `calc(${FAB.edge} + ${FAB.size} + 0.5rem)`,
+            bottom: `calc(${FAB.base} + ${FAB.edge} + ${FAB.waSlot} + var(--nudge-up))`,
+            insetInlineEnd: `calc(${FAB.edge} + var(--nudge-in))`,
             maxWidth: `min(16rem, calc(100vw - 2 * ${FAB.edge} - ${FAB.size} - 0.5rem))`,
           }}
         >
