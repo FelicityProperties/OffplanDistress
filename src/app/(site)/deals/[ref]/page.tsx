@@ -51,7 +51,7 @@ import { getLocale, getT } from "@/i18n/server";
 import { alternatesFor, openGraphBase } from "@/lib/seo";
 import { isBotRequest } from "@/lib/analytics";
 import { getCurrentUser } from "@/lib/auth";
-import { BRAND, brandName, brokerName, FEES, PUBLIC_STATUSES } from "@/lib/config";
+import { BRAND, brandName, brokerName, BUYER_PAYS_FEE, FEES, PUBLIC_STATUSES } from "@/lib/config";
 import { richText } from "@/content/legal/rich-text";
 import { analyzeDeal, isReady, planSchedule } from "@/lib/deal-math";
 import { formatAED, formatAEDCompact, formatDate, formatPct, formatQuarter, formatUSDFromAED, parseRefCode, refCode, wholePct } from "@/lib/format";
@@ -447,7 +447,7 @@ export default async function DealDetail({ params }: PageProps<"/deals/[ref]">) 
     [t("cost.asking"), l.askingPrice],
     ...arrearsRows,
     a.overdue > 0 ? [t("cost.remainingAfterArrears"), a.remainingAfterTransfer] : [t("cost.remaining"), a.remaining],
-    ...(FEES.payer === "buyer"
+    ...(BUYER_PAYS_FEE
       ? ([
           [t("cost.fee", { brand: BRAND.name, rate: formatPct(FEES.commissionRate) }), a.commission],
           [t("cost.vat", { rate: formatPct(FEES.vatRate) }), a.vat],

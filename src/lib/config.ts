@@ -96,8 +96,11 @@ export const FEES = {
   commissionRate: 0.02,
   /** UAE VAT applied on the commission. */
   vatRate: 0.05,
-  /** Who pays the 2% + VAT. Sellers list for free. */
-  payer: "buyer" as "buyer" | "seller",
+  /**
+   * Who pays the 2% + VAT: the buyer, the seller, or "both" (each pays the full 2% + VAT; the owner's decision of
+   * 24 Dec 2026). The seller copy (sell, home, dashboard and exit messages, "seller.finish_listing") says it too.
+   */
+  payer: "both" as "buyer" | "seller" | "both",
   /** Dubai Land Department transfer fee on the sale value (estimate, confirmed by DLD). */
   dldRate: 0.04,
   /** DLD registration + trustee office fees (estimate). */
@@ -111,6 +114,10 @@ export const FEES = {
    */
   nocMinPaidPct: 0.4,
 };
+
+/** Whether the buyer, and whether the seller, pays our fee ("both": each of them does). */
+export const BUYER_PAYS_FEE = FEES.payer !== "seller";
+export const SELLER_PAYS_FEE = FEES.payer !== "buyer";
 
 export const DEVELOPERS = [
   "Emaar",

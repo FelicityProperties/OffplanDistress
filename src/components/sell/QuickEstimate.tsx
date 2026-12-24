@@ -18,7 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { richText } from "@/content/legal/rich-text";
 import { useDir, useLocale, useT } from "@/i18n/client";
 import { readAttribution } from "@/lib/attribution";
-import { BRAND, DEVELOPERS, FEES } from "@/lib/config";
+import { BRAND, DEVELOPERS, SELLER_PAYS_FEE } from "@/lib/config";
 import { nextQuarters, sellerEstimate, type EstimatePrefill } from "@/lib/estimate";
 import { formatAED, formatPct, formatQuarter } from "@/lib/format";
 import { developerName, searchKey } from "@/lib/place-names";
@@ -616,7 +616,7 @@ export function QuickEstimate({
                 <Info className="mt-px h-3.5 w-3.5 shrink-0 text-gold" aria-hidden />
                 <span>
                   {ltr(t(est.hasMarket ? "estimate.result.basis.market" : "estimate.result.basis.spa", quickSalePct))}{" "}
-                  {ltr(t(FEES.payer === "buyer" ? "estimate.result.fee.buyer" : "estimate.result.fee.seller"))}
+                  {ltr(t(SELLER_PAYS_FEE ? "estimate.result.fee.seller" : "estimate.result.fee.buyer"))}
                 </span>
               </li>
               {est.low === 0 && (paid ?? 0) > 0 && (

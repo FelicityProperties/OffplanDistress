@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { SectionHeading } from "@/components/badges";
 import { getT } from "@/i18n/server";
-import { BRAND, FEES } from "@/lib/config";
+import { BRAND, SELLER_PAYS_FEE } from "@/lib/config";
 import { issueFormToken } from "@/lib/spam";
 import { QuickEstimate } from "./QuickEstimate";
 
@@ -10,7 +10,7 @@ export async function SellerEstimateSection({ signedIn }: { signedIn: boolean })
   const t = await getT("sell");
   const points = [
     t("estimate.home.point.account"),
-    ...(FEES.payer === "buyer" ? [t("estimate.home.point.fee")] : []),
+    t(SELLER_PAYS_FEE ? "estimate.home.point.feeSeller" : "estimate.home.point.fee"),
     ...(BRAND.orn ? [t("estimate.home.point.licensed", { orn: BRAND.orn })] : []),
   ];
   return (
