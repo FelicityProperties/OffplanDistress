@@ -12,7 +12,7 @@ import { localePath } from "@/i18n/paths";
 import { getLocale, getT } from "@/i18n/server";
 import type { TFn } from "@/i18n/translator";
 import { getCurrentUser } from "@/lib/auth";
-import { BRAND, FEES } from "@/lib/config";
+import { BRAND, BUYER_PAYS_FEE, FEES } from "@/lib/config";
 import { analyzeDeal, isReady } from "@/lib/deal-math";
 import { discountPct } from "@/lib/discount-labels";
 import { formatAEDCompact, formatPct, refCode } from "@/lib/format";
@@ -112,7 +112,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const best = projectBestPct(project);
   // The rates as the site writes them ("2%", "5%", "4%"), from FEES.
   const rates = { commission: formatPct(FEES.commissionRate), vat: formatPct(FEES.vatRate), dld: formatPct(FEES.dldRate) };
-  const buyerPays = FEES.payer === "buyer";
+  const buyerPays = BUYER_PAYS_FEE;
   // Sentences of one paragraph (Chinese runs them together).
   const join = (...parts: (string | null)[]) => parts.filter(Boolean).join(locale === "zh" ? "" : " ");
 

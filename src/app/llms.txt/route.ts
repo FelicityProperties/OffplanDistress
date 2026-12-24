@@ -1,6 +1,6 @@
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
-import { BRAND, FEES } from "@/lib/config";
+import { BRAND, BUYER_PAYS_FEE, FEES, SELLER_PAYS_FEE } from "@/lib/config";
 import { formatPct } from "@/lib/format";
 import { liveProjects, projectBestPct, projectCommunities, projectDevelopers, projectHandover, projectPath } from "@/lib/projects";
 import { siteUrl } from "@/lib/site-url";
@@ -26,7 +26,6 @@ export async function GET() {
   const commission = formatPct(FEES.commissionRate);
   const vat = formatPct(FEES.vatRate);
   const dld = formatPct(FEES.dldRate);
-  const buyerPays = FEES.payer === "buyer";
 
   const projectLines = projects.map((p) => {
     const best = projectBestPct(p);
@@ -72,8 +71,8 @@ export async function GET() {
     "",
     "**Fees**",
     "",
-    buyerPays
-      ? `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, paid by the buyer when the transfer completes. Nothing upfront, and no fee if the transfer doesn't complete.`
+    BUYER_PAYS_FEE
+      ? `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, paid by the buyer${SELLER_PAYS_FEE ? ", and the same by the seller," : ""} when the transfer completes. Nothing upfront, and no fee if the transfer doesn't complete.`
       : `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, paid by the seller when the transfer completes. Buyers pay us nothing.`,
     `- DLD transfer fee: ${dld} of the sale value, plus DLD registration and trustee office fees.`,
     "- Developer NOC fee: set by each developer.",
@@ -93,9 +92,9 @@ export async function GET() {
     "",
     "## For sellers",
     "",
-    buyerPays
-      ? `- [List your unit for free](${url("/sell")}): owners who need to exit an off-plan unit list it at no cost; the buyer pays our fee.`
-      : `- [List your unit for free](${url("/sell")}): owners who need to exit an off-plan unit list it at no cost; our fee is due when the transfer completes.`,
+    SELLER_PAYS_FEE
+      ? `- [List your unit](${url("/sell")}): owners who need to exit an off-plan unit list it with no upfront fee; our fee of ${commission} plus VAT is due when the transfer completes.`
+      : `- [List your unit for free](${url("/sell")}): owners who need to exit an off-plan unit list it at no cost; the buyer pays our fee.`,
     "",
   ].join("\n");
 

@@ -22,7 +22,7 @@ export default defineMessages({
     "login.createAccount": "Create an account",
 
     "signup.title": "Create your account",
-    "signup.sub": "It takes under a minute. Free for buyers and sellers.",
+    "signup.sub": "It takes under a minute, and an account is free.",
     "signup.roleGroup": "I want to",
     "signup.role.buy": "I want to buy",
     "signup.role.sell": "I want to sell",
@@ -72,7 +72,7 @@ export default defineMessages({
     "login.createAccount": "أنشئ حساباً",
 
     "signup.title": "أنشئ حسابك",
-    "signup.sub": "لا يستغرق التسجيل أكثر من دقيقة، وهو مجاني للمشترين والبائعين.",
+    "signup.sub": "لا يستغرق التسجيل أكثر من دقيقة، والحساب مجاني.",
     "signup.roleGroup": "أرغب في",
     "signup.role.buy": "أرغب في الشراء",
     "signup.role.sell": "أرغب في البيع",
@@ -122,7 +122,7 @@ export default defineMessages({
     "login.createAccount": "注册账户",
 
     "signup.title": "注册您的账户",
-    "signup.sub": "不到一分钟即可完成，买家和卖家均免费。",
+    "signup.sub": "不到一分钟即可完成，注册账户免费。",
     "signup.roleGroup": "我想要",
     "signup.role.buy": "我想买房",
     "signup.role.sell": "我想卖房",

@@ -9,7 +9,7 @@ import { StatusPill } from "@/components/badges";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useDir, useLocale, useT } from "@/i18n/client";
-import { BRAND, FEES } from "@/lib/config";
+import { BRAND, SELLER_PAYS_FEE } from "@/lib/config";
 import { formatAED, formatAEDCompact, formatPct } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { Aed, AedRange } from "./Aed";
@@ -698,8 +698,8 @@ export function ExitCalculator() {
                 <Row
                   dark
                   label={t("opt3.fee")}
-                  value={FEES.payer === "buyer" ? money(0) : <AedRange low={a.feeLow} high={a.feeHigh} locale={locale} />}
-                  note={FEES.payer === "buyer" ? tx("opt3.fee.buyer") : tx("opt3.fee.seller")}
+                  value={SELLER_PAYS_FEE ? <AedRange low={a.feeLow} high={a.feeHigh} locale={locale} /> : money(0)}
+                  note={SELLER_PAYS_FEE ? tx("opt3.fee.seller") : tx("opt3.fee.buyer")}
                 />
                 <Row dark label={t("opt3.noc")} value={money(a.noc, { approx: true })} note={t("opt3.noc.note")} />
                 <Row

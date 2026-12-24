@@ -1,4 +1,4 @@
-import { BUYER_PAYS, contactBulletsAr, contactBulletsEn, contactBulletsZh, iso, LEGAL_UPDATED, OP, RATES } from "./brand";
+import { byPayer, contactBulletsAr, contactBulletsEn, contactBulletsZh, iso, LEGAL_UPDATED, OP, RATES } from "./brand";
 import type { LegalContent } from "./types";
 
 // Terms of Use. Section numbers are referenced in the text ("section 7"), so keep the order in sync across all
@@ -8,11 +8,11 @@ export const termsOfUse: LegalContent = {
   en: {
     title: "Terms of Use",
     updated: LEGAL_UPDATED,
-    summary: `${OP.site} is operated by ${OP.company}, a Dubai real-estate brokerage. We review listings, match buyers with owners of off-plan and ready units, negotiate between them and handle the developer NOC and the DLD transfer, but we are never a party to the sale. ${
-      BUYER_PAYS
-        ? `Listing is free; the buyer pays our fee of ${RATES.commission} of the sale value plus ${RATES.vat} VAT when the transfer completes; subject to section 8, nothing is payable if it does not.`
-        : `The seller pays our fee of ${RATES.commission} of the sale value plus ${RATES.vat} VAT when the transfer completes; subject to section 8, nothing is payable if it does not.`
-    } Offers are not binding until RERA Form F (the MOU) is signed.`,
+    summary: `${OP.site} is operated by ${OP.company}, a Dubai real-estate brokerage. We review listings, match buyers with owners of off-plan and ready units, negotiate between them and handle the developer NOC and the DLD transfer, but we are never a party to the sale. ${byPayer({
+      both: `Listing costs nothing upfront; the buyer and the seller each pay our fee of ${RATES.commission} of the sale value plus ${RATES.vat} VAT when the transfer completes; subject to section 8, nothing is payable if it does not.`,
+      buyer: `Listing is free; the buyer pays our fee of ${RATES.commission} of the sale value plus ${RATES.vat} VAT when the transfer completes; subject to section 8, nothing is payable if it does not.`,
+      seller: `The seller pays our fee of ${RATES.commission} of the sale value plus ${RATES.vat} VAT when the transfer completes; subject to section 8, nothing is payable if it does not.`,
+    })} Offers are not binding until RERA Form F (the MOU) is signed.`,
     sections: [
       {
         id: "about",
@@ -72,11 +72,11 @@ export const termsOfUse: LegalContent = {
         id: "sellers",
         heading: "If you are selling",
         paragraphs: [
-          `${
-            BUYER_PAYS
-              ? "Listing is free: we charge Sellers no listing fee, retainer or commission."
-              : "Listing carries no upfront charge; our fee is set out in section 7."
-          } Before a Listing goes live you sign RERA Form A (the Seller–broker agreement) with us and we obtain a DLD advertising permit (Trakheesi) for it, as RERA requires for every property advertisement; like the other RERA forms, Form A is signed outside the Platform.`,
+          `${byPayer({
+            both: "Listing carries no upfront charge; our fee is set out in section 7.",
+            buyer: "Listing is free: we charge Sellers no listing fee, retainer or commission.",
+            seller: "Listing carries no upfront charge; our fee is set out in section 7.",
+          })} Before a Listing goes live you sign RERA Form A (the Seller–broker agreement) with us and we obtain a DLD advertising permit (Trakheesi) for it, as RERA requires for every property advertisement; like the other RERA forms, Form A is signed outside the Platform.`,
           "We may edit a Listing for clarity, request further documents, or decline, pause or remove a Listing, for example if its information cannot be verified. Tell us promptly if anything changes, including if you sell the Unit elsewhere.",
           "Photographs you upload with a Listing are published with it, and anyone who has a photograph’s web address can view it even while the Listing is under review. Other documents you upload are visible on the Platform only to you and our authorised staff.",
           "Accepting an Offer lets us request the NOC and prepare the documents; the sale becomes binding only when you and the Buyer sign RERA Form F (the MOU).",
@@ -103,11 +103,11 @@ export const termsOfUse: LegalContent = {
         id: "fees",
         heading: "Fees and third-party costs",
         paragraphs: [
-          `Our fee is ${RATES.commission} of the Sale Value plus VAT at ${RATES.vat} on the fee, paid by the ${BUYER_PAYS ? "Buyer" : "Seller"} when the Transfer completes at the DLD. Subject to section 8, if the Transfer does not complete, no fee is payable. ${
-            BUYER_PAYS
-              ? "The Platform is free for Sellers, and we charge no retainers or listing fees."
-              : "Making Offers is free for Buyers, and we charge no retainers or listing fees."
-          }`,
+          `Our fee is ${RATES.commission} of the Sale Value plus VAT at ${RATES.vat} on the fee, paid by ${byPayer({ both: "the Buyer, and in the same amount by the Seller,", buyer: "the Buyer", seller: "the Seller" })} when the Transfer completes at the DLD. Subject to section 8, if the Transfer does not complete, no fee is payable. ${byPayer({
+            both: "Submitting Listings and making Offers is free, and we charge no retainers or listing fees. Sellers who submitted a Listing before 24 December 2026 keep the earlier terms and pay us no fee on that Unit.",
+            buyer: "The Platform is free for Sellers, and we charge no retainers or listing fees.",
+            seller: "Making Offers is free for Buyers, and we charge no retainers or listing fees.",
+          })}`,
           `Third-party costs are set and charged by those bodies, in addition to our fee: the DLD transfer fee (currently ${RATES.dld} of the property value), DLD registration and trustee office charges, and the Developer’s NOC or administration fee. The MOU records who bears each of them.`,
           "Fee calculators and cost breakdowns on the Platform are estimates. The amounts that apply are those charged at the time of the transaction, and our fee is calculated on the Sale Value in the MOU.",
         ],
@@ -235,11 +235,11 @@ export const termsOfUse: LegalContent = {
   ar: {
     title: "شروط الاستخدام",
     updated: LEGAL_UPDATED,
-    summary: `تدير منصة ${iso(OP.site)} ${OP.companyAr}، وهي شركة وساطة عقارية في دبي. نراجع الإعلانات، ونربط المشترين بمالكي الوحدات على الخارطة والوحدات الجاهزة، ونتولى التفاوض بين الطرفين ومتابعة شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك، دون أن نكون طرفاً في البيع بأي حال. ${
-      BUYER_PAYS
-        ? `الإدراج مجاني، ويدفع المشتري أتعابنا البالغة ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} عند إتمام نقل الملكية، ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل.`
-        : `يدفع البائع أتعابنا البالغة ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} عند إتمام نقل الملكية، ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل.`
-    } ولا تكون العروض ملزمة إلا بعد توقيع النموذج (F) الصادر عن مؤسسة التنظيم العقاري (مذكرة التفاهم).`,
+    summary: `تدير منصة ${iso(OP.site)} ${OP.companyAr}، وهي شركة وساطة عقارية في دبي. نراجع الإعلانات، ونربط المشترين بمالكي الوحدات على الخارطة والوحدات الجاهزة، ونتولى التفاوض بين الطرفين ومتابعة شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك، دون أن نكون طرفاً في البيع بأي حال. ${byPayer({
+      both: `لا يترتب على الإدراج أي رسوم مقدّمة، ويدفع كلٌّ من المشتري والبائع أتعابنا البالغة ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} عند إتمام نقل الملكية، ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل.`,
+      buyer: `الإدراج مجاني، ويدفع المشتري أتعابنا البالغة ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} عند إتمام نقل الملكية، ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل.`,
+      seller: `يدفع البائع أتعابنا البالغة ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} عند إتمام نقل الملكية، ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل.`,
+    })} ولا تكون العروض ملزمة إلا بعد توقيع النموذج (F) الصادر عن مؤسسة التنظيم العقاري (مذكرة التفاهم).`,
     sections: [
       {
         id: "about",
@@ -299,11 +299,11 @@ export const termsOfUse: LegalContent = {
         id: "sellers",
         heading: "إذا كنت بائعاً",
         paragraphs: [
-          `${
-            BUYER_PAYS
-              ? "الإدراج مجاني؛ فلا نتقاضى من البائعين رسوم إدراج أو دفعات مقدّمة أو عمولة."
-              : "لا يترتب على الإدراج أي رسوم مقدّمة، وتُبيَّن أتعابنا في البند 7."
-          } وقبل نشر الإعلان توقّع معنا النموذج (A) الصادر عن مؤسسة التنظيم العقاري (اتفاقية البائع والوسيط)، ونستخرج له تصريح إعلان من دائرة الأراضي والأملاك (تراخيصي) كما تشترط المؤسسة لكل إعلان عقاري، ويُوقَّع النموذج (A)، شأنه شأن سائر نماذج المؤسسة، خارج المنصة.`,
+          `${byPayer({
+            both: "لا يترتب على الإدراج أي رسوم مقدّمة، وتُبيَّن أتعابنا في البند 7.",
+            buyer: "الإدراج مجاني؛ فلا نتقاضى من البائعين رسوم إدراج أو دفعات مقدّمة أو عمولة.",
+            seller: "لا يترتب على الإدراج أي رسوم مقدّمة، وتُبيَّن أتعابنا في البند 7.",
+          })} وقبل نشر الإعلان توقّع معنا النموذج (A) الصادر عن مؤسسة التنظيم العقاري (اتفاقية البائع والوسيط)، ونستخرج له تصريح إعلان من دائرة الأراضي والأملاك (تراخيصي) كما تشترط المؤسسة لكل إعلان عقاري، ويُوقَّع النموذج (A)، شأنه شأن سائر نماذج المؤسسة، خارج المنصة.`,
           "يجوز لنا تحرير الإعلان لأغراض الوضوح، أو طلب مستندات إضافية، أو رفض الإعلان أو إيقافه أو حذفه، كأن يتعذّر التحقق من بياناته. وعليك إبلاغنا دون تأخير بأي تغيير، بما في ذلك بيع الوحدة عن طريق جهة أخرى.",
           "تُنشر الصور التي ترفعها مع الإعلان مع ذلك الإعلان، ويمكن لكل من لديه رابط الصورة مشاهدتها حتى أثناء مراجعة الإعلان. أما المستندات الأخرى التي ترفعها، فلا يطّلع عليها على المنصة سواك والموظفون المخوَّلون لدينا.",
           "يتيح لنا قبولك عرضاً طلب شهادة عدم الممانعة وإعداد المستندات، ولا يصبح البيع ملزماً إلا بتوقيعك أنت والمشتري على النموذج (F) الصادر عن مؤسسة التنظيم العقاري (مذكرة التفاهم).",
@@ -330,11 +330,11 @@ export const termsOfUse: LegalContent = {
         id: "fees",
         heading: "الأتعاب وتكاليف الأطراف الأخرى",
         paragraphs: [
-          `تبلغ أتعابنا ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} على الأتعاب، ويدفعها ${BUYER_PAYS ? "المشتري" : "البائع"} عند إتمام نقل الملكية لدى الدائرة. ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل نقل الملكية. ${
-            BUYER_PAYS
-              ? "والمنصة مجانية للبائعين، ولا نتقاضى دفعات مقدّمة أو رسوم إدراج."
-              : "وتقديم العروض مجاني للمشترين، ولا نتقاضى دفعات مقدّمة أو رسوم إدراج."
-          }`,
+          `تبلغ أتعابنا ${RATES.commission} من قيمة البيع مضافاً إليها ضريبة القيمة المضافة بنسبة ${RATES.vat} على الأتعاب، ويدفعها ${byPayer({ both: "المشتري، ويدفع البائع مثلها،", buyer: "المشتري", seller: "البائع" })} عند إتمام نقل الملكية لدى الدائرة. ومع مراعاة البند 8، لا تُستحق أي أتعاب إذا لم يكتمل نقل الملكية. ${byPayer({
+            both: "وتقديم الإعلانات والعروض مجاني، ولا نتقاضى دفعات مقدّمة أو رسوم إدراج. أما البائع الذي قدّم إعلانه قبل 24 ديسمبر 2026 فتبقى الشروط السابقة سارية عليه، ولا يدفع لنا أتعاباً عن تلك الوحدة.",
+            buyer: "والمنصة مجانية للبائعين، ولا نتقاضى دفعات مقدّمة أو رسوم إدراج.",
+            seller: "وتقديم العروض مجاني للمشترين، ولا نتقاضى دفعات مقدّمة أو رسوم إدراج.",
+          })}`,
           `تحدّد الجهات الأخرى تكاليفها وتستوفيها إضافةً إلى أتعابنا، وتشمل رسم نقل الملكية لدى الدائرة (${RATES.dld} من قيمة العقار حالياً)، ورسوم التسجيل ومكتب أمين التسجيل، ورسوم شهادة عدم الممانعة أو الرسوم الإدارية لدى المطوّر. وتحدّد مذكرة التفاهم الطرف الذي يتحمّل كلاً منها.`,
           "حاسبات الأتعاب وتفاصيل التكاليف المعروضة على المنصة تقديرية، والمبالغ المعتمدة هي التي تُستوفى وقت المعاملة، وتُحتسب أتعابنا على أساس قيمة البيع الواردة في مذكرة التفاهم.",
         ],
@@ -462,11 +462,11 @@ export const termsOfUse: LegalContent = {
   zh: {
     title: "使用条款",
     updated: LEGAL_UPDATED,
-    summary: `${OP.site} 由迪拜房地产经纪公司 ${OP.companyZh} 运营。我们审核房源、撮合买家与期房及现房单元的业主、在双方之间进行协商，并办理开发商无异议函（NOC）及迪拜土地局（DLD）过户，但我们在任何情况下均不是买卖的一方。${
-      BUYER_PAYS
-        ? `发布房源免费；买家在过户完成时支付我们的服务费，即交易总价的 ${RATES.commission} 另加 ${RATES.vat} 的增值税；除第 8 条另有规定外，过户未完成则无需支付任何费用。`
-        : `卖家在过户完成时支付我们的服务费，即交易总价的 ${RATES.commission} 另加 ${RATES.vat} 的增值税；除第 8 条另有规定外，过户未完成则无需支付任何费用。`
-    }在签署迪拜房地产监管局（RERA）F 表（谅解备忘录，MOU）之前，报价不具有约束力。`,
+    summary: `${OP.site} 由迪拜房地产经纪公司 ${OP.companyZh} 运营。我们审核房源、撮合买家与期房及现房单元的业主、在双方之间进行协商，并办理开发商无异议函（NOC）及迪拜土地局（DLD）过户，但我们在任何情况下均不是买卖的一方。${byPayer({
+      both: `发布房源无需预付费用；买家和卖家在过户完成时各自支付我们的服务费，即交易总价的 ${RATES.commission} 另加 ${RATES.vat} 的增值税；除第 8 条另有规定外，过户未完成则无需支付任何费用。`,
+      buyer: `发布房源免费；买家在过户完成时支付我们的服务费，即交易总价的 ${RATES.commission} 另加 ${RATES.vat} 的增值税；除第 8 条另有规定外，过户未完成则无需支付任何费用。`,
+      seller: `卖家在过户完成时支付我们的服务费，即交易总价的 ${RATES.commission} 另加 ${RATES.vat} 的增值税；除第 8 条另有规定外，过户未完成则无需支付任何费用。`,
+    })}在签署迪拜房地产监管局（RERA）F 表（谅解备忘录，MOU）之前，报价不具有约束力。`,
     sections: [
       {
         id: "about",
@@ -526,11 +526,11 @@ export const termsOfUse: LegalContent = {
         id: "sellers",
         heading: "如果您是卖家",
         paragraphs: [
-          `${
-            BUYER_PAYS
-              ? "发布房源免费：我们不向卖家收取任何挂牌费、预付费用或佣金。"
-              : "发布房源无需预付任何费用；我们的服务费见第 7 条。"
-          }房源上线前，您须与我们签署 RERA A 表（卖家与经纪人之间的委托销售协议），我们亦将按照 RERA 对每则房产广告的要求，为该房源取得迪拜土地局广告许可（Trakheesi）；与其他 RERA 表格一样，A 表在本平台之外签署。`,
+          `${byPayer({
+            both: "发布房源无需预付任何费用；我们的服务费见第 7 条。",
+            buyer: "发布房源免费：我们不向卖家收取任何挂牌费、预付费用或佣金。",
+            seller: "发布房源无需预付任何费用；我们的服务费见第 7 条。",
+          })}房源上线前，您须与我们签署 RERA A 表（卖家与经纪人之间的委托销售协议），我们亦将按照 RERA 对每则房产广告的要求，为该房源取得迪拜土地局广告许可（Trakheesi）；与其他 RERA 表格一样，A 表在本平台之外签署。`,
           "我们可以为表述清晰而编辑房源、要求提供进一步的文件，或拒绝、暂停或移除房源，例如在房源信息无法核实的情况下。如有任何变化，包括您通过其他渠道出售该单元，请及时告知我们。",
           "您随房源上传的照片将与房源一同发布，任何持有照片网址的人即使在房源审核期间也能查看该照片。您上传的其他文件在本平台上仅对您本人和我们的授权员工可见。",
           "您接受报价后，我们即可申请无异议函并准备相关文件；买卖仅在您与买家签署 RERA F 表（谅解备忘录，MOU）后方具有约束力。",
@@ -557,11 +557,11 @@ export const termsOfUse: LegalContent = {
         id: "fees",
         heading: "服务费与第三方费用",
         paragraphs: [
-          `我们的服务费为交易总价的 ${RATES.commission}，另加按服务费的 ${RATES.vat} 计算的增值税，由${BUYER_PAYS ? "买家" : "卖家"}在迪拜土地局完成过户时支付。除第 8 条另有规定外，如过户未完成，则无需支付服务费。${
-            BUYER_PAYS
-              ? "本平台对卖家免费，我们不收取任何预付费用或挂牌费。"
-              : "买家提出报价免费，我们不收取任何预付费用或挂牌费。"
-          }`,
+          `我们的服务费为交易总价的 ${RATES.commission}，另加按服务费的 ${RATES.vat} 计算的增值税，由${byPayer({ both: "买家和卖家各自", buyer: "买家", seller: "卖家" })}在迪拜土地局完成过户时支付。除第 8 条另有规定外，如过户未完成，则无需支付服务费。${byPayer({
+            both: "提交房源和提出报价均免费，我们不收取任何预付费用或挂牌费。2026 年 12 月 24 日之前提交房源的卖家仍适用原条款，无需就该单元向我们支付服务费。",
+            buyer: "本平台对卖家免费，我们不收取任何预付费用或挂牌费。",
+            seller: "买家提出报价免费，我们不收取任何预付费用或挂牌费。",
+          })}`,
           `第三方费用由相关机构自行设定并收取，在我们的服务费之外另行支付，包括：迪拜土地局过户费（目前为物业价值的 ${RATES.dld}）、迪拜土地局登记费及产权登记受托机构收费，以及开发商的无异议函费用或行政管理费。谅解备忘录将载明各项费用分别由哪一方承担。`,
           "本平台上的费用计算器和费用明细仅为估算。实际适用的金额以交易时实际收取的金额为准，我们的服务费按谅解备忘录中载明的交易总价计算。",
         ],

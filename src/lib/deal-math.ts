@@ -1,5 +1,5 @@
 import type { PlanInstalment } from "@/db/schema";
-import { FEES } from "./config";
+import { BUYER_PAYS_FEE, FEES, SELLER_PAYS_FEE } from "./config";
 
 export type DealNumbers = {
   originalPrice: number;
@@ -54,7 +54,7 @@ export const FIXED_FEES_ESTIMATE = FEES.dldAdminEstimate + FEES.nocEstimate;
  * CASH AT TRANSFER (cashToClose) — one definition, mirrored in SQL by cashToCloseSql in src/lib/listings.ts, which the
  * /deals minTransfer/maxTransfer filters and the "cash" sort use; change both together:
  *   asking price (equity to the seller)
- *   + buyer fees: our commission + VAT on it (when FEES.payer is the buyer), the DLD transfer fee (FEES.dldRate of the
+ *   + buyer fees: our commission + VAT on it (when the buyer pays our fee), the DLD transfer fee (FEES.dldRate of the
  *     sale value), DLD registration/trustee and developer NOC fees (FIXED_FEES_ESTIMATE per unit: a bulk deal's units
  *     are a transfer each; in a deal file, the NOC fee invoiced once recorded). Everything but our fee is an estimate,
  *     so the figure is always shown as "≈".
@@ -72,7 +72,7 @@ export function analyzeDeal(d: DealNumbers) {
   const transfers = transfersOf(d);
   const dldAdmin = FEES.dldAdminEstimate * transfers;
   const noc = d.nocFee != null ? Math.max(d.nocFee, 0) : FEES.nocEstimate * transfers;
-  const buyerFees = (FEES.payer === "buyer" ? commission + vat : 0) + dld + dldAdmin + noc;
+  const buyerFees = (BUYER_PAYS_FEE ? commission + vat : 0) + dld + dldAdmin + noc;
   const overdue = Math.max(d.overdueAmount ?? 0, 0);
   const penalty = Math.max(d.overduePenalty ?? 0, 0);
   const arrears = overdue + penalty;
@@ -89,7 +89,7 @@ export function analyzeDeal(d: DealNumbers) {
   // Buying new from the developer you'd also pay the 4% DLD fee on the launch price.
   const launchAllIn = d.launchPrice ? Math.round(d.launchPrice * (1 + FEES.dldRate)) : null;
   const savingVsLaunch = launchAllIn != null ? launchAllIn - totalCost : null;
-  const sellerNet = d.askingPrice - (FEES.payer === "seller" ? commission + vat : 0);
+  const sellerNet = d.askingPrice - (SELLER_PAYS_FEE ? commission + vat : 0);
 
   return {
     remaining,

@@ -10,7 +10,7 @@ import { ltr } from "@/components/exit/ltr";
 import { Button } from "@/components/ui/button";
 import { localePath } from "@/i18n/paths";
 import { getLocale, getT } from "@/i18n/server";
-import { BRAND, FEES } from "@/lib/config";
+import { BRAND, SELLER_PAYS_FEE } from "@/lib/config";
 import { openGraphBase } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
@@ -56,7 +56,7 @@ export default async function ExitCalculatorPage() {
     { q: t("faq.q1"), a: t("faq.a1") },
     { q: t("faq.q2"), a: t("faq.a2") },
     { q: t("faq.q3"), a: t("faq.a3", quickSalePct) },
-    { q: t("faq.q4", { brand: BRAND.name }), a: FEES.payer === "buyer" ? t("faq.a4.buyer") : t("faq.a4.seller") },
+    { q: t("faq.q4", { brand: BRAND.name }), a: SELLER_PAYS_FEE ? t("faq.a4.seller") : t("faq.a4.buyer") },
   ];
   const faqLd = {
     "@context": "https://schema.org",

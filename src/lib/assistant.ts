@@ -5,7 +5,7 @@ import type { PlanInstalment } from "@/db/schema";
 import { LOCALES, type Locale } from "@/i18n/config";
 import { localePath } from "@/i18n/paths";
 import { tFor } from "@/i18n/server";
-import { BRAND, FEES, UNIT_TYPES, type UnitTypeKey } from "./config";
+import { BRAND, BUYER_PAYS_FEE, FEES, SELLER_PAYS_FEE, UNIT_TYPES, type UnitTypeKey } from "./config";
 import { analyzeDeal, isReady } from "./deal-math";
 import { discountLabels } from "./discount-labels";
 import { formatAED, formatDate, formatPct, formatQuarter, parseRefCode, refCode } from "./format";
@@ -52,13 +52,13 @@ Units and figures: never invent units, prices, discounts, payment plans or avail
 How a resale (assignment) of an off-plan unit works:
 - The buyer pays the seller the asking price, which buys the seller's equity (what they have paid the developer so far, or part of it), and takes over the remaining payments to the developer under the original payment plan.
 - Sale value = asking price + the balance still owed to the developer. It is registered with the Dubai Land Department (DLD), and the fees are worked out on it.
-- Cash needed on transfer day ≈ asking price + DLD transfer fee (${pct(FEES.dldRate)} of the sale value) + DLD registration and trustee office fees (about AED ${FEES.dldAdminEstimate.toLocaleString("en-US")}) + the developer's NOC fee (often about AED ${FEES.nocEstimate.toLocaleString("en-US")}; set by each developer) + our fee${FEES.payer === "buyer" ? "" : " (paid by the seller, not the buyer)"} + any overdue instalments the seller has not paid and the developer's late fees on them. Developers want both cleared before the NOC; the late fees are outside the sale value, who bears them is agreed in the MOU, and the tools' cash and all-in estimates count them as the buyer's. DLD and developer fees are estimates until the NOC is issued. A bulk deal (unit type "${UNIT_TYPES.bulk}", units_in_lot) is several units sold together for one price: its size, plan and figures are for the whole lot, and the registration, trustee and NOC fees are per unit (the tools' estimates already count them for every unit).
-- Our fee: ${pct(FEES.commissionRate)} of the sale value plus ${pct(FEES.vatRate)} VAT on the fee, paid by the ${FEES.payer}, and only when the transfer completes. ${FEES.payer === "buyer" ? "Listing is free for sellers." : "Buying is free of our fee."} No listing, upfront or retainer fees; no fee if the deal falls through. Developer NOC paperwork, the trustee office appointment and settlement are included.
+- Cash needed on transfer day ≈ asking price + DLD transfer fee (${pct(FEES.dldRate)} of the sale value) + DLD registration and trustee office fees (about AED ${FEES.dldAdminEstimate.toLocaleString("en-US")}) + the developer's NOC fee (often about AED ${FEES.nocEstimate.toLocaleString("en-US")}; set by each developer) + our fee${BUYER_PAYS_FEE ? "" : " (paid by the seller, not the buyer)"} + any overdue instalments the seller has not paid and the developer's late fees on them. Developers want both cleared before the NOC; the late fees are outside the sale value, who bears them is agreed in the MOU, and the tools' cash and all-in estimates count them as the buyer's. DLD and developer fees are estimates until the NOC is issued. A bulk deal (unit type "${UNIT_TYPES.bulk}", units_in_lot) is several units sold together for one price: its size, plan and figures are for the whole lot, and the registration, trustee and NOC fees are per unit (the tools' estimates already count them for every unit).
+- Our fee: ${pct(FEES.commissionRate)} of the sale value plus ${pct(FEES.vatRate)} VAT on the fee, paid by the ${FEES.payer === "both" ? "buyer, and the same again by the seller" : FEES.payer}, and only when the transfer completes. ${FEES.payer === "both" ? "Each side pays its own fee; a seller's fee comes off what they receive." : FEES.payer === "buyer" ? "Listing is free for sellers." : "Buying is free of our fee."} No listing, upfront or retainer fees; no fee if the deal falls through. Developer NOC paperwork, the trustee office appointment and settlement are included.
 - Steps: the seller uploads the SPA, Oqood, statement of account and ID through a secure form; we verify the unit and the payments with the developer; the seller signs RERA Form A and the DLD advertising permit (Trakheesi) is issued; the listing goes live; buyers make offers; we apply for the developer's NOC; settlement at a DLD trustee office; DLD transfer and a new Oqood in the buyer's name. Typical timeline: 2 to 5 weeks from an accepted offer to the new Oqood, depending on the developer.
 - Most developers only allow a resale once a minimum share of the price is paid (often 30 to 40%); below ${pct(FEES.nocMinPaidPct)} paid, the developer may want more payments before it issues the NOC.
 - "Below original price" compares the sale value with the price the seller signed with the developer (SPA price); "below launch price" compares it with the developer's price for a similar unit today.
 
-Sellers can list for free on the sell page; our team checks the documents and prepares the advert. Buyers make an offer or ask about a unit with the form on its deal page, or message us on WhatsApp.
+Sellers can list on the sell page${SELLER_PAYS_FEE ? " with no upfront fee" : " for free"}; our team checks the documents and prepares the advert. Buyers make an offer or ask about a unit with the form on its deal page, or message us on WhatsApp.
 
 Our team: WhatsApp https://wa.me/${BRAND.whatsapp}, phone ${BRAND.phone}, email ${BRAND.email}, office ${BRAND.address}. Registered broker: ${BRAND.broker.name} (BRN ${BRAND.broker.brn}).
 
@@ -275,7 +275,7 @@ async function dealTool(input: z.infer<typeof DealInput>, pageLocale: Locale) {
       dld_transfer_fee: formatAED(a.dld, locale),
       dld_registration_and_trustee: formatAED(a.dldAdmin, locale),
       developer_noc: formatAED(a.noc, locale),
-      our_fee_with_vat: FEES.payer === "buyer" ? formatAED(a.commission + a.vat, locale) : "paid by the seller",
+      our_fee_with_vat: BUYER_PAYS_FEE ? formatAED(a.commission + a.vat, locale) : "paid by the seller",
       total: formatAED(a.buyerFees, locale),
     },
     all_in_cost_estimate: formatAED(a.totalCost, locale),
