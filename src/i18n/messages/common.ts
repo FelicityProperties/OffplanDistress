@@ -224,6 +224,7 @@ export default defineMessages({
     sisterLead: "Also from {company}:",
     sisterDubaiHills: "DXB Dubai Hills, every Dubai Hills Estate project, off-plan and ready",
     sisterHomeValuation: "Dubai Home Valuation, what your home could sell or rent for, from Dubai Land Department records",
+    sisterRentDubai: "For Rent in Dubai, long-term rentals and registered annual rents by community",
     footerBlurb:
       "Dubai off-plan resales below the original price. Verified SPAs, protected settlement, developer NOC and DLD transfer handled for you.",
     marketplace: "Marketplace",
@@ -457,6 +458,7 @@ export default defineMessages({
     sisterLead: "من {company} أيضاً:",
     sisterDubaiHills: "DXB Dubai Hills، جميع مشاريع دبي هيلز إستيت، على الخارطة والجاهزة",
     sisterHomeValuation: "Dubai Home Valuation، كم قد يبلغ سعر بيع منزلك أو إيجاره، من سجلات دائرة الأراضي والأملاك في دبي",
+    sisterRentDubai: "For Rent in Dubai، الإيجارات طويلة الأجل والإيجارات السنوية المسجلة حسب المنطقة",
     footerBlurb:
       "إعادة بيع وحدات دبي على الخارطة بأقل من السعر الأصلي. اتفاقيات بيع وشراء موثّقة، وتسوية آمنة، ونتولى عنك شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك.",
     marketplace: "السوق",
@@ -691,6 +693,7 @@ export default defineMessages({
     sisterLead: "{company} 旗下其他网站：",
     sisterDubaiHills: "DXB Dubai Hills，Dubai Hills Estate 的全部期房与现房项目",
     sisterHomeValuation: "Dubai Home Valuation，根据迪拜土地局的登记记录，估算您的房屋售价与租金",
+    sisterRentDubai: "For Rent in Dubai，长期租赁及各社区登记年租金",
     footerBlurb:
       "低于原始合同价的迪拜期房转售。买卖协议（SPA）经过核实，结算受到保护，开发商无异议函（NOC）与迪拜土地局（DLD）过户手续均由我们为您办理。",
     marketplace: "交易平台",

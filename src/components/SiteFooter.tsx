@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const DUBAI_HILLS_SITE = "https://www.dubaihillsoffplan.com";
 /** The company's site for what a home could sell or rent for; its Arabic and Chinese pages sit under /ar and /zh too. */
 const HOME_VALUATION_SITE = "https://www.dubaihomevaluation.com";
+const RENT_DUBAI_SITE = "https://www.forrentindubai.com";
 
 /**
  * The signed-in user (for the newsletter field's email), or null. As in the header, a database blip leaves the field
@@ -201,6 +202,16 @@ export async function SiteFooter() {
                 className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
               >
                 {t("sisterHomeValuation")}
+              </a>
+            </p>
+            <p className="w-0 min-w-full text-balance">
+              <a
+                href={locale === "en" ? RENT_DUBAI_SITE : RENT_DUBAI_SITE + "/" + locale}
+                target="_blank"
+                rel="noopener"
+                className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
+              >
+                {t("sisterRentDubai")}
               </a>
             </p>
           </div>
