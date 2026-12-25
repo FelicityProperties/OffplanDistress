@@ -132,7 +132,10 @@ export async function SiteFooter() {
                 className="inline-flex items-start gap-2.5 text-primary-foreground/70 transition-colors hover:text-gold max-lg:py-2.5"
               >
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span className="max-w-xs">{brandAddress(locale)}</span>
+                <span className="max-w-xs">
+                  {brandAddress(locale)}
+                  <span className="mt-1 block underline decoration-gold/60 underline-offset-4">{t("openInMaps")}</span>
+                </span>
               </a>
             </li>
           </ul>

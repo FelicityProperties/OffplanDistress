@@ -220,6 +220,7 @@ export default defineMessages({
     feeLine: "2% commission, after transfer",
     estimatesNote: "Prices and fees shown are estimates until confirmed by the developer and Dubai Land Department.",
     operatedBy: "Operated by {company}",
+    openInMaps: "Open in Google Maps",
     // The footer's links to the company's other sites: the lead-in, then each link's own text.
     sisterLead: "Also from {company}:",
     sisterDubaiHills: "DXB Dubai Hills, every Dubai Hills Estate project, off-plan and ready",
@@ -455,6 +456,7 @@ export default defineMessages({
     feeLine: "عمولة 2%، بعد نقل الملكية",
     estimatesNote: "الأسعار والرسوم المعروضة تقديرية حتى يؤكدها المطوّر ودائرة الأراضي والأملاك في دبي.",
     operatedBy: "تديرها {company}",
+    openInMaps: "افتح في خرائط Google",
     sisterLead: "من {company} أيضاً:",
     sisterDubaiHills: "DXB Dubai Hills، جميع مشاريع دبي هيلز إستيت، على الخارطة والجاهزة",
     sisterHomeValuation: "Dubai Home Valuation، كم قد يبلغ سعر بيع منزلك أو إيجاره، من سجلات دائرة الأراضي والأملاك في دبي",
@@ -690,6 +692,7 @@ export default defineMessages({
     feeLine: "服务费 2%，过户后收取",
     estimatesNote: "所示价格与费用均为估算值，以开发商和迪拜土地局（DLD）的最终确认为准。",
     operatedBy: "由 {company} 运营",
+    openInMaps: "在 Google 地图中打开",
     sisterLead: "{company} 旗下其他网站：",
     sisterDubaiHills: "DXB Dubai Hills，Dubai Hills Estate 的全部期房与现房项目",
     sisterHomeValuation: "Dubai Home Valuation，根据迪拜土地局的登记记录，估算您的房屋售价与租金",
