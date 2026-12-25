@@ -229,6 +229,8 @@ const FEATURE_KEYS = [
   "Fully Upgraded",
   "Study, Maid and Driver's room",
 ];
+/** Rooms the site posts with the bedrooms ("3-BR+MAID'S", "1-BR+STUDY", "2-BR+STORAGE") → their names among the features. */
+const EXTRA_ROOMS = { MAID: "Maid's room", STUDY: "Study", STORAGE: "Storage room" };
 const MONTHS = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
 const LISTING_KEYS = [
   "projectName",
@@ -695,6 +697,10 @@ function sizeIsEach(u) {
 function description(u) {
   const f = u.fields;
   const feats = FEATURE_KEYS.filter((k) => ["✔", "✓"].includes(pyStrip(f[k])));
+  // A room posted with the bedrooms comes first, unless a feature names it already. A bulk deal's are in its first sentence.
+  const posted = isBulk(u) ? "" : latinTwins(f.Bedrooms ?? "").toUpperCase();
+  const rooms = Object.keys(EXTRA_ROOMS).filter((w) => posted.includes(w) && !feats.some((x) => x.toUpperCase().includes(w)));
+  feats.unshift(...rooms.map((w) => EXTRA_ROOMS[w]));
   const parts = [];
   const each = sizeIsEach(u);
   if (isBulk(u)) {
