@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-24T01:38:48Z",
+ "generatedAt": "2026-12-25T16:33:28Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -1878,6 +1878,124 @@
    "removed": "2026-11-11"
   },
   {
+   "ref": "AgoPXa",
+   "url": "https://distressonly.deals/u/AgoPXa",
+   "posted": "2026-12-24",
+   "listing": {
+    "projectName": "Marina Views - Tower 3",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Rashid Yachts & Marina",
+    "unitType": "2br",
+    "sizeSqft": 1279,
+    "floor": "2-5",
+    "view": "Full Sea, Marina",
+    "originalPrice": 2980888,
+    "amountPaid": 1788534,
+    "askingPrice": 1657646,
+    "handoverDate": "2028-12-31",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "40% Construction",
+      "dueDate": null,
+      "amount": 298089
+     },
+     {
+      "label": "60% Construction",
+      "dueDate": null,
+      "amount": 298089
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 596176
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "AgoPXa-6281f0f9.webp",
+     "url": "https://distressonly.deals/media/units/488/7998214d5da8.webp"
+    },
+    {
+     "filename": "AgoPXa-fa36984d.webp",
+     "url": "https://distressonly.deals/media/units/488/5a20db1cfb3a.webp"
+    },
+    {
+     "filename": "AgoPXa-036a5a2f.webp",
+     "url": "https://distressonly.deals/media/units/488/59c11dc19b5a.webp"
+    },
+    {
+     "filename": "AgoPXa-6ab7ecea.webp",
+     "url": "https://distressonly.deals/media/units/488/e6e4ed38fcf5.webp"
+    },
+    {
+     "filename": "AgoPXa-k0.webp",
+     "url": "https://distressonly.deals/media/units/488/eb2f17a9a647.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 24, 2026: DISTRESS DEAL: 2-BR IN MARINA VIEWS - TOWER 3. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,100,124; selling price AED 2,850,000."
+  },
+  {
+   "ref": "BQnfSL",
+   "url": "https://distressonly.deals/u/BQnfSL",
+   "posted": "2026-12-24",
+   "listing": {
+    "projectName": "Creek Waters",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Dubai Creek Harbour",
+    "communityOther": null,
+    "unitType": "4br",
+    "sizeSqft": 2440,
+    "floor": "39-48",
+    "view": "Creek Tower, Canal",
+    "originalPrice": 6287888,
+    "amountPaid": 5659100,
+    "askingPrice": 5371212,
+    "handoverDate": "2027-09-30",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 628788
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "BQnfSL-1cb00bae.webp",
+     "url": "https://distressonly.deals/media/units/489/17f1480080ab.webp"
+    },
+    {
+     "filename": "BQnfSL-6e2e6b0d.webp",
+     "url": "https://distressonly.deals/media/units/489/eca6615a44c4.webp"
+    },
+    {
+     "filename": "BQnfSL-1f890037.webp",
+     "url": "https://distressonly.deals/media/units/489/2ae4d5a0c3e7.webp"
+    },
+    {
+     "filename": "BQnfSL-fa8ecba2.webp",
+     "url": "https://distressonly.deals/media/units/489/e43febd10cf8.webp"
+    },
+    {
+     "filename": "BQnfSL-k0.webp",
+     "url": "https://distressonly.deals/media/units/489/8158abec2716.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 24, 2026: DISTRESS DEAL: 4-BR+MAID'S IN CREEK WATERS. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 6,539,404; selling price AED 6,000,000. Handover: the page says Q1 2027; the listing shows 2027-09-30 (DLD registers Creek Waters for completion on 30 Sep 2027, 81% built in Dec 2026)."
+  },
+  {
    "ref": "ByVYm1",
    "url": "https://distressonly.deals/u/ByVYm1",
    "posted": "2026-04-18",
@@ -2641,7 +2759,8 @@
      "url": "https://distressonly.deals/media/units/420/be3fd2f3c49e.webp"
     }
    ],
-   "notes": "Posted on DistressStock October 24, 2026: HOT LOT: 2-BR IN CELADON 3. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done)."
+   "notes": "Posted on DistressStock October 24, 2026: HOT LOT: 2-BR IN CELADON 3. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done).",
+   "removed": "2026-12-25"
   },
   {
    "ref": "LjOlck",
@@ -5381,6 +5500,95 @@
    "notes": "Posted on DistressStock September 03, 2026: DISTRESS DEAL: 1-BR IN ANWA ARIA. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: price cut from 2,000,000 to 1,880,000 (payment to seller 1,027,202 -> 907,202; commission 42,000 -> 39,480); DLD fee and the instalment amounts unchanged. The first two rows now both print 16-APR-2026, where the previous image had 16-APR-2027 for the 108,089 and On Handover for the 432,355: a misprint or two overdue instalments, so confirm with the broker before approval. All checks pass. Source: original price + DLD 4% = AED 2,248,243; selling price AED 1,880,000. 2 instalment(s) in the posted plan fall before today (16-APR-2026, 16-APR-2026): confirm whether they were paid."
   },
   {
+   "ref": "YH3bIr",
+   "url": "https://distressonly.deals/u/YH3bIr",
+   "posted": "2026-12-25",
+   "listing": {
+    "projectName": "Safa Two",
+    "developer": "DAMAC",
+    "developerOther": null,
+    "community": "Business Bay",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1350,
+    "floor": "60+",
+    "view": "Partial Sea",
+    "originalPrice": 4281000,
+    "amountPaid": 3424800,
+    "askingPrice": 1893800,
+    "handoverDate": "2027-12-30",
+    "nextInstalmentDate": "2027-01-12",
+    "nextInstalmentAmount": 149835,
+    "paymentPlan": [
+     {
+      "label": "12-JAN-2027",
+      "dueDate": "2027-01-12",
+      "amount": 149835
+     },
+     {
+      "label": "12-APR-2027",
+      "dueDate": "2027-04-12",
+      "amount": 64215
+     },
+     {
+      "label": "12-JUL-2027",
+      "dueDate": "2027-07-12",
+      "amount": 42810
+     },
+     {
+      "label": "70% Construction",
+      "dueDate": null,
+      "amount": 42810
+     },
+     {
+      "label": "80% Construction",
+      "dueDate": null,
+      "amount": 42810
+     },
+     {
+      "label": "90% Construction",
+      "dueDate": null,
+      "amount": 42810
+     },
+     {
+      "label": "95% Construction",
+      "dueDate": null,
+      "amount": 42810
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 428100
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "YH3bIr-1774869d.webp",
+     "url": "https://distressonly.deals/media/units/491/d8c77c49afea.webp"
+    },
+    {
+     "filename": "YH3bIr-45b63e2f.webp",
+     "url": "https://distressonly.deals/media/units/491/99d4a104cf83.webp"
+    },
+    {
+     "filename": "YH3bIr-755cb259.webp",
+     "url": "https://distressonly.deals/media/units/491/f8acad1e452f.webp"
+    },
+    {
+     "filename": "YH3bIr-34c5a2ca.webp",
+     "url": "https://distressonly.deals/media/units/491/4e4170906e9d.webp"
+    },
+    {
+     "filename": "YH3bIr-k0.webp",
+     "url": "https://distressonly.deals/media/units/491/a07af97ba853.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 25, 2026: DISTRESS DEAL: 2-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,452,240; selling price AED 2,750,000. Handover: the page says JUNE 2027; the listing shows 2027-12-30 (DLD registers Safa Two, Towers A and B alike, for completion on 30 Dec 2027, 38% built in Dec 2026)."
+  },
+  {
    "ref": "ZfnqJi",
    "url": "https://distressonly.deals/u/ZfnqJi",
    "posted": "2026-11-29",
@@ -7633,6 +7841,60 @@
    ],
    "notes": "Posted on DistressStock November 03, 2026: HOT LOT: STUDIO IN BELMONT RESIDENCE. Figures are as posted — check the current statement of account with the listing broker before approval. Ready property (handover done).",
    "removed": "2026-11-21"
+  },
+  {
+   "ref": "n9jjY8",
+   "url": "https://distressonly.deals/u/n9jjY8",
+   "posted": "2026-12-25",
+   "listing": {
+    "projectName": "Aeon - Tower 1",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Dubai Creek Harbour",
+    "communityOther": null,
+    "unitType": "2br",
+    "sizeSqft": 1241,
+    "floor": "2-5",
+    "view": "Park, Pool",
+    "originalPrice": 2769900,
+    "amountPaid": 2492913,
+    "askingPrice": 2373013,
+    "handoverDate": "2028-06-30",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 276987
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "n9jjY8-f04884d7.webp",
+     "url": "https://distressonly.deals/media/units/492/0f27843c4e98.webp"
+    },
+    {
+     "filename": "n9jjY8-d6cd0d6e.webp",
+     "url": "https://distressonly.deals/media/units/492/664c40fb04a0.webp"
+    },
+    {
+     "filename": "n9jjY8-acabccdf.webp",
+     "url": "https://distressonly.deals/media/units/492/043075242f87.webp"
+    },
+    {
+     "filename": "n9jjY8-13bc1e30.webp",
+     "url": "https://distressonly.deals/media/units/492/f21c530cfed3.webp"
+    },
+    {
+     "filename": "n9jjY8-k0.webp",
+     "url": "https://distressonly.deals/media/units/492/883d9be747eb.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 25, 2026: DISTRESS DEAL: 2-BR IN AEON - TOWER 1. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 2,880,684; selling price AED 2,650,000."
   },
   {
    "ref": "oHS4q1",
