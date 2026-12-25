@@ -395,6 +395,8 @@ const adminEditSchema = (t: T, range: ExpiryRange, rangeMessage: string, stored:
       .refine((d) => d >= "2000-01-01" && d <= dubaiToday(), t("field.arrearsCheckedAt"))
       .optional(),
     adminNotes: z.string().trim().max(4000).optional(),
+    // The text on the deal page, with the seller's own form's limit (listings.ts). Empty = no text.
+    description: z.string().trim().max(3000).optional(),
     dldPermit: z.string().trim().max(40).optional(),
     dldPermitExpiresAt: expiryDate(t, { ...range, stored: stored.dld }, rangeMessage),
     // Stored as the parsed link, so the QR code encodes exactly what the check passed and a browser opens (the raw
@@ -464,6 +466,8 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
       overduePenalty: formData.get("overduePenalty") || undefined,
       arrearsCheckedAt: formData.get("arrearsCheckedAt") || undefined,
       adminNotes: formText(formData.get("adminNotes"), { multiline: true }) || undefined,
+      // Line breaks as stored (one "\n"), as in the seller's form.
+      description: String(formText(formData.get("description"), { multiline: true }) ?? "").replace(/\r\n?/g, "\n") || undefined,
       dldPermit: formText(formData.get("dldPermit")) || undefined,
       dldPermitExpiresAt: formData.get("dldPermitExpiresAt") || undefined,
       dldPermitUrl: formData.get("dldPermitUrl") || undefined,
@@ -503,6 +507,7 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
       nocEligible: listings.nocEligible,
       launchPrice: listings.launchPrice,
       adminNotes: listings.adminNotes,
+      description: listings.description,
       dldPermitUrl: listings.dldPermitUrl,
       developerOther: listings.developerOther,
       communityOther: listings.communityOther,
@@ -533,7 +538,8 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
   // Arrears, only when the form has the fields (another form posting here leaves them as they are). Both amounts empty
   // = not known, and the check date goes with them. Otherwise the check date is the one the admin typed, or today when
   // the amounts changed, and stays as it was when nothing changed: saving the form for something else never marks a
-  // seller's own figure as checked.
+  // seller's own figure as checked. The "seller's own figures" box keeps the amounts unchecked until a date is typed;
+  // unticked on a figure that was unchecked, it means checked today.
   let arrearsUpdate: { overdueAmount: number | null; overduePenalty: number | null; arrearsCheckedAt: string | null } | null = null;
   if (formData.has("overdueAmount") || formData.has("overduePenalty")) {
     const overdueAmount = v.overdueAmount ?? null;
@@ -541,10 +547,12 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
     const known = overdueAmount != null || overduePenalty != null;
     const changed = overdueAmount !== current.overdueAmount || overduePenalty !== current.overduePenalty;
     const typed = v.arrearsCheckedAt && v.arrearsCheckedAt !== current.arrearsCheckedAt ? v.arrearsCheckedAt : null;
+    const sellerFigure = formData.get("arrearsSellerFigure") === "on";
+    const confirmed = formData.has("arrearsSource") && !sellerFigure && current.arrearsCheckedAt == null;
     arrearsUpdate = {
       overdueAmount,
       overduePenalty,
-      arrearsCheckedAt: !known ? null : (typed ?? (changed ? dubaiToday() : current.arrearsCheckedAt)),
+      arrearsCheckedAt: !known ? null : (typed ?? (sellerFigure ? null : changed || confirmed ? dubaiToday() : current.arrearsCheckedAt)),
     };
   }
   // An editor opened before the status changed (say the seller accepted an offer since) would put the old status
@@ -622,6 +630,8 @@ export async function adminUpdateListing(_prev: FormState, formData: FormData): 
     amountPaid,
     ...(arrearsUpdate ?? {}),
     adminNotes: v.adminNotes ?? null,
+    // Only a form with the field changes the text.
+    ...(formData.has("description") ? { description: v.description ?? null } : {}),
     dldPermit: v.dldPermit || null,
     dldPermitExpiresAt: v.dldPermitExpiresAt ?? null,
     dldPermitUrl: v.dldPermitUrl || null,
