@@ -381,17 +381,17 @@ export const TEMPLATES = {
   // A seller account (or a seller from the free estimate) with nothing listed, 24 h and again 72 h after sign-up.
   "seller.finish_listing": {
     en: {
-      title: "Finish listing your unit: it's free",
+      title: "Finish listing your unit: no upfront fees",
       body: "Hello {name}, you opened a seller account on OffplanDistress but haven't listed your unit yet. It takes about 10 minutes: the unit, your payment plan and your asking price. If you started the form and haven't signed out since, it picks up where you left off on the same device. No SPA to hand? List now and upload the documents later, or send them to us on WhatsApp and our team will prepare the listing for you.",
       cta: "Continue my listing",
     },
     ar: {
-      title: "أكمِل إدراج وحدتك مجاناً",
+      title: "أكمِل إدراج وحدتك: لا رسوم مقدّمة",
       body: "مرحباً {name}، أنشأت حساب بائع على ⁦OffplanDistress⁩ لكنك لم تُدرج وحدتك بعد. لا يستغرق ذلك سوى 10 دقائق تقريباً: بيانات الوحدة وخطة الدفع والسعر المطلوب. وإن كنت قد بدأت تعبئة النموذج ولم تسجّل الخروج منذ ذلك الحين، فستكمل من حيث توقفت عند فتحه على الجهاز نفسه. لا تتوفر لديك اتفاقية البيع والشراء حالياً؟ أدرِج وحدتك الآن وارفع المستندات لاحقاً، أو أرسلها إلينا عبر واتساب ليُعدّ فريقنا الإعلان نيابةً عنك.",
       cta: "متابعة إدراج وحدتي",
     },
     zh: {
-      title: "完成您的房源发布：完全免费",
+      title: "完成您的房源发布：无预付费用",
       body: "{name} 您好，您已在 OffplanDistress 开通卖家账户，但尚未发布您的单元。整个过程仅需约 10 分钟：填写单元信息、您的付款计划和卖家要价。如果您已开始填写表格且此后未退出登录，在同一设备上打开即可从上次中断处继续。手边没有买卖协议（SPA）？可以先发布房源，稍后再上传文件；或通过 WhatsApp 将文件发给我们，由我们的团队为您准备房源。",
       cta: "继续发布房源",
     },

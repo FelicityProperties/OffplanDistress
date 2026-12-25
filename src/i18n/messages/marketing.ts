@@ -11,12 +11,13 @@ export default defineMessages({
 
     "fees.metaTitle": "Fees: 2% commission, after transfer",
     "fees.metaDescription":
-      "A flat 2% commission on the sale value, charged when the transfer completes. No listing or upfront fees.",
+      "A flat 2% commission on the sale value from the buyer and from the seller, charged when the transfer completes. No listing or upfront fees.",
     "fees.title": "2% commission, paid when the transfer completes.",
     "fees.sub":
       "The sale value is the seller's asking price plus the remaining balance owed to the developer — the figure registered with DLD.",
     "fees.freeForSellers": "Free for sellers — the buyer pays our fee",
     "fees.freeForBuyers": "Free for buyers — the seller pays our fee",
+    "fees.bothPay": "The buyer and the seller each pay 2% plus VAT",
     "fees.noUpfront": "No listing fee, no upfront or retainer fee",
     "fees.nocIncluded": "Developer NOC application & DLD paperwork included",
     "fees.trusteeIncluded": "Trustee office appointment and settlement coordination included",
@@ -42,7 +43,7 @@ export default defineMessages({
     "fees.compare.sub":
       "Estimated on the worked example's sale value of {value}. DLD and developer fees are confirmed when the NOC is issued.",
     "fees.compare.us": "Paid to {brand}",
-    "fees.compare.usNote": "2% commission, charged when the transfer completes (amount includes VAT on the fee)",
+    "fees.compare.usNote": "The buyer's 2% commission, charged when the transfer completes (amount includes VAT on the fee)",
     "fees.compare.dld": "Paid to DLD",
     "fees.compare.dldNote": "4% transfer fee, plus registration and trustee office fees",
     "fees.compare.developer": "Paid to the developer",
@@ -168,12 +169,13 @@ export default defineMessages({
 
     "fees.metaTitle": "الرسوم: عمولة 2%، بعد نقل الملكية",
     "fees.metaDescription":
-      "عمولة ثابتة بنسبة 2% من قيمة البيع، تُستحق عند إتمام نقل الملكية. لا رسوم إعلان ولا رسوم مقدّمة.",
+      "عمولة ثابتة بنسبة 2% من قيمة البيع من كلٍّ من المشتري والبائع، تُستحق عند إتمام نقل الملكية. لا رسوم إعلان ولا رسوم مقدّمة.",
     "fees.title": "عمولة 2%، تُدفع عند إتمام نقل الملكية.",
     "fees.sub":
       "قيمة البيع هي السعر الذي يطلبه البائع مضافاً إليه الرصيد المتبقي المستحق للمطوّر، وهي القيمة المسجّلة لدى دائرة الأراضي والأملاك.",
     "fees.freeForSellers": "مجاني للبائعين، والمشتري هو من يدفع رسومنا",
     "fees.freeForBuyers": "مجاني للمشترين، والبائع هو من يدفع رسومنا",
+    "fees.bothPay": "يدفع كلٌّ من المشتري والبائع 2% مع ضريبة القيمة المضافة",
     "fees.noUpfront": "لا رسوم إعلان ولا رسوم أو أتعاب مقدّمة",
     "fees.nocIncluded": "يشمل طلب شهادة عدم الممانعة من المطوّر وإجراءات دائرة الأراضي والأملاك",
     "fees.trusteeIncluded": "يشمل حجز موعد مكتب أمين التسجيل وتنسيق التسوية",
@@ -199,7 +201,8 @@ export default defineMessages({
     "fees.compare.sub":
       "تقديرات محسوبة على قيمة البيع في المثال التوضيحي، وهي {value}. وتُؤكَّد رسوم دائرة الأراضي والأملاك والمطوّر عند إصدار شهادة عدم الممانعة.",
     "fees.compare.us": "يُدفع إلى {brand}",
-    "fees.compare.usNote": "عمولة وساطة بنسبة 2%، تُستحق عند إتمام نقل الملكية (المبلغ يشمل ضريبة القيمة المضافة على العمولة)",
+    "fees.compare.usNote":
+      "عمولة المشتري البالغة 2%، تُستحق عند إتمام نقل الملكية (المبلغ يشمل ضريبة القيمة المضافة على العمولة)",
     "fees.compare.dld": "يُدفع لدائرة الأراضي والأملاك",
     "fees.compare.dldNote": "رسوم نقل الملكية بنسبة 4%، إضافةً إلى رسوم التسجيل ومكتب أمين التسجيل",
     "fees.compare.developer": "يُدفع للمطوّر",
@@ -321,13 +324,13 @@ export default defineMessages({
     "calc.zero": "若过户未完成，则为 {amount}。",
 
     "fees.metaTitle": "服务费：2%，过户后收取",
-    "fees.metaDescription":
-      "固定收取交易总价的 2% 作为服务费，于过户完成时收取。无挂牌费，无预付费用。",
+    "fees.metaDescription": "向买家和卖家各收取交易总价的 2% 作为服务费，于过户完成时收取。无挂牌费，无预付费用。",
     "fees.title": "服务费 2%，过户完成时收取。",
     "fees.sub":
       "交易总价为卖家要价加上尚欠开发商的剩余款项，即在迪拜土地局（DLD）登记的金额。",
     "fees.freeForSellers": "卖家免费，服务费由买家支付",
     "fees.freeForBuyers": "买家免费，服务费由卖家支付",
+    "fees.bothPay": "买家和卖家各付 2%，另加增值税",
     "fees.noUpfront": "无挂牌费，无预付费或委托费",
     "fees.nocIncluded": "包含开发商无异议函（NOC）申请及迪拜土地局（DLD）文件手续",
     "fees.trusteeIncluded": "包含产权登记受托机构预约及交割协调",
@@ -353,7 +356,7 @@ export default defineMessages({
     "fees.compare.sub":
       "按计算示例中 {value} 的交易总价估算。迪拜土地局（DLD）和开发商的费用在无异议函（NOC）签发时确认。",
     "fees.compare.us": "支付给 {brand}",
-    "fees.compare.usNote": "2% 服务费，于过户完成时收取（金额含服务费增值税）",
+    "fees.compare.usNote": "买家支付的 2% 服务费，于过户完成时收取（金额含服务费增值税）",
     "fees.compare.dld": "支付给迪拜土地局（DLD）",
     "fees.compare.dldNote": "4% 过户费，另加登记费及产权登记受托机构费用",
     "fees.compare.developer": "支付给开发商",

@@ -123,7 +123,7 @@ export default defineMessages({
     "pending.progressLabel": "Real listings on the market",
     "pending.hint": "Sample listings never count towards the index.",
     "pending.owners.title": "Need to exit an off-plan unit?",
-    "pending.owners.body": "List it free. Once approved, it is on the market and counts towards the index.",
+    "pending.owners.body": "List it with no upfront fees. Once approved, it is on the market and counts towards the index.",
     "pending.buyers.title": "Looking for a below-launch deal?",
     "pending.buyers.body": "Browse the units on the market and save a search to be alerted when new ones are listed.",
 
@@ -282,7 +282,7 @@ export default defineMessages({
     "pending.progressLabel": "الإعلانات الحقيقية المعروضة في السوق",
     "pending.hint": "لا تُحتسب الإعلانات التوضيحية ضمن المؤشر أبداً.",
     "pending.owners.title": "هل تحتاج إلى الخروج من وحدة على الخارطة؟",
-    "pending.owners.body": "اعرضها مجاناً. بعد اعتمادها تصبح معروضة في السوق وتُحتسب ضمن المؤشر.",
+    "pending.owners.body": "اعرضها دون رسوم مقدّمة. بعد اعتمادها تصبح معروضة في السوق وتُحتسب ضمن المؤشر.",
     "pending.buyers.title": "تبحث عن صفقة بأقل من سعر الإطلاق؟",
     "pending.buyers.body": "تصفّح الوحدات المعروضة واحفظ بحثك لتصلك التنبيهات عند نشر وحدات جديدة.",
 
@@ -441,7 +441,7 @@ export default defineMessages({
     "pending.progressLabel": "在售真实房源",
     "pending.hint": "示例房源一律不计入指数。",
     "pending.owners.title": "需要退出一套期房？",
-    "pending.owners.body": "免费挂牌。审核通过后即进入市场，并计入指数。",
+    "pending.owners.body": "挂牌无需预付费用。审核通过后即进入市场，并计入指数。",
     "pending.buyers.title": "想找低于开发商当前售价的房源？",
     "pending.buyers.body": "浏览在售房源，并保存搜索条件，有新房源上线时即可收到提醒。",
 

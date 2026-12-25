@@ -1016,6 +1016,62 @@
    "totalCosts": 2986230,
    "notes": "The image adds up. It has no Payment Plan section and no Total Remaining row, so totalRemaining is null (in effect 0). This is a ready or fully paid unit: payment to seller equals the unit price. 2810000 + 112440 + 4200 + 59010 + 580 = 2986230, which matches Total on Transfer and TOTAL COSTS FOR BUYER."
   },
+  "AgoPXa": {
+   "image": "https://distressonly.deals/media/units/488/e53f2eb681d4.webp",
+   "transcribedAt": "2026-12-25",
+   "legible": true,
+   "unitPrice": 2850000,
+   "paymentToSeller": 1657646,
+   "dldFee": 119276,
+   "trusteeFee": 5250,
+   "commission": 59850,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "40% Construction",
+     "dueDate": null,
+     "amount": 298089
+    },
+    {
+     "label": "60% Construction",
+     "dueDate": null,
+     "amount": 298089
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 596176
+    }
+   ],
+   "totalOnTransfer": 1842022,
+   "totalRemaining": 1192354,
+   "totalCosts": 3034376,
+   "notes": "All checks pass. The image misspells the two construction rows '40% Constuction' and '60% Constuction', written here as 'Construction'. No instalment has a calendar date. The rows are 10%, 10% and 20% of an original price of 2,980,888 (the page's 'Original Price + DLD 4%' 3,100,124 / 1.04; the DLD line 119,276 is 4% of it + 40)."
+  },
+  "BQnfSL": {
+   "image": "https://distressonly.deals/media/units/489/631462874cfd.webp",
+   "transcribedAt": "2026-12-25",
+   "legible": true,
+   "unitPrice": 6000000,
+   "paymentToSeller": 5371212,
+   "dldFee": 251556,
+   "trusteeFee": 5250,
+   "commission": 126000,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 628788
+    }
+   ],
+   "totalOnTransfer": 5754018,
+   "totalRemaining": 628788,
+   "totalCosts": 6382806,
+   "handoverDate": "2027-09-30",
+   "handoverNote": "DLD registers Creek Waters for completion on 30 Sep 2027, 81% built in Dec 2026",
+   "notes": "All checks pass. One instalment left, 10% on handover, of an original price of 6,287,888 (the page's 'Original Price + DLD 4%' 6,539,404 / 1.04; the DLD line 251,556 is 4% of it + 40)."
+  },
   "ByVYm1": {
    "image": "https://distressonly.deals/media/units/27/71e1736ab8d9.webp",
    "transcribedAt": "2026-10-27",
@@ -2985,6 +3041,65 @@
    "totalCosts": 2011241,
    "notes": "Re-posted image: price cut from 2,000,000 to 1,880,000 (payment to seller 1,027,202 -> 907,202; commission 42,000 -> 39,480); DLD fee and the instalment amounts unchanged. The first two rows now both print 16-APR-2026, where the previous image had 16-APR-2027 for the 108,089 and On Handover for the 432,355: a misprint or two overdue instalments, so confirm with the broker before approval. All checks pass."
   },
+  "YH3bIr": {
+   "image": "https://distressonly.deals/media/units/491/d59f334b1156.webp",
+   "transcribedAt": "2026-12-25",
+   "legible": true,
+   "unitPrice": 2750000,
+   "paymentToSeller": 1893800,
+   "dldFee": 171280,
+   "trusteeFee": 5250,
+   "commission": 57750,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "12-JAN-2027",
+     "dueDate": "2027-01-12",
+     "amount": 149835
+    },
+    {
+     "label": "12-APR-2027",
+     "dueDate": "2027-04-12",
+     "amount": 64215
+    },
+    {
+     "label": "12-JUL-2027",
+     "dueDate": "2027-07-12",
+     "amount": 42810
+    },
+    {
+     "label": "70% Construction",
+     "dueDate": null,
+     "amount": 42810
+    },
+    {
+     "label": "80% Construction",
+     "dueDate": null,
+     "amount": 42810
+    },
+    {
+     "label": "90% Construction",
+     "dueDate": null,
+     "amount": 42810
+    },
+    {
+     "label": "95% Construction",
+     "dueDate": null,
+     "amount": 42810
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 428100
+    }
+   ],
+   "totalOnTransfer": 2128080,
+   "totalRemaining": 856200,
+   "totalCosts": 2984280,
+   "handoverDate": "2027-12-30",
+   "handoverNote": "DLD registers Safa Two, Towers A and B alike, for completion on 30 Dec 2027, 38% built in Dec 2026",
+   "notes": "All checks pass. The rows are 3.5%, 1.5%, 1% (five times) and 10% of an original price of 4,281,000 (DLD line 4% + 40; the page's 'Original Price + DLD 4%' 4,452,240 / 1.04). The price is 38% below the original plus DLD 4%, as posted (36% below the original itself): DLD records developer sales of 2-beds this size here at 4.2 to 4.4 million and 2-bed resales at 2.0 to 3.6 million in the past year."
+  },
   "ZfnqJi": {
    "image": "https://distressonly.deals/media/units/458/283ae0878103.webp",
    "transcribedAt": "2026-11-30",
@@ -4183,6 +4298,28 @@
    "totalRemaining": 0,
    "totalCosts": 853620,
    "notes": "Ready unit, fully paid (no payment plan). The DLD line is 4% of the 800,000 selling price + 40, so the derived original price equals the price. All checks pass."
+  },
+  "n9jjY8": {
+   "image": "https://distressonly.deals/media/units/492/71ac8e489852.webp",
+   "transcribedAt": "2026-12-25",
+   "legible": true,
+   "unitPrice": 2650000,
+   "paymentToSeller": 2373013,
+   "dldFee": 110836,
+   "trusteeFee": 5250,
+   "commission": 55650,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 276987
+    }
+   ],
+   "totalOnTransfer": 2544749,
+   "totalRemaining": 276987,
+   "totalCosts": 2821736,
+   "notes": "All checks pass. One instalment left, 10% on handover, printed 2 dirhams under the exact share. The DLD line (110,836 = 4% + 40) gives an original price of 2,769,900, which the build lists; the page's 'Original Price + DLD 4%' 2,880,684 / 1.04 gives 2,769,888."
   },
   "oHS4q1": {
    "image": "https://distressonly.deals/media/units/301/513c42508d45.webp",

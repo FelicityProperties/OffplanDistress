@@ -273,6 +273,8 @@ type EditProps = {
   community: string;
   communityOther: string | null;
   adminNotes: string | null;
+  /** The text buyers read under "About this unit". Left out: the field isn't shown (and the text isn't changed). */
+  description?: string | null;
   dldPermit: string | null;
   dldPermitExpiresAt: string | null;
   dldPermitUrl: string | null;
@@ -495,6 +497,15 @@ export function AdminListingForm(p: EditProps) {
               defaultValue={p.arrears.checkedAt ?? ""}
             />
           </Field>
+          {/* Ticked, the page says the amounts are the seller's figure; `arrearsSource` tells the server the box was here. */}
+          <input type="hidden" name="arrearsSource" value="1" />
+          <label className="flex items-center gap-2 text-sm max-lg:min-h-10 sm:col-span-3">
+            <Checkbox
+              name="arrearsSellerFigure"
+              defaultChecked={(p.arrears.overdueAmount != null || p.arrears.overduePenalty != null) && p.arrears.checkedAt == null}
+            />
+            {t("form.arrearsSellerOwn")}
+          </label>
         </fieldset>
       )}
       <Field label={t("form.dldPermit")} htmlFor="dldPermit" error={fe.dldPermit} hint={t("form.dldPermitHint")}>
@@ -561,6 +572,17 @@ export function AdminListingForm(p: EditProps) {
           <Checkbox name="nocEligible" defaultChecked={p.nocEligible} /> {t("form.nocEligible")}
         </label>
       </div>
+      {p.description !== undefined && (
+        <Field
+          label={t("form.description")}
+          htmlFor="description"
+          error={fe.description}
+          className="sm:col-span-2"
+          hint={t("form.descriptionHint")}
+        >
+          <Textarea id="description" name="description" rows={8} dir="auto" maxLength={3000} defaultValue={p.description ?? ""} />
+        </Field>
+      )}
       <Field label={t("form.images")} htmlFor="images" error={fe.images} className="sm:col-span-2" hint={t("form.imagesHint")}>
         <Textarea id="images" name="images" rows={3} dir="ltr" defaultValue={p.images.join("\n")} />
       </Field>

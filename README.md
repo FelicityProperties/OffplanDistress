@@ -2,8 +2,8 @@
 
 Dubai off-plan resales below the original price. Owners who can't keep up with a developer payment plan list
 their unit; buyers take over the remaining plan below today's launch price. We verify the SPA and payment history,
-broker the offer, and handle the developer NOC and DLD transfer. Fee: **2% + 5% VAT of the sale value, paid by the
-buyer, when the transfer completes**. Listing is free for sellers.
+broker the offer, and handle the developer NOC and DLD transfer. Fee: **2% + 5% VAT of the sale value from the buyer
+and the same from the seller, when the transfer completes** (`FEES.payer` in `src/lib/config.ts`). Nothing upfront.
 
 Goal: 30% of the Dubai distressed off-plan market in Q1 2027.
 

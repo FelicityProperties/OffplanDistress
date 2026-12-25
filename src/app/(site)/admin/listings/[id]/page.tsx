@@ -497,6 +497,7 @@ export default async function AdminListingPage({ params, searchParams }: PagePro
           community={l.community}
           communityOther={l.communityOther}
           adminNotes={l.adminNotes}
+          description={l.description}
           dldPermit={l.dldPermit}
           dldPermitExpiresAt={l.dldPermitExpiresAt}
           dldPermitUrl={l.dldPermitUrl}

@@ -34,13 +34,14 @@ export const BRAND = {
   licence: process.env.NEXT_PUBLIC_TRADE_LICENCE || "1145910",
   licenceAuthority: "Dubai Department of Economy and Tourism",
   licenceAuthorityAr: "دائرة الاقتصاد والسياحة في دبي",
-  address: addressOverride || "Office 705, Building 12, Bay Square, Marasi Drive, Business Bay, Dubai, UAE",
+  address: addressOverride || "Office 705 - Building 12 Marasi Dr - Business Bay - Bay Square - Dubai",
   // A custom English address without an Arabic one is still shown on Arabic pages (better than the old office).
   addressAr:
     process.env.NEXT_PUBLIC_ADDRESS_AR ||
     addressOverride ||
     "مكتب 705، المبنى 12، باي سكوير، شارع مراسي، الخليج التجاري، دبي، الإمارات العربية المتحدة",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Bay%20Square%20Building%2012%2C%20Marasi%20Drive%2C%20Business%20Bay%2C%20Dubai",
+  /** The company's own listing on Google Maps (the place id opens the listing itself, with directions, not a search). */
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Felicity%20Properties%2C%20Office%20705%2C%20Building%2012%2C%20Bay%20Square%2C%20Business%20Bay%2C%20Dubai&query_place_id=ChIJ28Qi0zlpXz4RQLnRSIQabZ8",
   /** The registered broker on every listing (RERA requires the BRN on property adverts). */
   broker: {
     name: process.env.NEXT_PUBLIC_BROKER_NAME || "Muhannad Al Nwilati Al Masri",
@@ -96,8 +97,11 @@ export const FEES = {
   commissionRate: 0.02,
   /** UAE VAT applied on the commission. */
   vatRate: 0.05,
-  /** Who pays the 2% + VAT. Sellers list for free. */
-  payer: "buyer" as "buyer" | "seller",
+  /**
+   * Who pays the 2% + VAT: the buyer, the seller, or "both" (each pays the full 2% + VAT; the owner's decision of
+   * 24 Dec 2026). The seller copy (sell, home, dashboard and exit messages, "seller.finish_listing") says it too.
+   */
+  payer: "both" as "buyer" | "seller" | "both",
   /** Dubai Land Department transfer fee on the sale value (estimate, confirmed by DLD). */
   dldRate: 0.04,
   /** DLD registration + trustee office fees (estimate). */
@@ -111,6 +115,10 @@ export const FEES = {
    */
   nocMinPaidPct: 0.4,
 };
+
+/** Whether the buyer, and whether the seller, pays our fee ("both": each of them does). */
+export const BUYER_PAYS_FEE = FEES.payer !== "seller";
+export const SELLER_PAYS_FEE = FEES.payer !== "buyer";
 
 export const DEVELOPERS = [
   "Emaar",

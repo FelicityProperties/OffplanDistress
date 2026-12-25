@@ -6,10 +6,11 @@ export default defineMessages({
   en: {
     "meta.title": "Sell your off-plan unit fast",
     "meta.description":
-      "List your Dubai off-plan unit in minutes. We verify it, market it to buyers, and handle the developer NOC and DLD transfer. Free for sellers.",
+      "List your Dubai off-plan unit in minutes. We verify it, market it to buyers, and handle the developer NOC and DLD transfer. No upfront fees.",
 
     "page.title": "Sell my unit",
-    "page.subtitle": "Five quick steps. Free for sellers — the buyer pays our fee only when the transfer completes.",
+    "page.subtitle":
+      "Five quick steps. No upfront fees: our 2% commission plus VAT is due only when the transfer completes.",
 
     "pitch.title": "Create a free seller account to start",
     "pitch.body": "You'll track verification, offers and the transfer from your dashboard. It takes under a minute.",
@@ -19,8 +20,8 @@ export default defineMessages({
     "pitch.buyers.body": "We screen buyers and negotiate offers for you.",
     "pitch.paperwork.title": "Paperwork handled",
     "pitch.paperwork.body": "Developer NOC, assignment and DLD transfer.",
-    "pitch.noFee.title": "No fee for sellers",
-    "pitch.noFee.body": "Listing is free. You keep your asking price.",
+    "pitch.noFee.title": "No upfront fees",
+    "pitch.noFee.body": "Our commission is 2% plus VAT, due only when the transfer completes.",
     "pitch.signup": "Create seller account",
     "pitch.login": "I already have an account",
 
@@ -119,7 +120,7 @@ export default defineMessages({
     "whatsapp.body":
       "Send photos or PDFs of your SPA (or Oqood) and your latest statement of account. Our team prepares the listing for you, then sends you a link to confirm you own the unit before anything is published.",
     "whatsapp.cta": "Send on WhatsApp",
-    "whatsapp.note": "Free for sellers. Your contact details are never shown to buyers.",
+    "whatsapp.note": "No upfront fees. Your contact details are never shown to buyers.",
     // The sell form's saved draft (src/components/sell/sell-draft.ts), offered back on the next visit.
     "draft.body":
       "Your answers are kept on this device (last saved {when}). Documents and photos aren't kept: add them again on the Documents step.",
@@ -171,7 +172,7 @@ export default defineMessages({
     "numbers.takesOver": "Buyer takes over",
     "numbers.saleValue": "Sale value",
     "numbers.youReceive": "You receive",
-    "numbers.feeNote": "Listing is free. The buyer pays our 2% commission when the transfer completes.",
+    "numbers.feeNote": "After our 2% commission and the VAT on it, due only when the transfer completes.",
     nocWarning:
       "Most developers require 30–50% of the price to be paid before they issue a resale NOC; the rule depends on your developer. We'll check its policy and tell you your options.",
 
@@ -267,6 +268,7 @@ export default defineMessages({
       "Enter your SPA price and what you have paid, and see an estimate on the same assumptions as our exit calculator. A licensed broker then calls or WhatsApps you.",
     "estimate.home.point.account": "No account needed",
     "estimate.home.point.fee": "Free for sellers: the buyer pays our fee",
+    "estimate.home.point.feeSeller": "No upfront fees: 2% commission plus VAT, only when the transfer completes",
     "estimate.home.point.licensed": "RERA-licensed broker, ORN {orn}",
 
     // Words inside the admins' "lead.seller" notification, in each admin's language.
@@ -284,10 +286,11 @@ export default defineMessages({
   ar: {
     "meta.title": "بِع وحدتك على الخارطة بسرعة",
     "meta.description":
-      "اعرض وحدتك على الخارطة في دبي خلال دقائق. نتحقق منها ونسوّقها للمشترين ونتولى شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك. مجاناً للبائعين.",
+      "اعرض وحدتك على الخارطة في دبي خلال دقائق. نتحقق منها ونسوّقها للمشترين ونتولى شهادة عدم الممانعة من المطوّر ونقل الملكية لدى دائرة الأراضي والأملاك. لا رسوم مقدّمة.",
 
     "page.title": "بِع وحدتك",
-    "page.subtitle": "خمس خطوات سريعة. مجاناً للبائعين — يدفع المشتري رسومنا فقط عند إتمام نقل الملكية.",
+    "page.subtitle":
+      "خمس خطوات سريعة. لا رسوم مقدّمة: لا تُستحق عمولتنا البالغة 2% مع ضريبة القيمة المضافة إلا عند إتمام نقل الملكية.",
 
     "pitch.title": "أنشئ حساب بائع مجاناً للبدء",
     "pitch.body": "ستتابع التحقق والعروض ونقل الملكية من لوحة التحكم. لن يستغرق إنشاء الحساب أكثر من دقيقة.",
@@ -297,8 +300,8 @@ export default defineMessages({
     "pitch.buyers.body": "نفحص المشترين ونتفاوض على العروض نيابةً عنك.",
     "pitch.paperwork.title": "نتولى الإجراءات عنك",
     "pitch.paperwork.body": "شهادة عدم الممانعة من المطوّر، والتنازل، ونقل الملكية لدى دائرة الأراضي والأملاك.",
-    "pitch.noFee.title": "بدون رسوم على البائع",
-    "pitch.noFee.body": "الإعلان مجاني، وتحصل على السعر الذي تطلبه كاملاً.",
+    "pitch.noFee.title": "لا رسوم مقدّمة",
+    "pitch.noFee.body": "عمولتنا 2% مع ضريبة القيمة المضافة، ولا تُستحق إلا عند إتمام نقل الملكية.",
     "pitch.signup": "أنشئ حساب بائع",
     "pitch.login": "لديّ حساب بالفعل",
 
@@ -393,7 +396,7 @@ export default defineMessages({
     "whatsapp.body":
       "أرسل صوراً أو ملفات ⁦PDF⁩ لاتفاقية البيع والشراء (أو شهادة أوقود) وآخر كشف حساب لديك. يُعدّ فريقنا الإعلان نيابةً عنك، ثم يرسل إليك رابطاً لتأكيد ملكيتك للوحدة قبل نشر أي شيء.",
     "whatsapp.cta": "أرسل عبر واتساب",
-    "whatsapp.note": "الخدمة مجانية للبائعين، ولا تظهر بيانات التواصل الخاصة بك للمشترين أبداً.",
+    "whatsapp.note": "لا رسوم مقدّمة، ولا تظهر بيانات التواصل الخاصة بك للمشترين أبداً.",
     "draft.body":
       "إجاباتك محفوظة على هذا الجهاز (آخر حفظ: {when}). لا تُحفظ المستندات والصور، لذا أضِفها مجدداً في خطوة المستندات.",
     "draft.continue": "تابِع من حيث توقفت",
@@ -443,7 +446,7 @@ export default defineMessages({
     "numbers.takesOver": "يتولى المشتري سداده",
     "numbers.saleValue": "قيمة البيع",
     "numbers.youReceive": "صافي ما تحصل عليه",
-    "numbers.feeNote": "الإعلان مجاني. يدفع المشتري عمولتنا البالغة 2% عند إتمام نقل الملكية.",
+    "numbers.feeNote": "بعد خصم عمولتنا البالغة 2% والضريبة المستحقة عليها، ولا تُستحق إلا عند إتمام نقل الملكية.",
     nocWarning:
       "يشترط معظم المطوّرين سداد ما بين 30% و50% من السعر قبل إصدار شهادة عدم الممانعة لإعادة البيع، وتختلف القاعدة من مطوّر إلى آخر. سنتحقق من سياسة مطوّرك ونوضح لك الخيارات المتاحة.",
 
@@ -539,6 +542,7 @@ export default defineMessages({
       "أدخل السعر الوارد في الاتفاقية والمبلغ الذي دفعته، واطّلع على تقدير يقوم على افتراضات حاسبة الخروج نفسها، ثم يتواصل معك وسيط مرخّص هاتفياً أو عبر واتساب.",
     "estimate.home.point.account": "دون الحاجة إلى حساب",
     "estimate.home.point.fee": "مجاناً للبائعين: يدفع المشتري رسومنا",
+    "estimate.home.point.feeSeller": "لا رسوم مقدّمة: عمولة 2% مع ضريبة القيمة المضافة، فقط عند إتمام نقل الملكية",
     "estimate.home.point.licensed": "وسيط مرخّص من مؤسسة التنظيم العقاري، رقم المكتب {orn}",
 
     "estimate.notify.urgent": "عاجل · ",
@@ -554,11 +558,10 @@ export default defineMessages({
   },
   zh: {
     "meta.title": "快速出售您的期房",
-    "meta.description":
-      "几分钟内即可挂牌出售您的迪拜期房。我们核实房源、向买家推广，并代办开发商无异议函（NOC）与迪拜土地局（DLD）过户。卖家免费。",
+    "meta.description": "几分钟内即可挂牌出售您的迪拜期房。我们核实房源、向买家推广，并代办开发商无异议函（NOC）与迪拜土地局（DLD）过户。无预付费用。",
 
     "page.title": "出售我的期房",
-    "page.subtitle": "五个简单步骤，卖家全程免费——只有在过户完成时，才由买家支付我们的服务费。",
+    "page.subtitle": "五个简单步骤。无预付费用：我们 2% 的服务费（另加增值税）仅在过户完成时收取。",
 
     "pitch.title": "免费创建卖家账户，即可开始",
     "pitch.body": "核实进度、报价和过户进展都可在“我的账户”中跟踪。注册只需不到一分钟。",
@@ -568,8 +571,8 @@ export default defineMessages({
     "pitch.buyers.body": "我们为您筛选买家并代您洽谈报价。",
     "pitch.paperwork.title": "手续全程代办",
     "pitch.paperwork.body": "开发商无异议函（NOC）、合同转让及迪拜土地局（DLD）过户。",
-    "pitch.noFee.title": "卖家零费用",
-    "pitch.noFee.body": "挂牌免费，您的要价全额归您。",
+    "pitch.noFee.title": "无预付费用",
+    "pitch.noFee.body": "我们的服务费为 2%，另加增值税，仅在过户完成时收取。",
     "pitch.signup": "创建卖家账户",
     "pitch.login": "我已有账户",
 
@@ -666,7 +669,7 @@ export default defineMessages({
     "whatsapp.body":
       "将您的买卖协议（SPA，或 Oqood 期房登记）和最新付款对账单以照片或 PDF 发给我们。我们的团队为您准备房源信息，然后向您发送一个确认链接，待您确认拥有该单元后才会发布。",
     "whatsapp.cta": "通过 WhatsApp 发送",
-    "whatsapp.note": "卖家免费。您的联系方式绝不会向买家显示。",
+    "whatsapp.note": "无预付费用。您的联系方式绝不会向买家显示。",
     "draft.body":
       "您填写的内容已保存在此设备上（最后保存：{when}）。文件和照片不会保存，请在“文件”步骤重新添加。",
     "draft.continue": "从上次中断处继续",
@@ -717,7 +720,7 @@ export default defineMessages({
     "numbers.takesOver": "买家承接",
     "numbers.saleValue": "交易总价",
     "numbers.youReceive": "您实收",
-    "numbers.feeNote": "挂牌免费。过户完成时，由买家支付我们 2% 的服务费。",
+    "numbers.feeNote": "已扣除我们 2% 的服务费及其增值税，仅在过户完成时收取。",
     nocWarning:
       "多数开发商要求已支付房价的 30%–50% 后才签发转售无异议函（NOC），具体规定视开发商而定。我们会核查其政策并告知您可行的选择。",
 
@@ -811,6 +814,7 @@ export default defineMessages({
       "输入您的原始合同价和已付金额，即可按与退出测算器相同的假设查看估算结果。随后持牌经纪人会通过电话或 WhatsApp 与您联系。",
     "estimate.home.point.account": "无需注册账户",
     "estimate.home.point.fee": "卖家免费：服务费由买家支付",
+    "estimate.home.point.feeSeller": "无预付费用：2% 服务费另加增值税，仅在过户完成时收取",
     "estimate.home.point.licensed": "迪拜房地产监管局（RERA）持牌经纪公司，经纪公司注册号（ORN）{orn}",
 
     "estimate.notify.urgent": "紧急 · ",

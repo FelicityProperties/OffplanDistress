@@ -1,4 +1,4 @@
-import { FEES } from "@/lib/config";
+import { FEES, SELLER_PAYS_FEE } from "@/lib/config";
 import { platformFee } from "@/lib/deal-math";
 
 /*
@@ -120,7 +120,7 @@ export function analyzeExit(i: ExitInputs) {
   const position = Math.max(paid + market - price, 0);
   const saleLow = Math.max(Math.round(market * (1 - QUICK_SALE_DISCOUNT.max)) - remaining, 0);
   const saleHigh = Math.max(Math.round(market * (1 - QUICK_SALE_DISCOUNT.min)) - remaining, 0);
-  const sellerFee = (sale: number) => (FEES.payer === "seller" && sale > 0 ? platformFee(sale + remaining).total : 0);
+  const sellerFee = (sale: number) => (SELLER_PAYS_FEE && sale > 0 ? platformFee(sale + remaining).total : 0);
   const feeLow = sellerFee(saleLow);
   const feeHigh = sellerFee(saleHigh);
   const netLow = Math.max(saleLow - feeLow, 0);

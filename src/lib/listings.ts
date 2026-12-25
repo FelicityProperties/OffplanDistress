@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { listings, offers, users, watchlist } from "@/db/schema";
 import { messages } from "@/i18n/messages";
 import { cleanText } from "./clean-text";
-import { COMMUNITIES, DEVELOPERS, FEES, UNIT_TYPES, type UnitTypeKey } from "./config";
+import { BUYER_PAYS_FEE, COMMUNITIES, DEVELOPERS, UNIT_TYPES, type UnitTypeKey } from "./config";
 import { FEE_BP, FIXED_FEES_ESTIMATE } from "./deal-math";
 // Every list and figure here shows adverts only: a public status, and for a real listing a permit and Form A that
 // haven't run out (advertisedSql), whether or not the daily job has paused it yet.
@@ -26,7 +26,7 @@ const transferSaleValue = sql`(${listings.askingPrice}::bigint + greatest(${list
 const bpOf = (amount: SQL, rateBp: number) => sql`round((${amount})::numeric * ${sql.raw(String(rateBp))} / 10000)`;
 const commissionSql = bpOf(transferSaleValue, FEE_BP.commission);
 const cashToClose = sql<number>`(${listings.askingPrice}::numeric${
-  FEES.payer === "buyer" ? sql` + ${commissionSql} + ${bpOf(commissionSql, FEE_BP.vat)}` : sql``
+  BUYER_PAYS_FEE ? sql` + ${commissionSql} + ${bpOf(commissionSql, FEE_BP.vat)}` : sql``
 } + ${bpOf(transferSaleValue, FEE_BP.dld)} + ${sql.raw(String(FIXED_FEES_ESTIMATE))} * greatest(coalesce(${listings.lotUnits}, 1), 1) + greatest(coalesce(${
   listings.overdueAmount
 }, 0), 0) + greatest(coalesce(${listings.overduePenalty}, 0), 0))::bigint`;

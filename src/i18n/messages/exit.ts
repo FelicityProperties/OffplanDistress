@@ -114,7 +114,7 @@ export default defineMessages({
     "opt3.range.note": "Our assumption: to buy fast, a buyer wants {low}–{high}% off today's price for the whole unit, and that comes out of your equity. Not a valuation.",
     "opt3.fee": "Our fee to you",
     "opt3.fee.buyer": "The buyer pays our 2% commission",
-    "opt3.fee.seller": "2% commission on the sale value, on completion",
+    "opt3.fee.seller": "2% commission on the sale value plus VAT, on completion",
     "opt3.noc": "Developer NOC fee (estimate)",
     "opt3.noc.note": "Set by each developer and confirmed when the NOC is issued. In our deals it's part of the buyer's closing costs.",
     "opt3.net": "You could receive",
@@ -183,7 +183,8 @@ export default defineMessages({
     "faq.q4": "What does it cost me to sell through {brand}?",
     "faq.a4.buyer":
       "Nothing. Listing is free and the buyer pays our 2% commission, only when the transfer completes. The developer's NOC fee and DLD's transfer fee are part of the buyer's closing costs.",
-    "faq.a4.seller": "Our commission is 2% of the sale value, charged only when the transfer completes. Listing is free.",
+    "faq.a4.seller":
+      "Our commission is 2% of the sale value plus VAT, charged only when the transfer completes. Listing costs nothing upfront. The developer's NOC fee and DLD's transfer fee are part of the buyer's closing costs.",
 
     "disclaimer.title": "Important",
     "disclaimer.body":
@@ -297,7 +298,7 @@ export default defineMessages({
     "opt3.range.note": "افتراض منّا: لكي يشتري بسرعة، يطلب المشتري خصماً بنسبة {low}–{high}% من السعر الحالي للوحدة كاملةً، ويُقتطع ذلك من حصتك. وليس تقييماً.",
     "opt3.fee": "رسومنا عليك",
     "opt3.fee.buyer": "يدفع المشتري عمولتنا البالغة 2%",
-    "opt3.fee.seller": "عمولة 2% من قيمة البيع، عند الإتمام",
+    "opt3.fee.seller": "عمولة 2% من قيمة البيع مع ضريبة القيمة المضافة، عند الإتمام",
     "opt3.noc": "رسوم شهادة عدم الممانعة من المطوّر (تقديرية)",
     "opt3.noc.note": "يحددها كل مطوّر وتُؤكَّد عند إصدار الشهادة. وهي في صفقاتنا ضمن تكاليف الإتمام التي يتحملها المشتري.",
     "opt3.net": "ما قد تحصل عليه",
@@ -366,7 +367,8 @@ export default defineMessages({
     "faq.q4": "كم يكلفني البيع عبر {brand}؟",
     "faq.a4.buyer":
       "لا شيء. الإعلان مجاني، ويدفع المشتري عمولتنا البالغة 2% عند إتمام نقل الملكية فقط. أما رسوم شهادة عدم الممانعة لدى المطوّر ورسوم النقل لدى دائرة الأراضي والأملاك فهي ضمن تكاليف الإتمام التي يتحملها المشتري.",
-    "faq.a4.seller": "عمولتنا 2% من قيمة البيع، ولا نتقاضاها إلا عند إتمام نقل الملكية. والإعلان مجاني.",
+    "faq.a4.seller":
+      "عمولتنا 2% من قيمة البيع مع ضريبة القيمة المضافة، ولا نتقاضاها إلا عند إتمام نقل الملكية. ولا رسوم مقدّمة على الإعلان. أما رسوم شهادة عدم الممانعة لدى المطوّر ورسوم النقل لدى دائرة الأراضي والأملاك فهي ضمن تكاليف الإتمام التي يتحملها المشتري.",
 
     "disclaimer.title": "تنبيه مهم",
     "disclaimer.body":
@@ -480,7 +482,7 @@ export default defineMessages({
     "opt3.range.note": "我们的假设：买家要想快速成交，通常会要求整套单元较当前市价折让 {low}–{high}%，而这部分折让从您的权益中扣除。此为假设，并非估值。",
     "opt3.fee": "我们向您收取的费用",
     "opt3.fee.buyer": "我们 2% 的服务费由买家支付",
-    "opt3.fee.seller": "交易总价的 2% 服务费，过户完成时支付",
+    "opt3.fee.seller": "交易总价的 2% 服务费，另加增值税，过户完成时支付",
     "opt3.noc": "开发商无异议函（NOC）费用（估算）",
     "opt3.noc.note": "由各开发商自行设定，出具 NOC 时确认。在我们的交易中，该费用计入买家的成交费用。",
     "opt3.net": "您可能收到",
@@ -549,7 +551,7 @@ export default defineMessages({
     "faq.q4": "通过 {brand} 出售需要支付什么费用？",
     "faq.a4.buyer":
       "无需任何费用。发布房源免费，我们 2% 的服务费由买家支付，且仅在过户完成时收取。开发商的 NOC 费用和迪拜土地局（DLD）的过户费属于买家的成交费用。",
-    "faq.a4.seller": "我们的服务费为交易总价的 2%，仅在过户完成时收取。发布房源免费。",
+    "faq.a4.seller": "我们的服务费为交易总价的 2%，另加增值税，仅在过户完成时收取。挂牌无需预付费用。开发商的 NOC 费用和迪拜土地局（DLD）的过户费属于买家的成交费用。",
 
     "disclaimer.title": "重要提示",
     "disclaimer.body":

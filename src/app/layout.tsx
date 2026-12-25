@@ -47,6 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const alternates = path ? alternatesFor(path, locale) : undefined;
   return {
     metadataBase: new URL(siteUrl()),
+    verification: { other: { "msvalidate.01": "86458ACC65973CBD6F04AAC984E27D05" } },
+    robots: { "max-image-preview": "large" },
     title: { default: `${BRAND.name} — ${SITE_TAGLINE[locale]}`, template: `%s · ${BRAND.name}` },
     description: SITE_DESCRIPTION[locale],
     ...(alternates ? { alternates } : {}),
