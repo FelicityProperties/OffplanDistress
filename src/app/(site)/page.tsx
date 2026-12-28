@@ -1,4 +1,5 @@
 import { InvestorReports } from "@/components/BuyerOptions";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import Link from "@/components/LocaleLink";
 import {
   ArrowRight,
@@ -197,14 +198,17 @@ export default async function Home() {
         </>
       ),
       extra: (
-        <ul className="flex flex-col gap-2.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
-          {HERO_POINTS.map((id) => (
-            <li key={id} className="inline-flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
-              {t(`hero.point.${id}`)}
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="flex flex-col gap-2.5 text-sm text-primary-foreground/80 sm:flex-row sm:flex-wrap sm:gap-x-6">
+            {HERO_POINTS.map((id) => (
+              <li key={id} className="inline-flex items-center gap-2">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-gold" />
+                {t(`hero.point.${id}`)}
+              </li>
+            ))}
+          </ul>
+          <GoogleReviews className="mt-4" />
+        </>
       ),
       aside: featured[0] ? <HeroDeal deal={featured[0]} locale={locale} /> : undefined,
       caption,

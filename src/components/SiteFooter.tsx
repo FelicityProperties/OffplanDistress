@@ -1,6 +1,7 @@
 import Link from "@/components/LocaleLink";
 import { unstable_rethrow } from "next/navigation";
 import { Mail, MapPin, MessageCircle, Phone, UsersRound } from "lucide-react";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { Logo } from "@/components/Logo";
 import { NewsletterForm } from "@/components/NewsletterForm";
 import { CommunityLink } from "@/components/WhatsAppCommunity";
@@ -114,6 +115,9 @@ export async function SiteFooter() {
                 </a>
               </li>
             )}
+            <li className="py-1 xl:hidden">
+              <GoogleReviews />
+            </li>
             {/* Next to the chat: the WhatsApp deals community (src/components/WhatsAppCommunity.tsx). */}
             {BRAND.whatsappCommunity && (
               <li>

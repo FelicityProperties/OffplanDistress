@@ -4,6 +4,7 @@ import { AssistantWidget } from "@/components/AssistantWidget";
 import { AttributionCapture } from "@/components/Attribution";
 import { PageViewTracker } from "@/components/analytics/PageViewTracker";
 import { SellDraftJanitor } from "@/components/sell/SellDraftJanitor";
+import { GoogleReviews } from "@/components/GoogleReviews";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
@@ -61,6 +62,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <SiteFooter />
       <WhatsAppButton />
+      <GoogleReviews floating />
       {/* The AI chat (src/lib/assistant.ts), once an Anthropic API key is set. */}
       {assistantEnabled() && <AssistantWidget />}
       {/* Remembers how this visit arrived (utm tags, ?ref=, landing page) in sessionStorage, for the seller forms. */}
