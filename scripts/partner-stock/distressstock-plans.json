@@ -3042,14 +3042,14 @@
    "notes": "Re-posted image: price cut from 2,000,000 to 1,880,000 (payment to seller 1,027,202 -> 907,202; commission 42,000 -> 39,480); DLD fee and the instalment amounts unchanged. The first two rows now both print 16-APR-2026, where the previous image had 16-APR-2027 for the 108,089 and On Handover for the 432,355: a misprint or two overdue instalments, so confirm with the broker before approval. All checks pass."
   },
   "YH3bIr": {
-   "image": "https://distressonly.deals/media/units/491/d59f334b1156.webp",
-   "transcribedAt": "2026-12-25",
+   "image": "https://distressonly.deals/media/units/491/3dbe55ac0d52.webp",
+   "transcribedAt": "2026-12-28",
    "legible": true,
-   "unitPrice": 2750000,
-   "paymentToSeller": 1893800,
+   "unitPrice": 3150000,
+   "paymentToSeller": 2293800,
    "dldFee": 171280,
    "trusteeFee": 5250,
-   "commission": 57750,
+   "commission": 66150,
    "otherOnTransfer": [],
    "instalments": [
     {
@@ -3093,12 +3093,12 @@
      "amount": 428100
     }
    ],
-   "totalOnTransfer": 2128080,
+   "totalOnTransfer": 2536480,
    "totalRemaining": 856200,
-   "totalCosts": 2984280,
+   "totalCosts": 3392680,
    "handoverDate": "2027-12-30",
    "handoverNote": "DLD registers Safa Two, Towers A and B alike, for completion on 30 Dec 2027, 38% built in Dec 2026",
-   "notes": "All checks pass. The rows are 3.5%, 1.5%, 1% (five times) and 10% of an original price of 4,281,000 (DLD line 4% + 40; the page's 'Original Price + DLD 4%' 4,452,240 / 1.04). The price is 38% below the original plus DLD 4%, as posted (36% below the original itself): DLD records developer sales of 2-beds this size here at 4.2 to 4.4 million and 2-bed resales at 2.0 to 3.6 million in the past year."
+   "notes": "All checks pass. The broker replaced the sheet on 28 Dec 2026: the price is 3,150,000 instead of 2,750,000, the instalments are the same. The rows are 3.5%, 1.5%, 1% (five times) and 10% of an original price of 4,281,000 (DLD line 4% + 40; the page's 'Original Price + DLD 4%' 4,452,240 / 1.04). The price is 29% below the original plus DLD 4%, as posted (26% below the original itself); on 25 Dec 2026 DLD's records showed developer sales of 2-beds this size here at 4.2 to 4.4 million and 2-bed resales at 2.0 to 3.6 million in the past year."
   },
   "ZfnqJi": {
    "image": "https://distressonly.deals/media/units/458/283ae0878103.webp",
