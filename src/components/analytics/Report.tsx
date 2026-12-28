@@ -112,7 +112,7 @@ export type Tile = { key: string; label: string; value: string; hint?: string; d
 /** The headline numbers: label, value, change against the previous period (icon + words, never colour alone), note. */
 export function StatTiles({ tiles }: { tiles: Tile[] }) {
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
       {tiles.map((k) => {
         const Icon = k.delta?.dir === "up" ? ArrowUpRight : k.delta?.dir === "down" ? ArrowDownRight : Minus;
         return (

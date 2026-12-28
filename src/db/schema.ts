@@ -565,6 +565,33 @@ export const whatsappClicks = pgTable(
 );
 
 /**
+ * Taps on our phone number or email address on the public site (src/lib/contact-taps.ts), for /admin/analytics. Which of
+ * the two, on which page, in which visit; never a number, an address or a message. Apart from whatsapp_clicks so that
+ * table stays WhatsApp alone. Same anonymity and 13-month retention as page_views.
+ */
+export const contactTaps = pgTable(
+  "contact_taps",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    /** "call" or "email": CONTACT_KINDS in src/lib/contact-taps.ts. */
+    kind: text("kind").notNull(),
+    /** The tab's visit (page_views.session_id). */
+    sessionId: text("session_id").notNull(),
+    /** As page_views.visitor_hash: rotates daily. */
+    visitorHash: text("visitor_hash").notNull(),
+    /** The page the link was on, without its language segment. */
+    path: text("path").notNull(),
+    country: text("country"),
+    city: text("city"),
+    device: text("device"),
+    browser: text("browser"),
+    locale: text("locale"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("contact_taps_created_idx").on(t.createdAt), index("contact_taps_session_idx").on(t.sessionId)],
+);
+
+/**
  * Follow-up nudges the daily ops cron already sent (src/lib/reminders.ts), so each goes out once even when runs
  * overlap or are repeated: the cron inserts the row first and only sends if the insert went in. entity_type is "user",
  * "listing" or "offer" (entity_id is then that row's id) or "digest" (entity_id is the Dubai date of the admins' daily
