@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-25T19:09:11Z",
+ "generatedAt": "2026-12-28T01:44:25Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -79,7 +79,7 @@
     "amountPaid": 2166450,
     "askingPrice": 1813450,
     "handoverDate": "2028-06-30",
-    "nextInstalmentDate": "2026-12-27",
+    "nextInstalmentDate": "2027-03-27",
     "nextInstalmentAmount": 99990,
     "paymentPlan": [
      {
@@ -138,7 +138,7 @@
      "url": "https://distressonly.deals/media/units/36/fcf6568b7bd4.webp"
     }
    ],
-   "notes": "Posted on DistressStock April 18, 2026: DISTRESS DEAL: 2-BR IN VOLTA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,604,973; selling price AED 2,980,000. 1 instalment(s) in the posted plan fall before today (27-SEP-2026): confirm whether they were paid."
+   "notes": "Posted on DistressStock April 18, 2026: DISTRESS DEAL: 2-BR IN VOLTA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,604,973; selling price AED 2,980,000. 2 instalment(s) in the posted plan fall before today (27-SEP-2026, 27-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "0xtIyL",
@@ -158,7 +158,7 @@
     "amountPaid": 1743557,
     "askingPrice": 1653557,
     "handoverDate": "2029-03-31",
-    "nextInstalmentDate": "2026-12-27",
+    "nextInstalmentDate": "2027-08-07",
     "nextInstalmentAmount": 349289,
     "paymentPlan": [
      {
@@ -217,7 +217,7 @@
      "url": "https://distressonly.deals/media/units/288/5264b6b52c7c.webp"
     }
    ],
-   "notes": "Posted on DistressStock July 01, 2026: DISTRESS DEAL: 2-BR IN PALACE RESIDENCES CREEK BLUE. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,629,600; selling price AED 3,400,000."
+   "notes": "Posted on DistressStock July 01, 2026: DISTRESS DEAL: 2-BR IN PALACE RESIDENCES CREEK BLUE. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,629,600; selling price AED 3,400,000. 1 instalment(s) in the posted plan fall before today (27-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "1GAjqu",
@@ -427,7 +427,7 @@
     "amountPaid": 2199800,
     "askingPrice": 1664800,
     "handoverDate": "2028-03-31",
-    "nextInstalmentDate": "2026-12-27",
+    "nextInstalmentDate": "2027-03-27",
     "nextInstalmentAmount": 97050,
     "paymentPlan": [
      {
@@ -481,7 +481,7 @@
      "url": "https://distressonly.deals/media/units/405/ea6ba863a14c.webp"
     }
    ],
-   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN VOLTA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,364,400; selling price AED 2,700,000."
+   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN VOLTA. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 3,364,400; selling price AED 2,700,000. 1 instalment(s) in the posted plan fall before today (27-DEC-2026): confirm whether they were paid."
   },
   {
    "ref": "2nmxH8",
@@ -5515,7 +5515,7 @@
     "view": "Partial Sea",
     "originalPrice": 4281000,
     "amountPaid": 3424800,
-    "askingPrice": 1893800,
+    "askingPrice": 2293800,
     "handoverDate": "2027-12-30",
     "nextInstalmentDate": "2027-01-12",
     "nextInstalmentAmount": 149835,
@@ -5586,7 +5586,7 @@
      "url": "https://distressonly.deals/media/units/491/a07af97ba853.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 25, 2026: DISTRESS DEAL: 2-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,452,240; selling price AED 2,750,000. Handover: the page says JUNE 2027; the listing shows 2027-12-30 (DLD registers Safa Two, Towers A and B alike, for completion on 30 Dec 2027, 38% built in Dec 2026)."
+   "notes": "Posted on DistressStock December 25, 2026: DISTRESS DEAL: 2-BR IN SAFA TWO. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 4,452,240; selling price AED 3,150,000. Handover: the page says JUNE 2027; the listing shows 2027-12-30 (DLD registers Safa Two, Towers A and B alike, for completion on 30 Dec 2027, 38% built in Dec 2026)."
   },
   {
    "ref": "ZfnqJi",
