@@ -7,6 +7,7 @@ import { SellDraftJanitor } from "@/components/sell/SellDraftJanitor";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { EmailButton } from "@/components/EmailButton";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { LanguageBar } from "@/components/LanguageBar";
 import { getLocale, getT, offeredLocale, tFor } from "@/i18n/server";
@@ -62,6 +63,7 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       </main>
       <SiteFooter />
       <WhatsAppButton />
+      <EmailButton />
       <GoogleReviews floating />
       {/* The AI chat (src/lib/assistant.ts), once an Anthropic API key is set. */}
       {assistantEnabled() && <AssistantWidget />}
