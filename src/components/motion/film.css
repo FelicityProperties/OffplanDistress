@@ -257,10 +257,10 @@
   text-shadow: none;
 }
 /* Between the floating buttons: email holds the bottom-left corner and WhatsApp the bottom-right on every page, so
-   in every language the label starts one gap clear of the start-side button and its 4px ring, and ends clear of the
+   in every language the label starts one gap plus 8px clear of the start-side button and its 4px ring, and ends clear of the
    other (the shell's --fab-* sizes, globals.css). It is only a label: taps go through it to the page. */
 .od-film__caption {
-  --od-cap-gap: calc(var(--fab-gap, 0.75rem) + 4px);
+  --od-cap-gap: calc(var(--fab-gap, 0.75rem) + 12px);
   --od-cap-start: calc(var(--fab-edge, 1rem) + var(--fab-size, 3rem) + var(--od-cap-gap));
   position: absolute;
   z-index: 2;
@@ -288,7 +288,7 @@
    two (15.5em is 248px at the usual 16px: no phone gets here at that size). */
 @media (max-width: 15.5em) {
   .od-film__caption {
-    --od-cap-gap: calc(0.375rem + 4px);
+    --od-cap-gap: calc(0.375rem + 12px);
     padding-inline: 0.375rem;
     letter-spacing: 0;
     text-transform: none;
