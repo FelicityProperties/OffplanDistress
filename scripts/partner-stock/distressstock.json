@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-28T01:44:25Z",
+ "generatedAt": "2026-12-29T01:41:34Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -59,7 +59,8 @@
      "url": "https://distressonly.deals/media/units/461/90abfd66062d.webp"
     }
    ],
-   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 4-BR IN PALM BEACH - TOWER 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% (plus 320: 4,691,520) left on handover, of an original price of 11,728,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly): the unit sells at its original price, the seller getting back exactly what was paid (7,036,480). DLD's register shows 31 Dec 2026 for Palm Beach Towers 2 (82% built); the page's later Q4 2027 stands. All checks pass. Source: original price + DLD 4% = AED 12,197,120; selling price AED 11,728,000."
+   "notes": "Posted on DistressStock November 30, 2026: DISTRESS DEAL: 4-BR IN PALM BEACH - TOWER 2. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% (plus 320: 4,691,520) left on handover, of an original price of 11,728,000 (the DLD line and the page's Original Price + DLD 4% both give it exactly): the unit sells at its original price, the seller getting back exactly what was paid (7,036,480). DLD's register shows 31 Dec 2026 for Palm Beach Towers 2 (82% built); the page's later Q4 2027 stands. All checks pass. Source: original price + DLD 4% = AED 12,197,120; selling price AED 11,728,000.",
+   "removed": "2026-12-29"
   },
   {
    "ref": "0G2Q5c",
@@ -3420,6 +3421,60 @@
    ],
    "notes": "Posted on DistressStock September 27, 2026: DISTRESS DEAL: 1-BR IN SOBHA SOLIS - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Date printed DD.MM.YYYY (14.01.2027). All checks pass. Source: original price + DLD 4% = AED 1,093,242; selling price AED 965,000.",
    "removed": "2026-11-02"
+  },
+  {
+   "ref": "OGTrAu",
+   "url": "https://distressonly.deals/u/OGTrAu",
+   "posted": "2026-12-28",
+   "listing": {
+    "projectName": "Como Residences",
+    "developer": "Nakheel",
+    "developerOther": null,
+    "community": "Palm Jumeirah",
+    "communityOther": null,
+    "unitType": "4br",
+    "sizeSqft": 9816,
+    "floor": "50+",
+    "view": "360° Full Sea",
+    "originalPrice": 56173800,
+    "amountPaid": 44939040,
+    "askingPrice": 41295240,
+    "handoverDate": "2027-09-30",
+    "nextInstalmentDate": null,
+    "nextInstalmentAmount": null,
+    "paymentPlan": [
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 11234760
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Maid's room, Balcony, Parking."
+   },
+   "photos": [
+    {
+     "filename": "OGTrAu-b8ad0364.webp",
+     "url": "https://distressonly.deals/media/units/493/1c58199eb3b0.webp"
+    },
+    {
+     "filename": "OGTrAu-2a51d3f7.webp",
+     "url": "https://distressonly.deals/media/units/493/802e61264a4c.webp"
+    },
+    {
+     "filename": "OGTrAu-0740ff76.webp",
+     "url": "https://distressonly.deals/media/units/493/23d95cf4f919.webp"
+    },
+    {
+     "filename": "OGTrAu-8b52360e.webp",
+     "url": "https://distressonly.deals/media/units/493/a5af00aab095.webp"
+    },
+    {
+     "filename": "OGTrAu-k0.webp",
+     "url": "https://distressonly.deals/media/units/493/291973a6bc44.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 28, 2026: DISTRESS DEAL: 4-BR+MAID'S IN COMO RESIDENCES. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 20% left to pay on handover (11,234,760) of an original price of 56,173,800 (the DLD line 2,246,992 is 4% of it + 40; the page's Original Price + DLD 4% 58,420,752 is that price x 1.04), so 80% is paid. Commission 2% + VAT on 52,530,000 = 1,103,130. The page says handover Q3 2027; DLD registers Como Residences for completion on 27 Mar 2027 at about 25% built in Dec 2026, so the page's later date stands. DLD records eight 4-bed sales here in 2026: seven by the developer at 56.5 to 64.9 million, and one resale at 41 million (9 Jun 2026, 9,247 sq ft). All checks pass. Source: original price + DLD 4% = AED 58,420,752; selling price AED 52,530,000."
   },
   {
    "ref": "PF6lLt",
@@ -7799,7 +7854,8 @@
      "url": "https://distressonly.deals/media/units/465/0fcb110dbe43.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 3-BR+MAID'S IN SOBHA ONE - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover (2,074,037, dated 31-DEC-2026 on the plan) of an original price of 5,185,093 (the page's Original Price + DLD 4% 5,392,497 / 1.04; the DLD line 207,444 is 4% of it + 40): the unit sells about at its original price. DLD's register gives no completion date for Sobha One Tower A (86% built in Nov 2026); the page's Q1 2027 stands. All checks pass. Source: original price + DLD 4% = AED 5,392,497; selling price AED 5,180,000."
+   "notes": "Posted on DistressStock December 02, 2026: DISTRESS DEAL: 3-BR+MAID'S IN SOBHA ONE - TOWER A. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 40% on handover (2,074,037, dated 31-DEC-2026 on the plan) of an original price of 5,185,093 (the page's Original Price + DLD 4% 5,392,497 / 1.04; the DLD line 207,444 is 4% of it + 40): the unit sells about at its original price. DLD's register gives no completion date for Sobha One Tower A (86% built in Nov 2026); the page's Q1 2027 stands. All checks pass. Source: original price + DLD 4% = AED 5,392,497; selling price AED 5,180,000.",
+   "removed": "2026-12-29"
   },
   {
    "ref": "mlBUMR",
@@ -8276,7 +8332,8 @@
      "url": "https://distressonly.deals/media/units/471/4ba544c4d952.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN BAY GROVE RESIDENCES - BUILDING B4. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 30% on handover (568,200) of an original price of 1,894,000 (the DLD line 75,800 is 4% of it + 40; the page's Original Price + DLD 4% 1,969,760 is that price x 1.04). DLD registers Bay Grove Residences - Building 04 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's Q1 2028 (31 Mar 2028) is later and stands. DLD records no 1-bed sale in Building 04 over the last 12 months; across Bay Grove Residences, 1 at 2,000,000 (2,290 per sq ft; this unit 1,991 at its selling price). All checks pass. Source: original price + DLD 4% = AED 1,969,760; selling price AED 1,750,000."
+   "notes": "Posted on DistressStock December 10, 2026: DISTRESS DEAL: 1-BR IN BAY GROVE RESIDENCES - BUILDING B4. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 30% on handover (568,200) of an original price of 1,894,000 (the DLD line 75,800 is 4% of it + 40; the page's Original Price + DLD 4% 1,969,760 is that price x 1.04). DLD registers Bay Grove Residences - Building 04 (Dubai Islands) for completion on 15 Mar 2028, 12% built in Dec 2026: the page's Q1 2028 (31 Mar 2028) is later and stands. DLD records no 1-bed sale in Building 04 over the last 12 months; across Bay Grove Residences, 1 at 2,000,000 (2,290 per sq ft; this unit 1,991 at its selling price). All checks pass. Source: original price + DLD 4% = AED 1,969,760; selling price AED 1,750,000.",
+   "removed": "2026-12-29"
   },
   {
    "ref": "roH8Vu",
@@ -8563,7 +8620,8 @@
      "url": "https://distressonly.deals/media/units/407/4ba4f9991dc0.webp"
     }
    ],
-   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price cut again, from 3,852,187 to 3,813,678 (payment to seller 2,730,517 → 2,692,008; commission 80,896 → 80,087), after a first cut from 4,038,012; the DLD fee and the plan are unchanged. All checks pass. Source: original price + DLD 4% = AED 4,666,147; selling price AED 3,813,678."
+   "notes": "Posted on DistressStock October 13, 2026: DISTRESS DEAL: 2-BR IN SAFA ONE - TOWER B. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: Re-posted image: unit price cut again, from 3,852,187 to 3,813,678 (payment to seller 2,730,517 → 2,692,008; commission 80,896 → 80,087), after a first cut from 4,038,012; the DLD fee and the plan are unchanged. All checks pass. Source: original price + DLD 4% = AED 4,666,147; selling price AED 3,813,678.",
+   "removed": "2026-12-29"
   },
   {
    "ref": "uOVvsk",

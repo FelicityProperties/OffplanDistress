@@ -13,6 +13,7 @@ import {
   ipFrom,
   isBotRequest,
   isSafePath,
+  recordContactTap,
   recordDuration,
   recordView,
   recordWhatsAppTap,
@@ -20,6 +21,7 @@ import {
   visitorHash,
   WHATSAPP_PLACES,
 } from "@/lib/analytics";
+import { CONTACT_KINDS } from "@/lib/contact-taps";
 
 // Beacon endpoint for the anonymous visit statistics (src/components/analytics/PageViewTracker.tsx → /admin/analytics).
 // Always answers 204 with no body, whatever happens: a beacon has nobody to show an error to, and the answer must not
@@ -67,6 +69,14 @@ const Beacon = z.discriminatedUnion("t", [
     path: z.string().min(1).max(300).refine(isSafePath),
     place: z.enum(WHATSAPP_PLACES),
     dealRef: z.string().regex(/^OD-\d{1,9}$/).nullish(),
+    locale: z.enum(LOCALES).nullish(),
+  }),
+  // A tap on our phone number or email address: which of the two, on which page.
+  z.object({
+    t: z.literal("c"),
+    sessionId,
+    path: z.string().min(1).max(300).refine(isSafePath),
+    kind: z.enum(CONTACT_KINDS),
     locale: z.enum(LOCALES).nullish(),
   }),
 ]);
@@ -142,7 +152,7 @@ async function handle(request: Request) {
   }
 
   if (b.t === "l") return recordDuration(b.viewId, b.sessionId, b.durationMs);
-  if (b.t === "w") {
+  if (b.t === "w" || b.t === "c") {
     let path = cleanPath(b.path);
     let locale = b.locale ?? null;
     const named = localeOfPath(path);
@@ -151,16 +161,16 @@ async function handle(request: Request) {
       locale = named;
     }
     if (UNTRACKED_PATH.test(path)) return;
-    return recordWhatsAppTap({
+    const tap = {
       sessionId: b.sessionId,
       visitorHash: await visitorHash(ip, h.get("user-agent") ?? ""),
       path: path.slice(0, 200),
-      place: b.place,
-      dealRef: b.dealRef ?? null,
       ...geoFrom(h),
       ...describeDevice(h),
       locale,
-    });
+    };
+    if (b.t === "c") return recordContactTap({ ...tap, kind: b.kind });
+    return recordWhatsAppTap({ ...tap, place: b.place, dealRef: b.dealRef ?? null });
   }
   if (b.t !== "v") return;
   // The same page in every language is one page in the report: "/ar/deals" and "/zh/deals" count as "/deals", in

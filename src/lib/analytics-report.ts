@@ -3,6 +3,7 @@ import { sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import type { Source } from "@/db/schema";
 import { sanitizeSource } from "@/lib/attribution";
+import { CONTACT_KINDS, TAPS_SINCE, type ContactKind } from "@/lib/contact-taps";
 
 // Numbers behind /admin/analytics, read from page_views (src/lib/analytics.ts) and the lead tables. Dubai days
 // (UTC+4 all year). Definitions, also explained on the page:
@@ -421,6 +422,35 @@ export async function whatsappTaps(cur: Period, prev: Period): Promise<WhatsAppT
   };
 }
 
+/** `previous` is null when that period reaches back before the taps were counted: nothing to compare with. */
+export type ContactTaps = Record<ContactKind, { total: number; visits: number; previous: number | null }>;
+
+/**
+ * Taps on our phone number and email address in the period (contact_taps): how many, in how many visits, and the same
+ * count for the period before. Null when they can't be read, so the rest of the page still shows.
+ */
+export async function contactTapCounts(cur: Period, prev: Period): Promise<ContactTaps | null> {
+  const inCur = sql`created_at >= ${at(cur.from)} and created_at < ${at(cur.to)}`;
+  try {
+    const { rows } = await db.execute<{ kind: string; total: number; visits: number; previous: number }>(sql`
+      select kind, count(*) filter (where ${inCur})::int as total,
+             count(distinct session_id) filter (where ${inCur})::int as visits,
+             count(*) filter (where created_at >= ${at(prev.from)} and created_at < ${at(prev.to)})::int as previous
+      from contact_taps where created_at >= ${at(prev.from)} and created_at < ${at(cur.to)} group by kind`);
+    const byKind = new Map(rows.map((r) => [r.kind, r]));
+    return Object.fromEntries(
+      CONTACT_KINDS.map((k) => {
+        const r = byKind.get(k);
+        const counted = prev.from >= new Date(`${TAPS_SINCE[k]}T00:00:00+04:00`);
+        return [k, { total: Number(r?.total ?? 0), visits: Number(r?.visits ?? 0), previous: counted ? Number(r?.previous ?? 0) : null }];
+      }),
+    ) as ContactTaps;
+  } catch (err) {
+    console.error("[analytics] phone and email taps can't be read", err instanceof Error ? err.message.split("\n")[0] : err);
+    return null;
+  }
+}
+
 export type LiveSession = { path: string; country: string | null; city: string | null; device: string | null; at: Date };
 
 /**
@@ -561,7 +591,7 @@ export async function analyticsReport(range: RangeKey, now = new Date()) {
   const start = await trackingStart();
   const { from, to } = bounds.current;
   const since = start && start > from && start < to ? start : null;
-  const [current, previous, points, detail, live, leads, whatsapp] = await Promise.all([
+  const [current, previous, points, detail, live, leads, whatsapp, contact] = await Promise.all([
     headline(bounds.current, start),
     headline(bounds.previous, start),
     series(bounds.current, bounds.buckets, bounds.hourly),
@@ -569,8 +599,9 @@ export async function analyticsReport(range: RangeKey, now = new Date()) {
     liveSessions(),
     journeys(bounds.current, start),
     whatsappTaps(bounds.current, bounds.previous),
+    contactTapCounts(bounds.current, bounds.previous),
   ]);
-  return { range, ...bounds, current, previous, points, ...detail, live, leads, whatsapp, generatedAt: now };
+  return { range, ...bounds, current, previous, points, ...detail, live, leads, whatsapp, contact, generatedAt: now };
 }
 
 export type AnalyticsReport = Awaited<ReturnType<typeof analyticsReport>>;

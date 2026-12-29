@@ -3,7 +3,8 @@ import { createHmac, randomBytes, scrypt } from "node:crypto";
 import { userAgent } from "next/server";
 import { and, eq, gt, inArray, isNull, lt, ne, or, sql } from "drizzle-orm";
 import { db } from "@/db";
-import { pageViews, sellerLeads, whatsappClicks } from "@/db/schema";
+import { contactTaps, pageViews, sellerLeads, whatsappClicks } from "@/db/schema";
+import type { ContactKind } from "./contact-taps";
 import type { WhatsAppPlace } from "./whatsapp-places";
 import { UNSAFE_TEXT } from "@/lib/attribution";
 
@@ -201,6 +202,7 @@ export async function recordDuration(viewId: string, sessionId: string, duration
 export async function forgetSession(sessionId: string) {
   await db.delete(pageViews).where(eq(pageViews.sessionId, sessionId));
   await db.delete(whatsappClicks).where(eq(whatsappClicks.sessionId, sessionId));
+  await db.delete(contactTaps).where(eq(contactTaps.sessionId, sessionId));
 }
 
 export { WHATSAPP_PLACES, type WhatsAppPlace } from "./whatsapp-places";
@@ -224,6 +226,26 @@ export async function recordWhatsAppTap(t: {
     .where(and(eq(whatsappClicks.sessionId, t.sessionId), gt(whatsappClicks.createdAt, sql`now() - interval '1 day'`)));
   if (n >= 30) return;
   await db.insert(whatsappClicks).values(t);
+}
+
+/** A tap on our phone number or email address: no more than 30 from one visit a day, as for WhatsApp. */
+export async function recordContactTap(t: {
+  kind: ContactKind;
+  sessionId: string;
+  visitorHash: string;
+  path: string;
+  country: string | null;
+  city: string | null;
+  device: string;
+  browser: string | null;
+  locale: string | null;
+}) {
+  const [{ n }] = await db
+    .select({ n: sql<number>`count(*)::int` })
+    .from(contactTaps)
+    .where(and(eq(contactTaps.sessionId, t.sessionId), gt(contactTaps.createdAt, sql`now() - interval '1 day'`)));
+  if (n >= 30) return;
+  await db.insert(contactTaps).values(t);
 }
 
 /**
@@ -299,6 +321,13 @@ export async function purgeExpiredData(now = new Date()) {
     const gone = await db.delete(sellerLeads).where(inArray(sellerLeads.id, batch)).returning({ id: sellerLeads.id });
     leads += gone.length;
     if (gone.length < LEAD_BATCH) break;
+  }
+
+  // Phone and email taps go with the page views they belong to, like the WhatsApp taps.
+  for (let i = 0; i < MAX_BATCHES; i++) {
+    const batch = db.select({ id: contactTaps.id }).from(contactTaps).where(lt(contactTaps.createdAt, viewCutoff)).limit(BATCH);
+    const gone = await db.delete(contactTaps).where(inArray(contactTaps.id, batch)).returning({ id: contactTaps.id });
+    if (gone.length < BATCH) break;
   }
   return { views, leads };
 }

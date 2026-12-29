@@ -51,6 +51,13 @@ export const BRAND = {
 };
 
 /**
+ * Our rating on Google, as the "Felicity Properties" listing shows it: the badge beside WhatsApp (GoogleReviews.tsx).
+ * After a new review, open BRAND.mapsUrl, read the listing, and change all three together. Never round or guess:
+ * Google's rules ask for the date with the figures.
+ */
+export const GOOGLE_REVIEWS = { rating: "5.0", count: 9, asOf: "2026-12-28" };
+
+/**
  * The Arabic form of a licence detail on Arabic pages, the Latin (English) form everywhere else, Chinese pages included:
  * the legal name, the broker's name and the office address are what the trade licence and the RERA card say, and a
  * Chinese reader looks them up in that form.

@@ -5,6 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useLocale } from "@/i18n/client";
 import { localeOfPath, stripLocale } from "@/i18n/paths";
 import { analyticsSessionId } from "@/lib/attribution";
+import { contactKind } from "@/lib/contact-taps";
 import { isWhatsAppPlace, WHATSAPP_LINK } from "@/lib/whatsapp-places";
 
 // Anonymous visit statistics for /admin/analytics, mounted once in the site layout. On each page (a new path, or new
@@ -16,6 +17,7 @@ import { isWhatsAppPlace, WHATSAPP_LINK } from "@/lib/whatsapp-places";
 // admin (the server drops admins' beacons as well, on any device). Link prefetches render nothing here, so they
 // never count. A tap on a WhatsApp button sends its own beacon at once (WhatsApp usually takes the visitor off the
 // page): which button (the link's data-wa), on which page, and on a deal page the deal's reference; never the message.
+// A tap on our phone number or email address does the same: which of the two, on which page.
 
 const ENDPOINT = "/api/a";
 const UNTRACKED = /^\/(admin|dashboard|api)(\/|$)/;
@@ -145,18 +147,25 @@ export function PageViewTracker({ staff }: { staff: boolean }) {
     send({ t: "f", sessionId: sid });
   }, [staff]);
 
-  // Taps on a WhatsApp button, anywhere on the public site.
+  // Taps on a WhatsApp button, our phone number or our email address, anywhere on the public site.
   useEffect(() => {
     if (staff) return;
     const onTap = (e: MouseEvent) => {
       if (e.type === "auxclick" && e.button !== 1) return;
       const a = (e.target as Element | null)?.closest?.("a[href]");
-      if (!a || !WHATSAPP_LINK.test(a.getAttribute("href") ?? "")) return;
+      if (!a) return;
+      const href = a.getAttribute("href") ?? "";
+      const contact = contactKind(href);
+      if (!contact && !WHATSAPP_LINK.test(href)) return;
       const address = location.pathname;
       const path = stripLocale(address);
       if (UNTRACKED.test(path) || !trackingAllowed()) return;
       const sessionId = analyticsSessionId("touch");
       if (!sessionId) return;
+      if (contact) {
+        send({ t: "c", sessionId, path: address, kind: contact, locale: localeRef.current });
+        return;
+      }
       // The link says which button it is (data-wa); otherwise the page does.
       const place = a.getAttribute("data-wa") ?? placeOfPage(path);
       let dealRef: string | null = null;

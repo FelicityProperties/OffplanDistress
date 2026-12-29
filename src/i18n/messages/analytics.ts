@@ -124,7 +124,9 @@ export default defineMessages({
     empty: "No visits recorded in this period yet.",
 
     "kpi.whatsapp": "WhatsApp taps",
-    "kpi.whatsapp.hint": "In {n} visits",
+    "kpi.call": "Phone taps",
+    "kpi.email": "Email taps",
+    "kpi.taps.hint": "In {n} visits. Counted since {date}",
     "wa.title": "WhatsApp taps",
     "wa.sub": "Every tap on a WhatsApp button, newest first (latest 100), with where that visit came from. Whether they pressed send, and who they are, only shows in WhatsApp itself: match a tap's time with the chats you received.",
     "wa.empty": "No one tapped a WhatsApp button in this period.",
@@ -313,7 +315,9 @@ export default defineMessages({
     empty: "لم تُسجَّل أي زيارات في هذه الفترة بعد.",
 
     "kpi.whatsapp": "النقرات على WhatsApp",
-    "kpi.whatsapp.hint": "عدد الزيارات: {n}",
+    "kpi.call": "النقرات على رقم الهاتف",
+    "kpi.email": "النقرات على البريد الإلكتروني",
+    "kpi.taps.hint": "عدد الزيارات: {n}. بدأ العدّ في {date}",
     "wa.title": "النقرات على WhatsApp",
     "wa.sub": "كل نقرة على زر WhatsApp، الأحدث أولاً (آخر 100)، مع مصدر تلك الزيارة. أما إن كان الزائر قد ضغط على «إرسال» ومن هو، فلا يظهر ذلك إلا في WhatsApp نفسه: طابِق وقت النقرة مع المحادثات التي وصلتك.",
     "wa.empty": "لم ينقر أحد على زر WhatsApp في هذه الفترة.",
@@ -500,7 +504,9 @@ export default defineMessages({
     empty: "此时间范围内尚无访问记录。",
 
     "kpi.whatsapp": "WhatsApp 点击",
-    "kpi.whatsapp.hint": "来自 {n} 次访问",
+    "kpi.call": "电话点击",
+    "kpi.email": "邮箱点击",
+    "kpi.taps.hint": "来自 {n} 次访问。自 {date} 起统计",
     "wa.title": "WhatsApp 点击",
     "wa.sub": "每一次点击 WhatsApp 按钮的记录，最新的在前（最近 100 条），并附该次访问的来源。访客是否真正发送了消息、以及其身份，只能在 WhatsApp 中查看：可将点击时间与您收到的对话进行对照。",
     "wa.empty": "此期间没有人点击 WhatsApp 按钮。",

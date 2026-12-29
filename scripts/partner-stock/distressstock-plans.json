@@ -1844,6 +1844,28 @@
    "totalCosts": 1032603,
    "notes": "Date printed DD.MM.YYYY (14.01.2027). All checks pass."
   },
+  "OGTrAu": {
+   "image": "https://distressonly.deals/media/units/493/9329badf6d24.webp",
+   "transcribedAt": "2026-12-29",
+   "legible": true,
+   "unitPrice": 52530000,
+   "paymentToSeller": 41295240,
+   "dldFee": 2246992,
+   "trusteeFee": 5250,
+   "commission": 1103130,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 11234760
+    }
+   ],
+   "totalOnTransfer": 44650612,
+   "totalRemaining": 11234760,
+   "totalCosts": 55885372,
+   "notes": "20% left to pay on handover (11,234,760) of an original price of 56,173,800 (the DLD line 2,246,992 is 4% of it + 40; the page's Original Price + DLD 4% 58,420,752 is that price x 1.04), so 80% is paid. Commission 2% + VAT on 52,530,000 = 1,103,130. The page says handover Q3 2027; DLD registers Como Residences for completion on 27 Mar 2027 at about 25% built in Dec 2026, so the page's later date stands. DLD records eight 4-bed sales here in 2026: seven by the developer at 56.5 to 64.9 million, and one resale at 41 million (9 Jun 2026, 9,247 sq ft). All checks pass."
+  },
   "PF6lLt": {
    "image": "https://distressonly.deals/media/units/291/6af102e5b348.webp",
    "transcribedAt": "2026-10-27",

@@ -460,6 +460,9 @@ are never stored (a daily-rotating anonymous id instead). A page view is one pag
 the filters of a campaign link (its tags go too) or switching the page's language doesn't count another one (after a
 switch the view is recorded in the language chosen); new campaign tags on the same page do. Signed-in admins are never
 counted; "Ignore this device" on the page covers a browser you use signed out. Page views are deleted after 13 months.
+Taps are counted too: on a WhatsApp button in `whatsapp_clicks` (since 6 Nov 2026), on our phone number or email address
+in `contact_taps` (`kind` is `call` or `email`, since 28 Dec 2026; `src/lib/contact-taps.ts`). Not on `/dashboard` or
+`/admin`, and deleted with the page views.
 A listing's own view count (the seller's "Listing views", the admin page, the 21-day no-offers nudge) counts a person
 opening its deal page: not the same crawlers, link previews and scripts, a HEAD request, the page drawn again after
 Watch or an offer, the listing's seller or our team.

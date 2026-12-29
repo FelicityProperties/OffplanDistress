@@ -24,6 +24,7 @@ import { getLocale, getT } from "@/i18n/server";
 import type { TKey } from "@/i18n/translator";
 import { analyticsReport, isRange, LIVE_MINUTES, RANGES } from "@/lib/analytics-report";
 import { requireAdmin } from "@/lib/auth";
+import { CONTACT_KINDS, TAPS_SINCE } from "@/lib/contact-taps";
 import { formatNumber } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -51,6 +52,10 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
 
   const wa = r.whatsapp;
   const tapTime = new Intl.DateTimeFormat(intlLocale(locale), { timeZone: "Asia/Dubai", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+  // The day a kind of tap started to be counted.
+  const sinceDay = new Intl.DateTimeFormat(intlLocale(locale), { timeZone: "Asia/Dubai", day: "numeric", month: "short", year: "numeric" });
+  const since = (kind: keyof typeof TAPS_SINCE) => sinceDay.format(new Date(`${TAPS_SINCE[kind]}T00:00:00+04:00`));
 
   const tiles: Tile[] = [
     {
@@ -110,8 +115,18 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
       label: t("kpi.whatsapp"),
       value: n(wa.total),
       delta: countDelta(wa.total, wa.previous, n(wa.previous), t),
-      hint: t("kpi.whatsapp.hint", { n: n(wa.visits) }),
+      hint: t("kpi.taps.hint", { n: n(wa.visits), date: since("whatsapp") }),
     },
+    ...CONTACT_KINDS.map((kind): Tile => {
+      const c = r.contact?.[kind];
+      return {
+        key: kind,
+        label: t(`kpi.${kind}`),
+        value: c ? n(c.total) : "—",
+        delta: c && c.previous != null ? countDelta(c.total, c.previous, n(c.previous), t) : undefined,
+        hint: c ? t("kpi.taps.hint", { n: n(c.visits), date: since(kind) }) : undefined,
+      };
+    }),
   ];
 
   const share = (v: number) => (cur.visitors ? pct(v / cur.visitors, 0) : "—");
