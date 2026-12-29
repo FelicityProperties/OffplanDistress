@@ -105,8 +105,8 @@ function Field({ id, label, error, hint, className, children }: { id: string; la
 }
 
 /**
- * Free seller estimate, no account needed. Step 1 shows straight away what a buyer would take over and what the seller
- * would likely receive, on the exit calculator's assumptions (src/lib/estimate.ts); step 2 asks only for a name and a
+ * Free seller estimate, no account needed. Step 1 shows straight away what a buyer would take over and would likely pay
+ * the seller, on the exit calculator's assumptions (src/lib/estimate.ts); step 2 asks only for a name and a
  * mobile number and records a seller lead for our team. `initial` carries the exit calculator's numbers.
  */
 export function QuickEstimate({
@@ -365,13 +365,14 @@ export function QuickEstimate({
                 {/* Below lg the full estimate is under the whole form: its figure shows here too, as it is typed. */}
                 {est && (
                   <div className="rounded-xl bg-ink-gradient px-4 py-3 text-primary-foreground sm:col-span-2 lg:hidden">
-                    <p className="text-xs text-primary-foreground/75">{t("estimate.result.receive")}</p>
+                    <p className="text-xs text-primary-foreground/75">{t("estimate.result.buyerPays")}</p>
                     <p className="mt-0.5 text-xl font-semibold leading-tight">
                       <span className="text-gradient-gold">
                         <AedRange low={est.low} high={est.high} locale={locale} />
                       </span>
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-primary-foreground/70">
+                      {SELLER_PAYS_FEE && t("estimate.result.fee.seller") + (locale === "zh" ? "" : " ")}
                       {richText(t("estimate.result.takeover"), { amount: <span className="font-semibold text-primary-foreground">{money(est.remaining)}</span> })}
                     </p>
                   </div>
@@ -590,7 +591,7 @@ export function QuickEstimate({
             <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">
               {richText(t("estimate.result.takeover"), { amount: <span className="font-semibold text-primary-foreground">{money(est.remaining)}</span> })}
             </p>
-            <p className="mt-4 text-sm text-primary-foreground/75">{t("estimate.result.receive")}</p>
+            <p className="mt-4 text-sm text-primary-foreground/75">{t("estimate.result.buyerPays")}</p>
             <p aria-live="polite" className="mt-1 text-2xl font-semibold leading-tight sm:text-3xl">
               <span className="text-gradient-gold">
                 <AedRange low={est.low} high={est.high} locale={locale} />

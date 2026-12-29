@@ -946,12 +946,7 @@ export function SellForm({ needsPhone, initial, userId }: { needsPhone: boolean;
                   hint={num(s.amountPaid) ? t("field.asking.paid", { amount: aed(num(s.amountPaid)) }) : t("field.asking.hint")}
                   after={
                     s.askingPrice !== "" && (
-                      <LiveNumbers
-                        rows={[
-                          [t("numbers.saleValue"), aed(preview.saleValue)],
-                          [t("numbers.youReceive"), aed(preview.sellerNet)],
-                        ]}
-                      />
+                      <LiveNumbers rows={[[t("numbers.saleValue"), aed(preview.saleValue)]]} />
                     )
                   }
                 >
@@ -1200,11 +1195,11 @@ export function SellForm({ needsPhone, initial, userId }: { needsPhone: boolean;
                 <dd className="tabular">{aed(preview.saleValue)}</dd>
               </div>
               <div className="flex justify-between border-t border-primary-foreground/15 pt-2 text-base font-semibold">
-                <dt>{t("numbers.youReceive")}</dt>
-                <dd className="tabular">{aed(preview.sellerNet)}</dd>
+                <dt>{t("numbers.buyerPaysYou")}</dt>
+                <dd className="tabular">{aed(num(s.askingPrice))}</dd>
               </div>
             </dl>
-            <p className="mt-3 text-xs text-primary-foreground/60">{t("numbers.feeNote")}</p>
+            <p className="mt-3 text-xs text-primary-foreground/60">{t("numbers.beforeCosts")}</p>
           </div>
           {num(s.originalPrice) > 0 && preview.paidPct < FEES.nocMinPaidPct && (
             <div className="flex gap-3 rounded-2xl border border-warning/30 bg-warning-soft p-4 text-sm text-warning">

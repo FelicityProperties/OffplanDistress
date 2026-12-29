@@ -42,7 +42,7 @@ export default async function FeesPage() {
   ] as const;
 
   const included = [
-    t(FEES.payer === "both" ? "fees.bothPay" : FEES.payer === "buyer" ? "fees.freeForSellers" : "fees.freeForBuyers"),
+    t(FEES.payer === "both" ? "fees.flat" : FEES.payer === "buyer" ? "fees.freeForSellers" : "fees.freeForBuyers"),
     t("fees.noUpfront"),
     t("fees.nocIncluded"),
     t("fees.trusteeIncluded"),

@@ -106,7 +106,9 @@ export const FEES = {
   vatRate: 0.05,
   /**
    * Who pays the 2% + VAT: the buyer, the seller, or "both" (each pays the full 2% + VAT; the owner's decision of
-   * 24 Dec 2026). The seller copy (sell, home, dashboard and exit messages, "seller.finish_listing") says it too.
+   * 24 Dec 2026). What a seller pays is set out in the Terms (section 7) and RERA Form A; since 29 Dec 2026 the other
+   * pages leave it there. They show sellers what a buyer would pay them, marked "before selling costs", and never say
+   * that selling is free or that only the buyer pays.
    */
   payer: "both" as "buyer" | "seller" | "both",
   /** Dubai Land Department transfer fee on the sale value (estimate, confirmed by DLD). */

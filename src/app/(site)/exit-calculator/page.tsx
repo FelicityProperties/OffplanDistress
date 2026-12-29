@@ -56,7 +56,7 @@ export default async function ExitCalculatorPage() {
     { q: t("faq.q1"), a: t("faq.a1") },
     { q: t("faq.q2"), a: t("faq.a2") },
     { q: t("faq.q3"), a: t("faq.a3", quickSalePct) },
-    { q: t("faq.q4", { brand: BRAND.name }), a: SELLER_PAYS_FEE ? t("faq.a4.seller") : t("faq.a4.buyer") },
+    ...(SELLER_PAYS_FEE ? [] : [{ q: t("faq.q4", { brand: BRAND.name }), a: t("faq.a4.buyer") }]),
   ];
   const faqLd = {
     "@context": "https://schema.org",
