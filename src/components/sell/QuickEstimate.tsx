@@ -368,7 +368,7 @@ export function QuickEstimate({
                     <p className="text-xs text-primary-foreground/75">{t("estimate.result.buyerPays")}</p>
                     <p className="mt-0.5 text-xl font-semibold leading-tight">
                       <span className="text-gradient-gold">
-                        <AedRange low={est.low} high={est.high} locale={locale} />
+                        <AedRange low={est.buyerLow} high={est.buyerHigh} locale={locale} />
                       </span>
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-primary-foreground/70">
@@ -594,7 +594,7 @@ export function QuickEstimate({
             <p className="mt-4 text-sm text-primary-foreground/75">{t("estimate.result.buyerPays")}</p>
             <p aria-live="polite" className="mt-1 text-2xl font-semibold leading-tight sm:text-3xl">
               <span className="text-gradient-gold">
-                <AedRange low={est.low} high={est.high} locale={locale} />
+                <AedRange low={est.buyerLow} high={est.buyerHigh} locale={locale} />
               </span>
             </p>
             {market != null && (

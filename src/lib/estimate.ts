@@ -36,15 +36,18 @@ export function quarterInMonths(months: number): string | null {
 }
 
 /**
- * The estimate itself: what the buyer takes over and the likely range a buyer pays the seller, before selling costs,
- * straight from the exit calculator's option 3 (same QUICK_SALE_DISCOUNT). Construction progress doesn't affect it.
+ * The estimate itself, straight from the exit calculator's option 3 (same QUICK_SALE_DISCOUNT, same fee rule): what the
+ * buyer takes over, the likely range a buyer pays the seller before selling costs (buyerLow–buyerHigh, what the page
+ * shows) and that range after our fee (low–high, for our team). Construction progress doesn't affect it.
  */
 export function sellerEstimate(spa: number, paid: number, market: number | null) {
   const a = analyzeExit({ price: spa, paid, progress: 0, notStarted: false, marketPrice: market, months: null });
   return {
     remaining: a.remaining,
-    low: a.saleLow,
-    high: a.saleHigh,
+    buyerLow: a.saleLow,
+    buyerHigh: a.saleHigh,
+    low: a.netLow,
+    high: a.netHigh,
     paidPct: a.paidPct,
     hasMarket: a.hasMarket,
     belowNocThreshold: a.belowNocThreshold,
