@@ -54,17 +54,17 @@ export default defineMessages({
     "out.option": "Option {n}",
 
     "verdict.sell.title": "Selling looks better than stopping payments",
-    "verdict.sell.body": "A sale in the range below would leave you {low} to {high} more than the refund you could expect if you stop paying.",
-    "verdict.sell.bodySingle": "A sale at the estimate below would leave you {high} more than the refund you could expect if you stop paying.",
+    "verdict.sell.body": "After selling costs, a sale in the range below would leave you {low} to {high} more than the refund you could expect if you stop paying.",
+    "verdict.sell.bodySingle": "After selling costs, a sale at the estimate below would leave you {high} more than the refund you could expect if you stop paying.",
     "verdict.maybe.title": "Selling can beat stopping payments — if the price is right",
     "verdict.maybe.body":
-      "Sold close to full value, you'd keep up to {high} more than the refund you could expect if you stop paying. At a deep discount it may not.",
-    "verdict.law.title": "On these numbers, a quick sale doesn't beat the refund you'd get if the developer cancels",
+      "After selling costs, a sale close to full value would leave you up to {high} more than the refund you could expect if you stop paying. At a deep discount it may not.",
+    "verdict.law.title": "On these numbers and after selling costs, a quick sale doesn't beat the refund you'd get if the developer cancels",
     "verdict.law.body":
       "Read your SPA and take legal advice before you stop paying: the result depends on the developer's choice and the official completion percentage. We can still tell you what your unit could fetch.",
     "verdict.none.title": "On these numbers, neither exit gets your money back",
     "verdict.none.body":
-      "At today's price your equity is wiped out, and if you stop paying the developer may keep everything you've paid. Compare keeping the unit to handover, and talk to us before you decide.",
+      "After selling costs, a quick sale would leave you nothing, and if you stop paying the developer may keep everything you've paid. Compare keeping the unit to handover, and talk to us before you decide.",
     "verdict.over80":
       "Above 80% complete the developer doesn't have to cancel. It may keep the contract, keep everything you've paid and claim the {amount} still owed, or ask DLD to sell the unit at public auction to recover what you owe, with the sale costs charged to you. The refund shown applies only if it chooses to cancel.",
     "verdict.over80Short": "Above 80% complete the developer doesn't have to cancel: see Option 2 before you stop paying.",
@@ -114,10 +114,10 @@ export default defineMessages({
     "opt3.range.note": "Our assumption: to buy fast, a buyer wants {low}–{high}% off today's price for the whole unit, and that comes out of your equity. Not a valuation.",
     "opt3.fee": "Our fee to you",
     "opt3.fee.buyer": "The buyer pays our 2% commission",
-    "opt3.fee.seller": "2% commission on the sale value plus VAT, on completion",
     "opt3.noc": "Developer NOC fee (estimate)",
     "opt3.noc.note": "Set by each developer and confirmed when the NOC is issued. In our deals it's part of the buyer's closing costs.",
-    "opt3.net": "You could receive",
+    "opt3.buyerPays": "A buyer could pay you",
+    "opt3.beforeCosts": "This is an estimate, before selling costs.",
     "opt3.takeover": "The buyer also takes over the {amount} still owed to the developer.",
     "opt3.noMarket": "We've assumed today's price equals your purchase price. Add today's price for a sharper estimate.",
     "opt3.underwater": "At today's price the drop wipes out what you've paid, so a buyer would pay little or nothing for the contract.",
@@ -183,8 +183,6 @@ export default defineMessages({
     "faq.q4": "What does it cost me to sell through {brand}?",
     "faq.a4.buyer":
       "Nothing. Listing is free and the buyer pays our 2% commission, only when the transfer completes. The developer's NOC fee and DLD's transfer fee are part of the buyer's closing costs.",
-    "faq.a4.seller":
-      "Our commission is 2% of the sale value plus VAT, charged only when the transfer completes. Listing costs nothing upfront. The developer's NOC fee and DLD's transfer fee are part of the buyer's closing costs.",
 
     "disclaimer.title": "Important",
     "disclaimer.body":
@@ -238,17 +236,17 @@ export default defineMessages({
     "out.option": "الخيار {n}",
 
     "verdict.sell.title": "البيع يبدو أفضل من التوقف عن السداد",
-    "verdict.sell.body": "البيع ضمن النطاق أدناه يُبقي لك ما بين {low} و{high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد.",
-    "verdict.sell.bodySingle": "البيع بالتقدير أدناه يُبقي لك {high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد.",
+    "verdict.sell.body": "البيع ضمن النطاق أدناه يُبقي لك، بعد احتساب تكاليف البيع، ما بين {low} و{high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد.",
+    "verdict.sell.bodySingle": "البيع بالتقدير أدناه يُبقي لك، بعد احتساب تكاليف البيع، {high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد.",
     "verdict.maybe.title": "قد يتفوق البيع على التوقف عن السداد — إن كان السعر مناسباً",
     "verdict.maybe.body":
-      "إن بعت بسعر قريب من القيمة الكاملة، يبقى لك ما يصل إلى {high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد. أما مع خصم كبير فقد لا يكون الأمر كذلك.",
-    "verdict.law.title": "وفق هذه الأرقام، لا يتفوق البيع السريع على ما يُرد إليك إن فسخ المطوّر العقد",
+      "إن بعت بسعر قريب من القيمة الكاملة، يبقى لك بعد احتساب تكاليف البيع ما يصل إلى {high} زيادةً على المبلغ الذي قد يُرد إليك إن توقفت عن السداد. أما مع خصم كبير فقد لا يكون الأمر كذلك.",
+    "verdict.law.title": "وفق هذه الأرقام وبعد احتساب تكاليف البيع، لا يتفوق البيع السريع على ما يُرد إليك إن فسخ المطوّر العقد",
     "verdict.law.body":
       "راجع اتفاقية البيع والشراء واستشر محامياً قبل أن تتوقف عن السداد، فالنتيجة تتوقف على قرار المطوّر ونسبة الإنجاز الرسمية. ويسعدنا مع ذلك أن نخبرك بالسعر الذي قد تحققه وحدتك.",
     "verdict.none.title": "وفق هذه الأرقام، لا يعيد إليك أيّ من الخيارين أموالك",
     "verdict.none.body":
-      "بسعر اليوم تتلاشى قيمة حصتك، وإن توقفت عن السداد فقد يحتفظ المطوّر بكل ما دفعته. قارن ذلك بمواصلة السداد حتى التسليم، وتحدّث معنا قبل أن تقرر.",
+      "بعد احتساب تكاليف البيع، لن يُبقي لك البيع السريع شيئاً، وإن توقفت عن السداد فقد يحتفظ المطوّر بكل ما دفعته. قارن ذلك بمواصلة السداد حتى التسليم، وتحدّث معنا قبل أن تقرر.",
     "verdict.over80":
       "إذا تجاوزت نسبة الإنجاز 80% فلا يُلزم المطوّر بفسخ العقد: يجوز له الإبقاء على العقد والاحتفاظ بكل ما دفعته ومطالبتك بالمبلغ المتبقي البالغ {amount}، أو أن يطلب من دائرة الأراضي والأملاك بيع الوحدة بالمزاد العلني لاستيفاء المستحق له على أن تتحمّل أنت تكاليف البيع. ولا ينطبق المبلغ المعروض للردّ إلا إذا اختار فسخ العقد.",
     "verdict.over80Short": "إذا تجاوزت نسبة الإنجاز 80% فلا يُلزم المطوّر بفسخ العقد: اطّلع على الخيار 2 قبل أن تتوقف عن السداد.",
@@ -298,10 +296,10 @@ export default defineMessages({
     "opt3.range.note": "افتراض منّا: لكي يشتري بسرعة، يطلب المشتري خصماً بنسبة {low}–{high}% من السعر الحالي للوحدة كاملةً، ويُقتطع ذلك من حصتك. وليس تقييماً.",
     "opt3.fee": "رسومنا عليك",
     "opt3.fee.buyer": "يدفع المشتري عمولتنا البالغة 2%",
-    "opt3.fee.seller": "عمولة 2% من قيمة البيع مع ضريبة القيمة المضافة، عند الإتمام",
     "opt3.noc": "رسوم شهادة عدم الممانعة من المطوّر (تقديرية)",
     "opt3.noc.note": "يحددها كل مطوّر وتُؤكَّد عند إصدار الشهادة. وهي في صفقاتنا ضمن تكاليف الإتمام التي يتحملها المشتري.",
-    "opt3.net": "ما قد تحصل عليه",
+    "opt3.buyerPays": "ما قد يدفعه لك المشتري",
+    "opt3.beforeCosts": "هذا تقدير قبل احتساب تكاليف البيع.",
     "opt3.takeover": "ويتولى المشتري أيضاً سداد المبلغ المتبقي للمطوّر البالغ {amount}.",
     "opt3.noMarket": "افترضنا أن السعر الحالي يساوي سعر شرائك. أضف السعر الحالي للحصول على تقدير أدق.",
     "opt3.underwater": "بسعر اليوم يمحو انخفاض السعر ما دفعته، لذا قد لا يدفع المشتري شيئاً يُذكر مقابل العقد.",
@@ -367,8 +365,6 @@ export default defineMessages({
     "faq.q4": "كم يكلفني البيع عبر {brand}؟",
     "faq.a4.buyer":
       "لا شيء. الإعلان مجاني، ويدفع المشتري عمولتنا البالغة 2% عند إتمام نقل الملكية فقط. أما رسوم شهادة عدم الممانعة لدى المطوّر ورسوم النقل لدى دائرة الأراضي والأملاك فهي ضمن تكاليف الإتمام التي يتحملها المشتري.",
-    "faq.a4.seller":
-      "عمولتنا 2% من قيمة البيع مع ضريبة القيمة المضافة، ولا نتقاضاها إلا عند إتمام نقل الملكية. ولا رسوم مقدّمة على الإعلان. أما رسوم شهادة عدم الممانعة لدى المطوّر ورسوم النقل لدى دائرة الأراضي والأملاك فهي ضمن تكاليف الإتمام التي يتحملها المشتري.",
 
     "disclaimer.title": "تنبيه مهم",
     "disclaimer.body":
@@ -422,17 +418,17 @@ export default defineMessages({
     "out.option": "方案 {n}",
 
     "verdict.sell.title": "转让看起来优于停止付款",
-    "verdict.sell.body": "按下方区间转让，您到手的金额将比停止付款可预期的退款多出 {low} 至 {high}。",
-    "verdict.sell.bodySingle": "按下方估算转让，您到手的金额将比停止付款可预期的退款多出 {high}。",
+    "verdict.sell.body": "按下方区间转让，扣除出售费用后，您到手的金额将比停止付款可预期的退款多出 {low} 至 {high}。",
+    "verdict.sell.bodySingle": "按下方估算转让，扣除出售费用后，您到手的金额将比停止付款可预期的退款多出 {high}。",
     "verdict.maybe.title": "价格合适时，转让可能优于停止付款",
     "verdict.maybe.body":
-      "若以接近全值的价格转让，您最多可比停止付款可预期的退款多留 {high}；若折让过深，则未必如此。",
-    "verdict.law.title": "按这些数字，快速转让并不优于开发商解除合同时您可获得的退款",
+      "若以接近全值的价格转让，扣除出售费用后，您最多可比停止付款可预期的退款多留 {high}；若折让过深，则未必如此。",
+    "verdict.law.title": "按这些数字，扣除出售费用后，快速转让并不优于开发商解除合同时您可获得的退款",
     "verdict.law.body":
       "停止付款前，请先查阅买卖协议（SPA）并咨询法律意见：结果取决于开发商的选择和官方完工率。我们仍可以告诉您该单元可能卖到的价格。",
     "verdict.none.title": "按这些数字，两种退出方式都无法收回您的资金",
     "verdict.none.body":
-      "按当前市价，您的权益已归零；若停止付款，开发商可能留存您已付的全部款项。请与继续持有至交房的方案比较，并在做决定前与我们联系。",
+      "扣除出售费用后，快速转让不会给您留下任何款项；若停止付款，开发商可能留存您已付的全部款项。请与继续持有至交房的方案比较，并在做决定前与我们联系。",
     "verdict.over80":
       "完工率超过 80% 时，开发商无需解除合同。它可以保留合同、留存您已付的全部款项并追讨尚欠的 {amount}，或请迪拜土地局（DLD）公开拍卖该单元以收回欠款，拍卖费用由您承担。所示退款仅在开发商选择解除合同时适用。",
     "verdict.over80Short": "完工率超过 80% 时，开发商无需解除合同：停止付款前请先查看方案 2。",
@@ -482,10 +478,10 @@ export default defineMessages({
     "opt3.range.note": "我们的假设：买家要想快速成交，通常会要求整套单元较当前市价折让 {low}–{high}%，而这部分折让从您的权益中扣除。此为假设，并非估值。",
     "opt3.fee": "我们向您收取的费用",
     "opt3.fee.buyer": "我们 2% 的服务费由买家支付",
-    "opt3.fee.seller": "交易总价的 2% 服务费，另加增值税，过户完成时支付",
     "opt3.noc": "开发商无异议函（NOC）费用（估算）",
     "opt3.noc.note": "由各开发商自行设定，出具 NOC 时确认。在我们的交易中，该费用计入买家的成交费用。",
-    "opt3.net": "您可能收到",
+    "opt3.buyerPays": "买家可能付给您",
+    "opt3.beforeCosts": "此为估算金额，未扣除出售费用。",
     "opt3.takeover": "买家还将接手尚欠开发商的 {amount}。",
     "opt3.noMarket": "我们已假设当前市价与您的原始合同价相同。填写当前市价可获得更准确的估算。",
     "opt3.underwater": "按当前市价，跌幅已抵销您的全部已付款项，因此买家对该合同几乎不会出价。",
@@ -551,7 +547,6 @@ export default defineMessages({
     "faq.q4": "通过 {brand} 出售需要支付什么费用？",
     "faq.a4.buyer":
       "无需任何费用。发布房源免费，我们 2% 的服务费由买家支付，且仅在过户完成时收取。开发商的 NOC 费用和迪拜土地局（DLD）的过户费属于买家的成交费用。",
-    "faq.a4.seller": "我们的服务费为交易总价的 2%，另加增值税，仅在过户完成时收取。挂牌无需预付费用。开发商的 NOC 费用和迪拜土地局（DLD）的过户费属于买家的成交费用。",
 
     "disclaimer.title": "重要提示",
     "disclaimer.body":

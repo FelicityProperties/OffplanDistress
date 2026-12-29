@@ -72,7 +72,7 @@ export async function GET() {
     "**Fees**",
     "",
     BUYER_PAYS_FEE
-      ? `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, paid by the buyer${SELLER_PAYS_FEE ? ", and the same by the seller," : ""} when the transfer completes. Nothing upfront, and no fee if the transfer doesn't complete.`
+      ? `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, ${SELLER_PAYS_FEE ? "charged" : "paid by the buyer"} when the transfer completes. Nothing upfront, and no fee if the transfer doesn't complete.`
       : `- Our fee: ${commission} of the sale value plus ${vat} VAT on the fee, paid by the seller when the transfer completes. Buyers pay us nothing.`,
     `- DLD transfer fee: ${dld} of the sale value, plus DLD registration and trustee office fees.`,
     "- Developer NOC fee: set by each developer.",
@@ -93,7 +93,7 @@ export async function GET() {
     "## For sellers",
     "",
     SELLER_PAYS_FEE
-      ? `- [List your unit](${url("/sell")}): owners who need to exit an off-plan unit list it with no upfront fee; our fee of ${commission} plus VAT is due when the transfer completes.`
+      ? `- [List your unit](${url("/sell")}): owners who need to exit an off-plan unit list it with no upfront fee.`
       : `- [List your unit for free](${url("/sell")}): owners who need to exit an off-plan unit list it at no cost; the buyer pays our fee.`,
     "",
   ].join("\n");

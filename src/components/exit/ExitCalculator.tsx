@@ -580,7 +580,7 @@ export function ExitCalculator() {
                   {neutral ? <Scale className="h-4.5 w-4.5" aria-hidden /> : <Handshake className="h-4.5 w-4.5" aria-hidden />}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-semibold leading-snug">{t(`verdict.${a.verdict}.title`)}</p>
+                  <p className="text-balance font-semibold leading-snug">{t(`verdict.${a.verdict}.title`)}</p>
                   <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                     {a.verdict === "sell"
                       ? Math.round(a.edgeLow) === Math.round(a.edgeHigh)
@@ -695,23 +695,24 @@ export function ExitCalculator() {
                   value={<AedRange low={a.saleLow} high={a.saleHigh} locale={locale} />}
                   note={tx("opt3.range.note", quickSalePct)}
                 />
-                <Row
-                  dark
-                  label={t("opt3.fee")}
-                  value={SELLER_PAYS_FEE ? <AedRange low={a.feeLow} high={a.feeHigh} locale={locale} /> : money(0)}
-                  note={SELLER_PAYS_FEE ? tx("opt3.fee.seller") : tx("opt3.fee.buyer")}
-                />
+                {!SELLER_PAYS_FEE && <Row dark label={t("opt3.fee")} value={money(0)} note={tx("opt3.fee.buyer")} />}
                 <Row dark label={t("opt3.noc")} value={money(a.noc, { approx: true })} note={t("opt3.noc.note")} />
                 <Row
                   dark
                   strong
-                  label={t("opt3.net")}
+                  label={t("opt3.buyerPays")}
                   value={
                     <span className="text-gradient-gold">
-                      <AedRange low={a.netLow} high={a.netHigh} locale={locale} />
+                      <AedRange low={a.saleLow} high={a.saleHigh} locale={locale} />
                     </span>
                   }
-                  note={a.remaining > 0 ? rich(t("opt3.takeover"), { amount: money(a.remaining) }) : undefined}
+                  note={
+                    <>
+                      {t("opt3.beforeCosts")}
+                      {locale === "zh" ? "" : " "}
+                      {a.remaining > 0 && rich(t("opt3.takeover"), { amount: money(a.remaining) })}
+                    </>
+                  }
                 />
               </dl>
               {(!a.hasMarket || a.position === 0 || a.belowNocThreshold) && (

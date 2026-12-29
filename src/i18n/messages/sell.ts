@@ -10,7 +10,7 @@ export default defineMessages({
 
     "page.title": "Sell my unit",
     "page.subtitle":
-      "Five quick steps. No upfront fees: our 2% commission plus VAT is due only when the transfer completes.",
+      "Five quick steps. No upfront fees.",
 
     "pitch.title": "Create a free seller account to start",
     "pitch.body": "You'll track verification, offers and the transfer from your dashboard. It takes under a minute.",
@@ -21,7 +21,7 @@ export default defineMessages({
     "pitch.paperwork.title": "Paperwork handled",
     "pitch.paperwork.body": "Developer NOC, assignment and DLD transfer.",
     "pitch.noFee.title": "No upfront fees",
-    "pitch.noFee.body": "Our commission is 2% plus VAT, due only when the transfer completes.",
+    "pitch.noFee.body": "No listing fee and no retainer.",
     "pitch.signup": "Create seller account",
     "pitch.login": "I already have an account",
 
@@ -171,8 +171,8 @@ export default defineMessages({
     "numbers.paid": "Paid to developer",
     "numbers.takesOver": "Buyer takes over",
     "numbers.saleValue": "Sale value",
-    "numbers.youReceive": "You receive",
-    "numbers.feeNote": "After our 2% commission and the VAT on it, due only when the transfer completes.",
+    "numbers.buyerPaysYou": "Buyer pays you",
+    "numbers.beforeCosts": "Paid on transfer day. The amount is before selling costs.",
     nocWarning:
       "Most developers require 30–50% of the price to be paid before they issue a resale NOC; the rule depends on your developer. We'll check its policy and tell you your options.",
 
@@ -230,13 +230,13 @@ export default defineMessages({
     "estimate.result.title": "Your estimate",
     "estimate.result.empty": "Enter your SPA price and what you have paid to see your estimate.",
     "estimate.result.takeover": "A buyer takes over {amount} of remaining instalments",
-    "estimate.result.receive": "You would likely receive",
+    "estimate.result.buyerPays": "A buyer would likely pay you",
     "estimate.result.basis.spa":
       "An estimate, not an offer or a valuation. It assumes a quick sale at {low}–{high}% below your SPA price, as in our exit calculator.",
     "estimate.result.basis.market":
       "An estimate, not an offer or a valuation. It assumes a quick sale at {low}–{high}% below today's price for a similar unit, as in our exit calculator.",
     "estimate.result.fee.buyer": "Free for you: the buyer pays our 2% commission when the transfer completes.",
-    "estimate.result.fee.seller": "After our 2% commission and the VAT on it.",
+    "estimate.result.fee.seller": "The amount is before selling costs.",
     "estimate.result.underwater":
       "At a quick-sale discount the buyer's price may not cover what you have paid. Talk to us: there may be other options.",
     "estimate.result.noc": "You have paid {pct}. Most developers want 30–50% paid before they issue a resale NOC; we'll check your developer's rule.",
@@ -268,7 +268,7 @@ export default defineMessages({
       "Enter your SPA price and what you have paid, and see an estimate on the same assumptions as our exit calculator. A licensed broker then calls or WhatsApps you.",
     "estimate.home.point.account": "No account needed",
     "estimate.home.point.fee": "Free for sellers: the buyer pays our fee",
-    "estimate.home.point.feeSeller": "No upfront fees: 2% commission plus VAT, only when the transfer completes",
+    "estimate.home.point.feeSeller": "No upfront fees",
     "estimate.home.point.licensed": "RERA-licensed broker, ORN {orn}",
 
     // Words inside the admins' "lead.seller" notification, in each admin's language.
@@ -290,7 +290,7 @@ export default defineMessages({
 
     "page.title": "بِع وحدتك",
     "page.subtitle":
-      "خمس خطوات سريعة. لا رسوم مقدّمة: لا تُستحق عمولتنا البالغة 2% مع ضريبة القيمة المضافة إلا عند إتمام نقل الملكية.",
+      "خمس خطوات سريعة. لا رسوم مقدّمة.",
 
     "pitch.title": "أنشئ حساب بائع مجاناً للبدء",
     "pitch.body": "ستتابع التحقق والعروض ونقل الملكية من لوحة التحكم. لن يستغرق إنشاء الحساب أكثر من دقيقة.",
@@ -301,7 +301,7 @@ export default defineMessages({
     "pitch.paperwork.title": "نتولى الإجراءات عنك",
     "pitch.paperwork.body": "شهادة عدم الممانعة من المطوّر، والتنازل، ونقل الملكية لدى دائرة الأراضي والأملاك.",
     "pitch.noFee.title": "لا رسوم مقدّمة",
-    "pitch.noFee.body": "عمولتنا 2% مع ضريبة القيمة المضافة، ولا تُستحق إلا عند إتمام نقل الملكية.",
+    "pitch.noFee.body": "لا رسوم إعلان ولا أتعاب مقدّمة.",
     "pitch.signup": "أنشئ حساب بائع",
     "pitch.login": "لديّ حساب بالفعل",
 
@@ -445,8 +445,8 @@ export default defineMessages({
     "numbers.paid": "المدفوع للمطوّر",
     "numbers.takesOver": "يتولى المشتري سداده",
     "numbers.saleValue": "قيمة البيع",
-    "numbers.youReceive": "صافي ما تحصل عليه",
-    "numbers.feeNote": "بعد خصم عمولتنا البالغة 2% والضريبة المستحقة عليها، ولا تُستحق إلا عند إتمام نقل الملكية.",
+    "numbers.buyerPaysYou": "يدفع لك المشتري",
+    "numbers.beforeCosts": "يُدفع يوم نقل الملكية. والمبلغ قبل احتساب تكاليف البيع.",
     nocWarning:
       "يشترط معظم المطوّرين سداد ما بين 30% و50% من السعر قبل إصدار شهادة عدم الممانعة لإعادة البيع، وتختلف القاعدة من مطوّر إلى آخر. سنتحقق من سياسة مطوّرك ونوضح لك الخيارات المتاحة.",
 
@@ -504,13 +504,13 @@ export default defineMessages({
     "estimate.result.title": "التقدير الخاص بك",
     "estimate.result.empty": "أدخل السعر الوارد في الاتفاقية والمبلغ الذي دفعته ليظهر لك التقدير.",
     "estimate.result.takeover": "يتولى المشتري سداد الأقساط المتبقية البالغة {amount}",
-    "estimate.result.receive": "المبلغ الذي يُرجَّح أن تحصل عليه",
+    "estimate.result.buyerPays": "المبلغ الذي يُرجَّح أن يدفعه لك المشتري",
     "estimate.result.basis.spa":
       "هذا تقدير، وليس عرض شراء ولا تقييماً عقارياً. ويفترض بيعاً سريعاً بخصم {low}–{high}% من السعر الوارد في اتفاقيتك، كما في حاسبة الخروج لدينا.",
     "estimate.result.basis.market":
       "هذا تقدير، وليس عرض شراء ولا تقييماً عقارياً. ويفترض بيعاً سريعاً بخصم {low}–{high}% من السعر الحالي لوحدة مماثلة، كما في حاسبة الخروج لدينا.",
     "estimate.result.fee.buyer": "مجاناً لك: يدفع المشتري عمولتنا البالغة 2% عند إتمام نقل الملكية.",
-    "estimate.result.fee.seller": "بعد خصم عمولتنا البالغة 2% والضريبة المستحقة عليها.",
+    "estimate.result.fee.seller": "المبلغ قبل احتساب تكاليف البيع.",
     "estimate.result.underwater":
       "مع خصم البيع السريع، قد لا يغطي ما يدفعه المشتري المبلغ الذي سدّدته. تحدّث إلينا، فقد تتوفر خيارات أخرى.",
     "estimate.result.noc":
@@ -542,7 +542,7 @@ export default defineMessages({
       "أدخل السعر الوارد في الاتفاقية والمبلغ الذي دفعته، واطّلع على تقدير يقوم على افتراضات حاسبة الخروج نفسها، ثم يتواصل معك وسيط مرخّص هاتفياً أو عبر واتساب.",
     "estimate.home.point.account": "دون الحاجة إلى حساب",
     "estimate.home.point.fee": "مجاناً للبائعين: يدفع المشتري رسومنا",
-    "estimate.home.point.feeSeller": "لا رسوم مقدّمة: عمولة 2% مع ضريبة القيمة المضافة، فقط عند إتمام نقل الملكية",
+    "estimate.home.point.feeSeller": "لا رسوم مقدّمة",
     "estimate.home.point.licensed": "وسيط مرخّص من مؤسسة التنظيم العقاري، رقم المكتب {orn}",
 
     "estimate.notify.urgent": "عاجل · ",
@@ -561,7 +561,7 @@ export default defineMessages({
     "meta.description": "几分钟内即可挂牌出售您的迪拜期房。我们核实房源、向买家推广，并代办开发商无异议函（NOC）与迪拜土地局（DLD）过户。无预付费用。",
 
     "page.title": "出售我的期房",
-    "page.subtitle": "五个简单步骤。无预付费用：我们 2% 的服务费（另加增值税）仅在过户完成时收取。",
+    "page.subtitle": "五个简单步骤。无预付费用。",
 
     "pitch.title": "免费创建卖家账户，即可开始",
     "pitch.body": "核实进度、报价和过户进展都可在“我的账户”中跟踪。注册只需不到一分钟。",
@@ -572,7 +572,7 @@ export default defineMessages({
     "pitch.paperwork.title": "手续全程代办",
     "pitch.paperwork.body": "开发商无异议函（NOC）、合同转让及迪拜土地局（DLD）过户。",
     "pitch.noFee.title": "无预付费用",
-    "pitch.noFee.body": "我们的服务费为 2%，另加增值税，仅在过户完成时收取。",
+    "pitch.noFee.body": "无挂牌费，无预付佣金。",
     "pitch.signup": "创建卖家账户",
     "pitch.login": "我已有账户",
 
@@ -719,8 +719,8 @@ export default defineMessages({
     "numbers.paid": "已付开发商",
     "numbers.takesOver": "买家承接",
     "numbers.saleValue": "交易总价",
-    "numbers.youReceive": "您实收",
-    "numbers.feeNote": "已扣除我们 2% 的服务费及其增值税，仅在过户完成时收取。",
+    "numbers.buyerPaysYou": "买家付给您",
+    "numbers.beforeCosts": "过户当日支付。此为扣除出售费用前的金额。",
     nocWarning:
       "多数开发商要求已支付房价的 30%–50% 后才签发转售无异议函（NOC），具体规定视开发商而定。我们会核查其政策并告知您可行的选择。",
 
@@ -777,13 +777,13 @@ export default defineMessages({
     "estimate.result.title": "您的估算结果",
     "estimate.result.empty": "输入原始合同价和已付金额，即可查看估算结果。",
     "estimate.result.takeover": "买家承接 {amount} 的剩余分期款",
-    "estimate.result.receive": "您预计可收到",
+    "estimate.result.buyerPays": "买家预计会付给您",
     "estimate.result.basis.spa":
       "此为估算，并非报价或估值。它假设以低于您原始合同价 {low}–{high}% 的价格快速出售，与我们的退出测算器一致。",
     "estimate.result.basis.market":
       "此为估算，并非报价或估值。它假设以低于同类单元当前价格 {low}–{high}% 的价格快速出售，与我们的退出测算器一致。",
     "estimate.result.fee.buyer": "您无需付费：过户完成时由买家支付我们 2% 的服务费。",
-    "estimate.result.fee.seller": "已扣除我们 2% 的服务费及其增值税。",
+    "estimate.result.fee.seller": "所示金额未扣除出售费用。",
     "estimate.result.underwater":
       "按快速出售的折扣计算，买家支付的价格可能不足以覆盖您已付的金额。请与我们联系，或许还有其他选择。",
     "estimate.result.noc": "您已支付 {pct}。多数开发商要求已付 30%–50% 后才签发转售无异议函（NOC）；我们会核查您开发商的规定。",
@@ -814,7 +814,7 @@ export default defineMessages({
       "输入您的原始合同价和已付金额，即可按与退出测算器相同的假设查看估算结果。随后持牌经纪人会通过电话或 WhatsApp 与您联系。",
     "estimate.home.point.account": "无需注册账户",
     "estimate.home.point.fee": "卖家免费：服务费由买家支付",
-    "estimate.home.point.feeSeller": "无预付费用：2% 服务费另加增值税，仅在过户完成时收取",
+    "estimate.home.point.feeSeller": "无预付费用",
     "estimate.home.point.licensed": "迪拜房地产监管局（RERA）持牌经纪公司，经纪公司注册号（ORN）{orn}",
 
     "estimate.notify.urgent": "紧急 · ",

@@ -109,7 +109,7 @@ export default defineMessages({
       "We do. Our transactions team requests the developer NOC, prepares the assignment, books the DLD trustee appointment and updates the Oqood into your name.",
     "faq.cost.q": "What does it cost?",
     "faq.cost.a":
-      "The buyer and the seller each pay us a flat 2% commission on the sale value plus VAT, only when the transfer completes. Nothing is charged upfront, for buyers or for sellers. DLD and developer fees are charged by those authorities and shown as estimates on every deal.",
+      "We charge a flat 2% commission on the sale value plus VAT, only when the transfer completes. Nothing is charged upfront, for buyers or for sellers. DLD and developer fees are charged by those authorities and shown as estimates on every deal.",
     "faq.protection.q": "How is my money protected?",
     "faq.protection.a":
       "Nothing is paid to the seller until the developer has issued the NOC. Payment is made by manager's cheque at the DLD trustee office at the moment ownership moves to you, and your future instalments continue into the project's RERA escrow account.",
@@ -226,7 +226,7 @@ export default defineMessages({
       "نحن. يطلب فريق المعاملات لدينا شهادة عدم الممانعة من المطوّر، ويُعدّ اتفاقية التنازل، ويحجز الموعد لدى مكتب أمين التسجيل التابع لدائرة الأراضي والأملاك، ويحدّث شهادة أوقود باسمك.",
     "faq.cost.q": "ما التكلفة؟",
     "faq.cost.a":
-      "يدفع كلٌّ من المشتري والبائع عمولة ثابتة بنسبة 2% من قيمة البيع مع ضريبة القيمة المضافة، فقط عند إتمام نقل الملكية. ولا نتقاضى أي مبلغ مقدّماً من المشتري أو البائع. أما رسوم دائرة الأراضي والأملاك والمطوّر فتفرضها تلك الجهات، وتظهر كتقديرات في كل صفقة.",
+      "نتقاضى عمولة ثابتة بنسبة 2% من قيمة البيع مع ضريبة القيمة المضافة، فقط عند إتمام نقل الملكية. ولا نتقاضى أي مبلغ مقدّماً من المشتري أو البائع. أما رسوم دائرة الأراضي والأملاك والمطوّر فتفرضها تلك الجهات، وتظهر كتقديرات في كل صفقة.",
     "faq.protection.q": "كيف تُحمى أموالي؟",
     "faq.protection.a":
       "لا يُدفع أي مبلغ للبائع قبل أن يُصدر المطوّر شهادة عدم الممانعة. ويتم الدفع بشيك مدير (شيك مصرفي) في مكتب أمين التسجيل لدى دائرة الأراضي والأملاك لحظة انتقال الملكية إليك، وتُودَع أقساطك المستقبلية في حساب الضمان الخاص بالمشروع والمعتمد لدى ريرا.",
@@ -340,7 +340,7 @@ export default defineMessages({
     "faq.transfer.a":
       "由我们办理。我们的交易团队向开发商申请无异议函（NOC）、准备转让文件、预约 DLD 产权登记受托机构，并将 Oqood 期房登记更新至您的名下。",
     "faq.cost.q": "费用是多少？",
-    "faq.cost.a": "买家和卖家各自向我们支付交易总价 2% 的固定服务费，另加增值税，仅在过户完成时收取。买卖双方均无需预付任何费用。DLD 和开发商的费用由相关机构收取，每套房源均显示其估算金额。",
+    "faq.cost.a": "我们收取交易总价 2% 的固定服务费，另加增值税，仅在过户完成时收取。买卖双方均无需预付任何费用。DLD 和开发商的费用由相关机构收取，每套房源均显示其估算金额。",
     "faq.protection.q": "我的资金如何得到保障？",
     "faq.protection.a":
       "在开发商出具无异议函（NOC）之前，不会向卖家支付任何款项。付款以银行本票（Manager's Cheque）在 DLD 产权登记受托机构完成，与所有权转移至您名下同时进行；您日后的分期款继续存入该项目的 RERA 监管账户。",
