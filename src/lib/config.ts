@@ -67,6 +67,7 @@ export const SISTER_SITES = [
   { key: "creekharbour", href: "https://www.dxbdubaicreekharbour.ae", name: "DXB Dubai Creek Harbour", localized: true },
   { key: "forrent", href: "https://www.forrentindubai.com", name: "For Rent in Dubai", localized: true },
   { key: "homevaluation", href: "https://www.dubaihomevaluation.com", name: "Dubai Home Valuation", localized: true },
+  { key: "handovercheck", href: "https://dubai-handover-check.vercel.app", name: "Dubai Handover Check", localized: false },
   { key: "dubaiforasia", href: "https://www.dubaiforasia.com", name: "Dubai for Asia", localized: false },
   { key: "cockpit", href: "https://felicitycockpit.com", name: "Felicity Cockpit", localized: false },
   { key: "felicitypro", href: "https://www.felicitypro.com", name: "Felicity Properties", localized: false },
