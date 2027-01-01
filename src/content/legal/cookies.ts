@@ -55,7 +55,7 @@ export const cookiePolicy: LegalContent = {
           "od-install: remembers that you installed the site on your home screen, or turned the offer down and when, so that we do not keep asking.",
           "od_sell_draft_v1: if you are logged in and start listing a Unit, what you have typed so far, but not your documents, photographs or phone number. It is removed when you submit the Listing, when you log out or after 30 days.",
           "od-offline: a copy of the page that says you are offline, kept by a small script (a service worker) so that the site can tell you when there is no connection. It keeps no other page and nothing you type.",
-          "od_no_track and od_sid_forgot: used only on our own team’s browsers, to keep their visits out of our statistics.",
+          "od_no_track: used only on our own team’s browsers, to keep their visits out of our statistics.",
         ],
       },
       {
@@ -140,7 +140,7 @@ export const cookiePolicy: LegalContent = {
           `${iso("od-install")}: يتذكّر أنك أضفت الموقع إلى شاشتك الرئيسية، أو أنك رفضت ذلك ومتى، كي لا نكرّر السؤال.`,
           `${iso("od_sell_draft_v1")}: إذا كنت مسجّلاً الدخول وبدأت إدراج وحدة، ما كتبته حتى الآن، دون مستنداتك أو صورك أو رقم هاتفك. ويُحذف عند إرسال الإعلان، أو عند تسجيل الخروج، أو بعد 30 يوماً.`,
           `${iso("od-offline")}: نسخة من الصفحة التي تخبرك بأنك غير متصل بالإنترنت، يحتفظ بها برنامج صغير (${iso("service worker")}) ليتمكن الموقع من إخبارك بانقطاع الاتصال. ولا يحتفظ بأي صفحة أخرى ولا بأي شيء تكتبه.`,
-          `${iso("od_no_track")} و${iso("od_sid_forgot")}: يُستخدمان فقط في متصفحات فريقنا، لإبقاء زيارات الفريق خارج إحصاءاتنا.`,
+          `${iso("od_no_track")}: يُستخدم فقط في متصفحات فريقنا، لإبقاء زيارات الفريق خارج إحصاءاتنا.`,
         ],
       },
       {
@@ -225,7 +225,7 @@ export const cookiePolicy: LegalContent = {
           "od-install：记住您已将本网站安装到主屏幕，或您已拒绝该提示及拒绝的时间，以免我们反复询问。",
           "od_sell_draft_v1：如果您已登录并开始挂牌单元，此项保存您目前已输入的内容，但不包括您的文件、照片或电话号码。在您提交房源、退出登录或满 30 天后，该内容会被删除。",
           "od-offline：一份提示您处于离线状态的页面副本，由一个小型脚本（service worker）保存，以便网站在没有网络连接时告知您。它不保存任何其他页面，也不保存您输入的任何内容。",
-          "od_no_track 和 od_sid_forgot：仅用于我们团队自己的浏览器，将团队的访问排除在我们的统计之外。",
+          "od_no_track：仅用于我们团队自己的浏览器，将团队的访问排除在我们的统计之外。",
         ],
       },
       {
