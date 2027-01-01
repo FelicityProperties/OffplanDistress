@@ -149,6 +149,7 @@ export const termsOfUse: LegalContent = {
         paragraphs: [
           "The Platform, its design, software, text, logos and compilation of Listings belong to us or our licensors. We grant you a limited, personal, revocable and non-transferable licence to use it for its intended purpose; you may not copy or reproduce it except as the law allows.",
           "You keep ownership of what you upload and grant us a non-exclusive, royalty-free licence to store, copy, adapt and display it to operate the Platform, market your Listing and complete your transaction, and to share it as our Privacy Policy describes. Some photographs on the Platform, including those on sample listings, are supplied by third parties under their own licences.",
+          "If something on the Platform uses your work without permission, our Copyright and reports page explains how to tell us.",
         ],
       },
       {
@@ -376,6 +377,7 @@ export const termsOfUse: LegalContent = {
         paragraphs: [
           "المنصة وتصميمها وبرمجياتها ونصوصها وشعاراتها وتجميع الإعلانات فيها مملوكة لنا أو للجهات المرخِّصة لنا. ونمنحك ترخيصاً محدوداً وشخصياً وقابلاً للإلغاء وغير قابل للتحويل لاستخدامها للغرض المخصصة له، ولا يجوز لك نسخها أو إعادة إنتاجها إلا في الحدود التي يجيزها القانون.",
           "تحتفظ بملكية ما ترفعه، وتمنحنا ترخيصاً غير حصري ودون مقابل لتخزينه ونسخه وتكييفه وعرضه لتشغيل المنصة وتسويق إعلانك وإتمام معاملتك، ولمشاركته وفق سياسة الخصوصية. وبعض الصور المعروضة على المنصة، ومنها صور الإعلانات التوضيحية، مقدَّمة من أطراف أخرى بموجب تراخيصها الخاصة.",
+          "وإذا كان على المنصة ما يستخدم عملك دون إذن، فإن صفحة حقوق النشر والبلاغات توضّح كيف تخبرنا بذلك.",
         ],
       },
       {
@@ -603,6 +605,7 @@ export const termsOfUse: LegalContent = {
         paragraphs: [
           "本平台及其设计、软件、文本、标识和房源汇编归我们或我们的许可方所有。我们授予您有限的、个人的、可撤销且不可转让的许可，供您按预期用途使用本平台；除法律允许的情形外，您不得复制本平台。",
           "您保留对所上传内容的所有权，并授予我们非排他性、免版税的许可，允许我们为运营本平台、推广您的房源和完成您的交易而存储、复制、改编和展示该内容，并按我们《隐私政策》所述予以共享。本平台上的部分照片（包括示例房源的照片）由第三方根据其自身的许可提供。",
+          "如果本平台上的内容未经许可使用了您的作品，我们的“版权与举报”页面说明了如何告知我们。",
         ],
       },
       {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "@/components/LocaleLink";
-import { ArrowUp, CalendarDays, Cookie, FileText, Languages, ListOrdered, Mail, Scale, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowUp, CalendarDays, Cookie, Copyright, FileText, Languages, ListOrdered, Mail, Scale, ShieldCheck, Sparkles } from "lucide-react";
 import { LegalToc } from "@/components/LegalToc";
 import { Button } from "@/components/ui/button";
 import { richText } from "@/content/legal/rich-text";
@@ -10,16 +10,18 @@ import { getLocale, getT } from "@/i18n/server";
 import { BRAND } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-type DocKey = "terms" | "privacy" | "cookies";
+type DocKey = "terms" | "privacy" | "cookies" | "copyright";
 
 const DOCS = [
   { key: "terms", href: "/terms", icon: FileText },
   { key: "privacy", href: "/privacy", icon: ShieldCheck },
   { key: "cookies", href: "/cookies", icon: Cookie },
+  { key: "copyright", href: "/copyright", icon: Copyright },
 ] as const;
 
-// Emails become mailto links and cookie names render as code, so the plain-string documents stay readable.
-const INLINE = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|\bod_[a-z]+\b)/g;
+// Emails become mailto links and cookie and storage names (od_session, od-install) render as code, so the plain-string
+// documents stay readable.
+const INLINE = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|\bod[_-][a-z0-9_-]*[a-z0-9])/g;
 
 function inline(text: string): ReactNode[] {
   return text.split(INLINE).map((part, i) => {
@@ -81,7 +83,7 @@ function TocLinks({ sections, className }: { sections: LegalDoc["sections"]; cla
   );
 }
 
-/** Terms / Privacy / Cookies page: hero, summary, sticky table of contents and numbered sections. */
+/** Terms / Privacy / Cookies / Copyright page: hero, summary, sticky table of contents and numbered sections. */
 export async function LegalDocument({ doc, current }: { doc: LegalContent; current?: DocKey }) {
   const [locale, t] = await Promise.all([getLocale(), getT("legal")]);
   // Every locale in LOCALES has its own version; should one be missing at runtime, the English document is shown.

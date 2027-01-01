@@ -12,7 +12,8 @@ const LABEL = { en: "Email us", ar: "راسلنا عبر البريد الإلك
 
 /**
  * Floating email shortcut, mirroring the WhatsApp button on the opposite side:
- * WhatsApp sits bottom-right, this sits bottom-left at the same size and height.
+ * WhatsApp sits in the bottom end corner, this in the bottom start corner (in Arabic they swap sides), at the same
+ * size and height.
  * Same visibility rules as WhatsApp (hidden in admin, desktop-only where WhatsApp is,
  * and on phones it fades out rather than covering page controls).
  */
@@ -38,7 +39,7 @@ export function EmailButton() {
         "fixed z-40 grid place-items-center rounded-full bg-ink text-gold shadow-lift ring-4 ring-background/70 transition-[bottom,opacity,translate,scale,visibility] duration-200 hover:scale-105 active:scale-95 focus-visible:outline-none focus-visible:ring-ring motion-reduce:transition-none print:hidden",
         place === "desktop" ? "max-lg:hidden" : !clear && FAB_AWAY,
       )}
-      style={{ left: FAB.edge, bottom: `calc(${FAB.base} + ${FAB.edge})`, width: FAB.size, height: FAB.size }}
+      style={{ insetInlineStart: FAB.edge, bottom: `calc(${FAB.base} + ${FAB.edge})`, width: FAB.size, height: FAB.size }}
     >
       <Mail className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
     </a>
