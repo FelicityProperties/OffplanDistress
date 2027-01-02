@@ -1,6 +1,6 @@
 import { defineMessages } from "../define";
 
-// Terms of Use, Privacy Policy and Cookie Policy pages (the documents themselves live in src/content/legal),
+// Terms of Use, Privacy Policy, Cookie Policy and Copyright pages (the documents themselves live in src/content/legal),
 // plus small consent lines that link to them.
 export default defineMessages({
   en: {
@@ -13,12 +13,16 @@ export default defineMessages({
     "meta.cookies.title": "Cookie Policy",
     "meta.cookies.description":
       "The only three cookies we use, all strictly necessary, and how to delete or block them. No analytics, advertising or third-party cookies.",
+    "meta.copyright.title": "Copyright and reports",
+    "meta.copyright.description":
+      "What belongs to whom on our platform, and how to report a page that is wrong or uses your work or photo without permission.",
 
     eyebrow: "Legal",
     "nav.label": "Legal documents",
     "nav.terms": "Terms of Use",
     "nav.privacy": "Privacy Policy",
     "nav.cookies": "Cookie Policy",
+    "nav.copyright": "Copyright and reports",
     lastUpdated: "Last updated {date}",
     sectionsCount: "{n} sections",
     summary: "In short",
@@ -43,12 +47,16 @@ export default defineMessages({
     "meta.cookies.title": "سياسة ملفات تعريف الارتباط",
     "meta.cookies.description":
       "ملفات تعريف الارتباط الثلاثة الوحيدة التي نستخدمها، وكلها ضرورية تماماً، وكيفية حذفها أو حظرها. لا ملفات للتحليلات أو الإعلانات أو لأطراف أخرى.",
+    "meta.copyright.title": "حقوق النشر والبلاغات",
+    "meta.copyright.description":
+      "لمن تعود حقوق المحتوى على منصتنا، وكيف تبلّغ عن صفحة تتضمّن خطأً أو تستخدم عملك أو صورتك دون إذن.",
 
     eyebrow: "الشؤون القانونية",
     "nav.label": "المستندات القانونية",
     "nav.terms": "شروط الاستخدام",
     "nav.privacy": "سياسة الخصوصية",
     "nav.cookies": "سياسة ملفات تعريف الارتباط",
+    "nav.copyright": "حقوق النشر والبلاغات",
     lastUpdated: "آخر تحديث: {date}",
     sectionsCount: "عدد البنود: {n}",
     summary: "باختصار",
@@ -73,12 +81,15 @@ export default defineMessages({
     "meta.cookies.title": "Cookie 政策",
     "meta.cookies.description":
       "我们仅使用三个 Cookie（均为严格必要），本政策说明如何删除或阻止它们。不使用分析、广告或第三方 Cookie。",
+    "meta.copyright.title": "版权与举报",
+    "meta.copyright.description": "本平台上的内容归谁所有，以及如何举报有误的页面或未经许可使用您的作品或照片的页面。",
 
     eyebrow: "法律信息",
     "nav.label": "法律文件",
     "nav.terms": "使用条款",
     "nav.privacy": "隐私政策",
     "nav.cookies": "Cookie 政策",
+    "nav.copyright": "版权与举报",
     lastUpdated: "最后更新：{date}",
     sectionsCount: "共 {n} 节",
     summary: "要点概览",

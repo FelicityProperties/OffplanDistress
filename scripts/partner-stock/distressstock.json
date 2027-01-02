@@ -5,7 +5,7 @@
   "name": "DistressStock",
   "url": "https://distressonly.deals"
  },
- "generatedAt": "2026-12-29T01:41:34Z",
+ "generatedAt": "2027-01-02T01:40:42Z",
  "units": [
   {
    "ref": "07EA2p",
@@ -3576,7 +3576,8 @@
      "url": "https://distressonly.deals/media/units/483/60d1c66db0dd.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 19, 2026: DISTRESS DEAL: 1-BR IN THYME. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid (ready), nothing left to the developer. 1,980,000 + 84,400 + 4,200 + 41,580 + 580 (5. Title Deed Fee) = 2,110,760, both totals. Original price 2,109,000: the DLD line (84,400 - 40) / 4%, as the page's Original Price + DLD 4% (2,193,360 / 1.04) gives. Commission 2% + VAT on 1,980,000 = 41,580. Handover READY on the page; DLD's register shows Thyme (Meraas) completed 26 Aug 2026, 100% built. All checks pass. Source: original price + DLD 4% = AED 2,193,360; selling price AED 1,980,000. Ready property (handover done)."
+   "notes": "Posted on DistressStock December 19, 2026: DISTRESS DEAL: 1-BR IN THYME. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: No payment plan section and payment to seller = unit price: the unit is fully paid (ready), nothing left to the developer. 1,980,000 + 84,400 + 4,200 + 41,580 + 580 (5. Title Deed Fee) = 2,110,760, both totals. Original price 2,109,000: the DLD line (84,400 - 40) / 4%, as the page's Original Price + DLD 4% (2,193,360 / 1.04) gives. Commission 2% + VAT on 1,980,000 = 41,580. Handover READY on the page; DLD's register shows Thyme (Meraas) completed 26 Aug 2026, 100% built. All checks pass. Source: original price + DLD 4% = AED 2,193,360; selling price AED 1,980,000. Ready property (handover done).",
+   "removed": "2027-01-02"
   },
   {
    "ref": "PlDO3D",
@@ -6948,6 +6949,65 @@
    "notes": "Posted on DistressStock December 16, 2026: DISTRESS DEAL: 3-BR IN GREENPOINT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. DLD spells the project Greenspoint and the page Greenpoint; our import uses DLD's spelling, so if the listing in review still shows Greenpoint, correct it there. All checks pass. Source: original price + DLD 4% = AED 3,940,444; selling price AED 3,282,500."
   },
   {
+   "ref": "g4uZBA",
+   "url": "https://distressonly.deals/u/g4uZBA",
+   "posted": "2026-12-29",
+   "listing": {
+    "projectName": "Bayline",
+    "developer": "Emaar",
+    "developerOther": null,
+    "community": "Other",
+    "communityOther": "Rashid Yachts & Marina",
+    "unitType": "1br",
+    "sizeSqft": 822,
+    "floor": "4-8",
+    "view": "Community",
+    "originalPrice": 1657888,
+    "amountPaid": 1326312,
+    "askingPrice": 1248424,
+    "handoverDate": "2027-12-31",
+    "nextInstalmentDate": "2027-01-21",
+    "nextInstalmentAmount": 165789,
+    "paymentPlan": [
+     {
+      "label": "21-JAN-2027",
+      "dueDate": "2027-01-21",
+      "amount": 165789
+     },
+     {
+      "label": "On Handover",
+      "dueDate": null,
+      "amount": 165787
+     }
+    ],
+    "motivation": "motivated",
+    "description": "Features: Balcony."
+   },
+   "photos": [
+    {
+     "filename": "g4uZBA-02743ae7.webp",
+     "url": "https://distressonly.deals/media/units/494/887b67da9bdb.webp"
+    },
+    {
+     "filename": "g4uZBA-a1b6c4d7.webp",
+     "url": "https://distressonly.deals/media/units/494/883cc9ab9e86.webp"
+    },
+    {
+     "filename": "g4uZBA-1d219f4d.webp",
+     "url": "https://distressonly.deals/media/units/494/afd09377ca0a.webp"
+    },
+    {
+     "filename": "g4uZBA-7ba5a77d.webp",
+     "url": "https://distressonly.deals/media/units/494/9cb7511b6100.webp"
+    },
+    {
+     "filename": "g4uZBA-k0.webp",
+     "url": "https://distressonly.deals/media/units/494/1253d1ed81a9.webp"
+    }
+   ],
+   "notes": "Posted on DistressStock December 29, 2026: DISTRESS DEAL: 1-BR IN BAYLINE. Figures are as posted — check the current statement of account with the listing broker before approval. Source: original price + DLD 4% = AED 1,724,204; selling price AED 1,580,000."
+  },
+  {
    "ref": "gYihWw",
    "url": "https://distressonly.deals/u/gYihWw",
    "posted": "2026-11-10",
@@ -9146,8 +9206,8 @@
     "amountPaid": 1673539,
     "askingPrice": 1482769,
     "handoverDate": "2027-12-31",
-    "nextInstalmentDate": "2027-01-01",
-    "nextInstalmentAmount": 239077,
+    "nextInstalmentDate": "2027-12-31",
+    "nextInstalmentAmount": 478154,
     "paymentPlan": [
      {
       "label": "01.01.2027",
@@ -9185,7 +9245,7 @@
      "url": "https://distressonly.deals/media/units/477/c6043ed7657e.webp"
     }
    ],
-   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN 350 RIVERSIDE CRESCENT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 01.01.2027 (239,077) and 20% on handover, dated 31.12.2027 (478,154; the sheet misprints it 'On Hdover'), of an original price of 2,390,770 (both rows are whole percents of it; the page's Original Price + DLD 4% 2,486,401 is that price x 1.04 and the DLD line 95,671 is 4% of it + 40, rounded). DLD registers 350 Riverside Crescent (Sobha Hartland II) for completion on 30 Jun 2027, 63% built in Dec 2026: the page's Q4 2027 is later and stands. DLD's 2-bed sales in 350 Riverside Crescent over the last 12 months: 11, median 2,712,000 (2,350 per sq ft; this unit 2,187 at its selling price). All checks pass. Source: original price + DLD 4% = AED 2,486,401; selling price AED 2,200,000."
+   "notes": "Posted on DistressStock December 12, 2026: DISTRESS DEAL: 2-BR IN 350 RIVERSIDE CRESCENT. Figures are as posted — check the current statement of account with the listing broker before approval. Payment plan reading: 10% on 01.01.2027 (239,077) and 20% on handover, dated 31.12.2027 (478,154; the sheet misprints it 'On Hdover'), of an original price of 2,390,770 (both rows are whole percents of it; the page's Original Price + DLD 4% 2,486,401 is that price x 1.04 and the DLD line 95,671 is 4% of it + 40, rounded). DLD registers 350 Riverside Crescent (Sobha Hartland II) for completion on 30 Jun 2027, 63% built in Dec 2026: the page's Q4 2027 is later and stands. DLD's 2-bed sales in 350 Riverside Crescent over the last 12 months: 11, median 2,712,000 (2,350 per sq ft; this unit 2,187 at its selling price). All checks pass. Source: original price + DLD 4% = AED 2,486,401; selling price AED 2,200,000. 1 instalment(s) in the posted plan fall before today (01.01.2027): confirm whether they were paid."
   },
   {
    "ref": "ym6dtf",

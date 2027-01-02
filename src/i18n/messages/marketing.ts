@@ -143,6 +143,8 @@ export default defineMessages({
     "contact.licence.tradeLicenceValue": "{n} · {authority}",
     "contact.licence.orn": "RERA office registration (ORN)",
     "contact.licence.broker": "Registered broker (BRN)",
+    "contact.complaints":
+      "Have a complaint? Write to {email} first. You can also complain about a broker through the channels of the Dubai Land Department and RERA.",
     "contact.form.title": "Send us a message",
     "contact.next.title": "What happens next",
     "contact.next.1": "Your message goes straight to our transactions team.",
@@ -298,6 +300,8 @@ export default defineMessages({
     "contact.licence.tradeLicenceValue": "{n} · {authority}",
     "contact.licence.orn": "رقم تسجيل المكتب لدى ريرا",
     "contact.licence.broker": "الوسيط المسجّل (رقم الوسيط)",
+    "contact.complaints":
+      "لديك شكوى؟ اكتب إلينا أولاً على {email}. ويمكنك أيضاً تقديم شكوى بشأن وسيط عقاري عبر قنوات دائرة الأراضي والأملاك في دبي ومؤسسة التنظيم العقاري.",
     "contact.form.title": "أرسل لنا رسالتك",
     "contact.next.title": "ماذا يحدث بعد ذلك",
     "contact.next.1": "تصل رسالتك مباشرةً إلى فريق المعاملات لدينا.",
@@ -453,6 +457,7 @@ export default defineMessages({
     "contact.licence.tradeLicenceValue": "{n} · {authority}",
     "contact.licence.orn": "RERA 经纪公司注册号（ORN）",
     "contact.licence.broker": "注册经纪人（BRN）",
+    "contact.complaints": "如有投诉，请先写信至 {email}。您也可以通过迪拜土地局和 RERA 的渠道对房地产经纪人进行投诉。",
     "contact.form.title": "给我们留言",
     "contact.next.title": "接下来会怎样",
     "contact.next.1": "您的留言将直接送达我们的交易团队。",

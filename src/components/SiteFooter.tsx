@@ -8,15 +8,9 @@ import { CommunityLink } from "@/components/WhatsAppCommunity";
 import { getLocale, getT } from "@/i18n/server";
 import { assistantEnabled } from "@/lib/assistant";
 import { getCurrentUser } from "@/lib/auth";
-import { BRAND, brandAddress, brandName } from "@/lib/config";
+import { BRAND, brandAddress, brandName, SISTER_SITES } from "@/lib/config";
 import { prefillEmail } from "@/lib/newsletter";
 import { cn } from "@/lib/utils";
-
-/** The company's site for Dubai Hills Estate; its Arabic and Chinese pages sit under /ar and /zh, as this site's do. */
-const DUBAI_HILLS_SITE = "https://www.dubaihillsoffplan.com";
-/** The company's site for what a home could sell or rent for; its Arabic and Chinese pages sit under /ar and /zh too. */
-const HOME_VALUATION_SITE = "https://www.dubaihomevaluation.com";
-const RENT_DUBAI_SITE = "https://www.forrentindubai.com";
 
 /**
  * The signed-in user (for the newsletter field's email), or null. As in the header, a database blip leaves the field
@@ -67,15 +61,16 @@ export async function SiteFooter() {
       links: [
         { href: "/how-it-works", label: t("howItWorks") },
         { href: "/fees", label: t("fees") },
-        { href: "/contact", label: t("contactUs") },
       ],
     },
     {
-      title: t("legal"),
+      title: t("helpLegal"),
       links: [
         { href: "/terms", label: t("terms") },
         { href: "/privacy", label: t("privacy") },
         { href: "/cookies", label: t("cookies") },
+        { href: "/copyright", label: t("copyright") },
+        { href: "/contact", label: t("contactUs") },
       ],
     },
   ];
@@ -160,19 +155,43 @@ export async function SiteFooter() {
             </ul>
           </div>
         ))}
+        {/* The company's other sites, each in the page's language where it has one: ordinary links, ones search engines
+            follow and that keep the referrer, so those sites' visitor numbers name this one as the source. */}
+        <div className="col-span-2 border-t border-primary-foreground/10 pt-8 md:col-span-4 md:pt-10">
+          <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-primary-foreground/60">{t("sister.title")}</h2>
+          <ul className="mt-4 grid gap-x-6 gap-y-5 text-sm max-lg:mt-2 max-lg:gap-y-0 sm:grid-cols-2 lg:grid-cols-4">
+            {SISTER_SITES.map((s) => (
+              <li key={s.key}>
+                <a
+                  href={s.localized && locale !== "en" ? `${s.href}/${locale}` : s.href}
+                  target="_blank"
+                  rel="noopener"
+                  className="group block max-lg:flex max-lg:min-h-11 max-lg:flex-col max-lg:justify-center max-lg:py-2"
+                >
+                  <span className="font-medium text-primary-foreground/90 underline decoration-gold/60 underline-offset-4 transition-colors group-hover:text-gold">
+                    <bdi>{s.name}</bdi>
+                  </span>
+                  <span className="mt-1 block text-xs leading-relaxed text-primary-foreground/60">{t(`sister.${s.key}`)}</span>
+                  <span className="sr-only"> {t("sister.opens")}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
       <div className="border-t border-primary-foreground/10">
         <div
           className={cn(
-            "container-page flex flex-col gap-3 py-6 text-xs text-primary-foreground/60 lg:flex-row lg:items-center lg:justify-between",
-            // Clear of the floating buttons (WhatsApp, and FeliBot above it) at the end corner: the row's lines (the
-            // licence numbers, the estimates note) wrap beside them, on phones as from sm up, so at the very end of a
-            // page they are never under one; from 2xl the centred row ends well before them and lines up with the
-            // columns above again.
-            floating && "max-sm:pe-[calc(var(--fab-size,3rem)+var(--fab-edge,1rem)+0.5rem)] sm:max-2xl:pe-24",
+            "container-page py-6 text-xs text-primary-foreground/60",
+            // Clear of the floating buttons at the very end of a page (email at the start corner; WhatsApp, with FeliBot
+            // above it, at the end corner; the Google badge beside WhatsApp from xl). The bar's text ends above the
+            // email button and wraps beside FeliBot, and from sm up the bar is taller than the two stacked buttons
+            // (9.5rem), so nothing above it is ever under one either.
+            floating &&
+              "pb-[calc(var(--fab-size,3rem)+var(--fab-edge,1rem)+0.75rem)] max-sm:pe-[calc(var(--fab-size,3rem)+var(--fab-edge,1rem)+0.5rem)] sm:min-h-[10rem] sm:max-2xl:pe-24",
           )}
         >
-          <div className="space-y-1.5">
+          <div className="max-w-2xl space-y-2">
             <p>
               © {new Date().getFullYear()} <bdi>{brandName(locale)}</bdi>
               {legal.map((item) => (
@@ -182,47 +201,8 @@ export async function SiteFooter() {
                 </span>
               ))}
             </p>
-            {/* The company's site for Dubai Hills Estate, in the page's language: an ordinary link, one search engines
-                follow and that keeps the referrer, so that site's visitor numbers name this one as the source. A
-                Chinese lead-in ends in a full-width colon, which takes no space after it. The line asks for no width
-                of its own (w-0) and then fills the column (min-w-full), so on a desktop the © line alone sets how the
-                row is shared and the estimates note beside it wraps as it did before this line was here. */}
-            <p className="w-0 min-w-full text-balance">
-              {t("sisterLead", { company: brandName(locale) })}
-              {locale === "zh" ? "" : " "}
-              <a
-                href={locale === "en" ? DUBAI_HILLS_SITE : `${DUBAI_HILLS_SITE}/${locale}`}
-                target="_blank"
-                rel="noopener"
-                className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
-              >
-                {t("sisterDubaiHills")}
-              </a>
-            </p>
-            {/* And its home valuation site, in the same way. On a line of its own: next to each other, the two links ran
-                together and one's tap area covered part of the other's text. */}
-            <p className="w-0 min-w-full text-balance">
-              <a
-                href={locale === "en" ? HOME_VALUATION_SITE : `${HOME_VALUATION_SITE}/${locale}`}
-                target="_blank"
-                rel="noopener"
-                className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
-              >
-                {t("sisterHomeValuation")}
-              </a>
-            </p>
-            <p className="w-0 min-w-full text-balance">
-              <a
-                href={locale === "en" ? RENT_DUBAI_SITE : RENT_DUBAI_SITE + "/" + locale}
-                target="_blank"
-                rel="noopener"
-                className="py-1.5 underline underline-offset-4 transition-colors hover:text-gold"
-              >
-                {t("sisterRentDubai")}
-              </a>
-            </p>
+            <p>{t("estimatesNote")}</p>
           </div>
-          <p className="max-w-xl lg:text-end">{t("estimatesNote")}</p>
         </div>
       </div>
     </footer>

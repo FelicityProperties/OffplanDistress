@@ -52,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/terms",
     "/privacy",
     "/cookies",
+    "/copyright",
   ].flatMap((p) => both(p));
   const [deals, projects] = await Promise.all([
     db

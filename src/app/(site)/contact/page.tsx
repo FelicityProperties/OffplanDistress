@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import { Landmark, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { InquiryFields } from "@/components/InquiryForm";
+import { richText } from "@/content/legal/rich-text";
 import { getLocale, getT } from "@/i18n/server";
 import { getCurrentUser } from "@/lib/auth";
 import { BRAND, brandAddress, brandName, brokerName, licenceAuthority } from "@/lib/config";
@@ -136,6 +137,21 @@ export default async function ContactPage() {
                 </div>
               ))}
             </dl>
+            {BRAND.email && (
+              <p className="mt-5 border-t pt-4 text-sm leading-relaxed text-muted-foreground">
+                {richText(t("contact.complaints"), {
+                  email: (
+                    <a
+                      href={`mailto:${BRAND.email}`}
+                      dir="ltr"
+                      className="wrap-anywhere font-medium text-foreground underline decoration-gold/60 underline-offset-4 hover:decoration-gold"
+                    >
+                      {BRAND.email}
+                    </a>
+                  ),
+                })}
+              </p>
+            )}
           </div>
 
           <div className="rounded-3xl border border-border/70 bg-secondary/60 p-6 sm:p-8">

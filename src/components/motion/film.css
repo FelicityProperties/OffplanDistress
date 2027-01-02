@@ -256,12 +256,12 @@
 .od-film__copy-in .od-film__note {
   text-shadow: none;
 }
-/* Bottom start corner in every language: the WhatsApp button holds the bottom end corner on every page. The label
-   keeps one gap clear of it and of its 4px ring (the shell's --fab-* sizes, globals.css; the start inset follows the
-   safe area on its own side). It is only a label: taps go through it to the page. */
+/* Between the floating buttons: email holds the bottom-left corner and WhatsApp the bottom-right on every page, so
+   in every language the label starts one gap plus 8px clear of the start-side button and its 4px ring, and ends clear of the
+   other (the shell's --fab-* sizes, globals.css). It is only a label: taps go through it to the page. */
 .od-film__caption {
-  --od-cap-start: max(1rem, env(safe-area-inset-left, 0px));
-  --od-cap-gap: calc(var(--fab-gap, 0.75rem) + 4px);
+  --od-cap-gap: calc(var(--fab-gap, 0.75rem) + 12px);
+  --od-cap-start: calc(var(--fab-edge, 1rem) + var(--fab-size, 3rem) + var(--od-cap-gap));
   position: absolute;
   z-index: 2;
   bottom: calc(max(var(--app-bottom, 0px), env(safe-area-inset-bottom, 0px)) + 1.25rem);
@@ -270,9 +270,6 @@
   pointer-events: none;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-html[dir="rtl"] .od-film__caption {
-  --od-cap-start: max(1rem, env(safe-area-inset-right, 0px));
 }
 /* It stays while the shades come and go, so it has a small navy backing of its own: it reads the same over every
    frame, the brightest ones too, shaded or not. The note is the same label at the end of the copy (below). */
@@ -291,7 +288,7 @@ html[dir="rtl"] .od-film__caption {
    two (15.5em is 248px at the usual 16px: no phone gets here at that size). */
 @media (max-width: 15.5em) {
   .od-film__caption {
-    --od-cap-gap: calc(0.375rem + 4px);
+    --od-cap-gap: calc(0.375rem + 12px);
     padding-inline: 0.375rem;
     letter-spacing: 0;
     text-transform: none;

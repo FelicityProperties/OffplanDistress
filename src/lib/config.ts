@@ -58,6 +58,22 @@ export const BRAND = {
 export const GOOGLE_REVIEWS = { rating: "5.0", count: 9, asOf: "2026-12-28" };
 
 /**
+ * The company's other sites, in the order the footer lists them; the line under each name is `sister.<key>` in
+ * src/i18n/messages/common.ts. `localized`: its Arabic and Chinese pages sit under /ar and /zh, as this site's do.
+ */
+export const SISTER_SITES = [
+  { key: "offplanunits", href: "https://www.offplanunits.com", name: "Off Plan Units", localized: true },
+  { key: "dubaihills", href: "https://www.dubaihillsoffplan.com", name: "DXB Dubai Hills", localized: true },
+  { key: "creekharbour", href: "https://www.dxbdubaicreekharbour.ae", name: "DXB Dubai Creek Harbour", localized: true },
+  { key: "forrent", href: "https://www.forrentindubai.com", name: "For Rent in Dubai", localized: true },
+  { key: "homevaluation", href: "https://www.dubaihomevaluation.com", name: "Dubai Home Valuation", localized: true },
+  { key: "handovercheck", href: "https://dubai-handover-check.vercel.app", name: "Dubai Handover Check", localized: false },
+  { key: "dubaiforasia", href: "https://www.dubaiforasia.com", name: "Dubai for Asia", localized: false },
+  { key: "cockpit", href: "https://felicitycockpit.com", name: "Felicity Cockpit", localized: false },
+  { key: "felicitypro", href: "https://www.felicitypro.com", name: "Felicity Properties", localized: false },
+] as const;
+
+/**
  * The Arabic form of a licence detail on Arabic pages, the Latin (English) form everywhere else, Chinese pages included:
  * the legal name, the broker's name and the office address are what the trade licence and the RERA card say, and a
  * Chinese reader looks them up in that form.

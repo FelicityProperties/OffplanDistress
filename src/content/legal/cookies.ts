@@ -2,7 +2,8 @@ import { contactBulletsAr, contactBulletsEn, contactBulletsZh, iso, LEGAL_UPDATE
 import type { LegalContent } from "./types";
 
 // Cookie Policy. The three cookies are set in src/lib/auth.ts (od_session), src/i18n/actions.ts + src/proxy.ts
-// (od_locale) and src/lib/google.ts (od_google); update this text (and LEGAL_UPDATED) if any of them changes.
+// (od_locale) and src/lib/google.ts (od_google), and the browser-storage sections list every localStorage,
+// sessionStorage and cache key a visitor can get; update this text (and LEGAL_UPDATED) if any of them changes.
 
 export const cookiePolicy: LegalContent = {
   en: {
@@ -29,11 +30,41 @@ export const cookiePolicy: LegalContent = {
         ],
       },
       {
+        id: "browser-storage",
+        heading: "What your browser keeps besides cookies",
+        paragraphs: [
+          "The Platform also keeps a few items in your browser’s own storage. They are not cookies, and your browser does not send them to us with each page. You can clear them at any time in your browser settings.",
+          "These stay only until you close the tab:",
+        ],
+        bullets: [
+          "od_src: how this visit reached us (the campaign tags or partner’s referral code of the link you followed, the first page you opened and the website that linked to us). It is sent to us only if you send one of our forms.",
+          "od_sid: a random identifier that groups the pages of one visit for our visit statistics, with a new one after 30 minutes of inactivity. It is sent with those statistics and with a form you send us.",
+          "od_view_carry: when you change language, keeps the page from being counted twice.",
+          "od-assistant: your conversation with FeliBot, our AI assistant, so that it stays on screen while you move between pages.",
+          "od-engage and od-install-shown: how many pages you have opened and whether we have already offered to put the site on your home screen, so that we offer it at the right moment and only once per visit.",
+          "od-deals-list: the list of deals you came from, with its filters, so that “Back to deals” returns to it.",
+          "od_locale_reload: keeps a page from reloading more than once when its language changes.",
+        ],
+      },
+      {
+        id: "longer-storage",
+        heading: "What stays after you close the tab",
+        paragraphs: ["These stay in your browser until you clear them, unless we say otherwise:"],
+        bullets: [
+          "od-assistant-nudge: remembers that FeliBot has said hello once, so that it does not do so again.",
+          "od-install: remembers that you installed the site on your home screen, or turned the offer down and when, so that we do not keep asking.",
+          "od_sell_draft_v1: if you are logged in and start listing a Unit, what you have typed so far, but not your documents, photographs or phone number. It is removed when you submit the Listing, when you log out or after 30 days.",
+          "od-offline: a copy of the page that says you are offline, kept by a small script (a service worker) so that the site can tell you when there is no connection. It keeps no other page and nothing you type.",
+          "od_no_track: used only on our own team’s browsers, to keep their visits out of our statistics.",
+        ],
+      },
+      {
         id: "no-tracking",
         heading: "No analytics, advertising or third-party cookies",
         paragraphs: [
           "We do not use analytics, advertising, tracking or social-media cookies, and no third party sets cookies through our pages. Some photographs on the Platform are loaded directly from Unsplash’s servers; loading them does not set cookies on our pages, although Unsplash receives your IP address and browser details, as our Privacy Policy explains. If you choose “Continue with Google”, you go to Google’s own page, where Google uses its own cookies under its own policy.",
-          "All of our cookies are needed to provide the service you ask for. If we ever introduce cookies that are not strictly necessary, we will update this Policy and ask for your consent before setting them.",
+          "We do count visits, without cookies: with our own statistics and with Vercel Web Analytics, a service of our hosting provider. Our Privacy Policy says what they record.",
+          "All of our cookies are needed to provide the service you ask for, which is why we show no cookie banner. If we ever introduce cookies that are not strictly necessary, we will update this Policy and ask for your consent before setting them.",
         ],
       },
       {
@@ -84,11 +115,41 @@ export const cookiePolicy: LegalContent = {
         ],
       },
       {
+        id: "browser-storage",
+        heading: "ما يحتفظ به متصفحك إلى جانب ملفات تعريف الارتباط",
+        paragraphs: [
+          "تحتفظ المنصة أيضاً ببضعة عناصر في مساحة التخزين الخاصة بمتصفحك. وهي ليست ملفات تعريف ارتباط، ولا يرسلها متصفحك إلينا مع كل صفحة. ويمكنك مسحها في أي وقت من إعدادات متصفحك.",
+          "تبقى العناصر التالية فقط حتى تغلق علامة التبويب:",
+        ],
+        bullets: [
+          `${iso("od_src")}: كيف وصلت هذه الزيارة إلينا (وسوم الحملة أو رمز إحالة الشريك في الرابط الذي اتبعته، وأول صفحة فتحتها، والموقع الذي أحالك إلينا). ولا يُرسَل إلينا إلا إذا أرسلت أحد نماذجنا.`,
+          `${iso("od_sid")}: معرّف عشوائي يجمع صفحات الزيارة الواحدة لأغراض إحصاءات الزيارات لدينا، ويُنشأ معرّف جديد بعد 30 دقيقة من عدم النشاط. ويُرسَل مع تلك الإحصاءات ومع أي نموذج ترسله إلينا.`,
+          `${iso("od_view_carry")}: يمنع احتساب الصفحة مرتين عند تغيير اللغة.`,
+          `${iso("od-assistant")}: محادثتك مع ${iso("FeliBot")}، مساعدنا الذكي، لتبقى على الشاشة أثناء تنقّلك بين الصفحات.`,
+          `${iso("od-engage")} و${iso("od-install-shown")}: عدد الصفحات التي فتحتها وما إذا كنا قد عرضنا عليك إضافة الموقع إلى شاشتك الرئيسية، لنعرض ذلك في الوقت المناسب ومرة واحدة فقط في كل زيارة.`,
+          `${iso("od-deals-list")}: قائمة الصفقات التي جئت منها مع عوامل التصفية، ليعيدك رابط العودة إلى الصفقات إليها.`,
+          `${iso("od_locale_reload")}: يمنع إعادة تحميل الصفحة أكثر من مرة عند تغيّر لغتها.`,
+        ],
+      },
+      {
+        id: "longer-storage",
+        heading: "ما يبقى بعد إغلاق علامة التبويب",
+        paragraphs: ["تبقى العناصر التالية في متصفحك حتى تمسحها، ما لم نذكر خلاف ذلك:"],
+        bullets: [
+          `${iso("od-assistant-nudge")}: يتذكّر أن ${iso("FeliBot")} رحّب بك مرة، فلا يكرّر ذلك.`,
+          `${iso("od-install")}: يتذكّر أنك أضفت الموقع إلى شاشتك الرئيسية، أو أنك رفضت ذلك ومتى، كي لا نكرّر السؤال.`,
+          `${iso("od_sell_draft_v1")}: إذا كنت مسجّلاً الدخول وبدأت إدراج وحدة، ما كتبته حتى الآن، دون مستنداتك أو صورك أو رقم هاتفك. ويُحذف عند إرسال الإعلان، أو عند تسجيل الخروج، أو بعد 30 يوماً.`,
+          `${iso("od-offline")}: نسخة من الصفحة التي تخبرك بأنك غير متصل بالإنترنت، يحتفظ بها برنامج صغير (${iso("service worker")}) ليتمكن الموقع من إخبارك بانقطاع الاتصال. ولا يحتفظ بأي صفحة أخرى ولا بأي شيء تكتبه.`,
+          `${iso("od_no_track")}: يُستخدم فقط في متصفحات فريقنا، لإبقاء زيارات الفريق خارج إحصاءاتنا.`,
+        ],
+      },
+      {
         id: "no-tracking",
         heading: "لا ملفات للتحليلات أو الإعلانات أو لأطراف أخرى",
         paragraphs: [
           `لا نستخدم ملفات تعريف ارتباط للتحليلات أو الإعلانات أو التتبع أو وسائل التواصل الاجتماعي، ولا يضع أي طرف آخر ملفات تعريف ارتباط عبر صفحاتنا. وتُحمَّل بعض الصور على المنصة مباشرةً من خوادم ${iso("Unsplash")}، ولا يؤدي تحميلها إلى وضع أي ملفات تعريف ارتباط على صفحاتنا، وإن كانت ${iso("Unsplash")} تتلقى عنوان IP الخاص بك وبيانات متصفحك على النحو المبيّن في سياسة الخصوصية. وإذا اخترت «المتابعة باستخدام ${iso("Google")}»، فستنتقل إلى صفحة ${iso("Google")} نفسها، التي تستخدم ملفات تعريف الارتباط الخاصة بها وفق سياستها.`,
-          "جميع ملفاتنا لازمة لتقديم الخدمة التي تطلبها. وإذا استخدمنا مستقبلاً أي ملفات تعريف ارتباط غير ضرورية، فسنحدّث هذه السياسة ونطلب موافقتك قبل وضعها.",
+          `نحتسب الزيارات دون ملفات تعريف ارتباط: بإحصاءاتنا الخاصة وبخدمة ${iso("Vercel Web Analytics")} التي يقدّمها مزوّد الاستضافة لدينا. وتوضّح سياسة الخصوصية ما تسجّله.`,
+          "جميع ملفاتنا لازمة لتقديم الخدمة التي تطلبها، ولهذا لا نعرض شريط موافقة على ملفات تعريف الارتباط. وإذا استخدمنا مستقبلاً أي ملفات تعريف ارتباط غير ضرورية، فسنحدّث هذه السياسة ونطلب موافقتك قبل وضعها.",
         ],
       },
       {
@@ -139,11 +200,41 @@ export const cookiePolicy: LegalContent = {
         ],
       },
       {
+        id: "browser-storage",
+        heading: "除 Cookie 外浏览器保存的内容",
+        paragraphs: [
+          "本平台还会在您浏览器自身的存储中保存少量内容。它们不是 Cookie，您的浏览器不会随每个页面将其发送给我们。您可以随时在浏览器设置中清除这些内容。",
+          "以下内容仅保留到您关闭标签页为止：",
+        ],
+        bullets: [
+          "od_src：本次访问是如何到达我们的（您所点击链接中的推广活动标签或合作伙伴推荐码、您打开的第一个页面以及来源网站）。仅当您提交我们的任一表单时才会发送给我们。",
+          "od_sid：一个随机标识符，用于在我们的访问统计中归集同一次访问的页面，30 分钟无活动后会生成新的标识符。它会随这些统计数据以及您提交的表单一并发送。",
+          "od_view_carry：在您切换语言时，避免同一页面被重复统计。",
+          "od-assistant：您与我们的 AI 助手 FeliBot 的对话，以便您在页面之间切换时对话仍保留在屏幕上。",
+          "od-engage 和 od-install-shown：您打开过多少个页面，以及我们是否已提示过您将本网站添加到主屏幕，以便我们在合适的时机提示，且每次访问仅提示一次。",
+          "od-deals-list：您来自的房源列表及其筛选条件，以便“返回房源列表”链接带您回到该列表。",
+          "od_locale_reload：在页面语言变化时，避免页面重复加载。",
+        ],
+      },
+      {
+        id: "longer-storage",
+        heading: "关闭标签页后仍保留的内容",
+        paragraphs: ["除另有说明外，以下内容会保留在您的浏览器中，直至您将其清除："],
+        bullets: [
+          "od-assistant-nudge：记住 FeliBot 已向您打过一次招呼，不再重复。",
+          "od-install：记住您已将本网站安装到主屏幕，或您已拒绝该提示及拒绝的时间，以免我们反复询问。",
+          "od_sell_draft_v1：如果您已登录并开始挂牌单元，此项保存您目前已输入的内容，但不包括您的文件、照片或电话号码。在您提交房源、退出登录或满 30 天后，该内容会被删除。",
+          "od-offline：一份提示您处于离线状态的页面副本，由一个小型脚本（service worker）保存，以便网站在没有网络连接时告知您。它不保存任何其他页面，也不保存您输入的任何内容。",
+          "od_no_track：仅用于我们团队自己的浏览器，将团队的访问排除在我们的统计之外。",
+        ],
+      },
+      {
         id: "no-tracking",
         heading: "不使用分析、广告或第三方 Cookie",
         paragraphs: [
           "我们不使用分析、广告、跟踪或社交媒体 Cookie，也没有任何第三方通过我们的页面设置 Cookie。本平台上的部分照片直接从 Unsplash 的服务器加载；加载这些照片不会在我们的页面上设置 Cookie，但 Unsplash 会收到您的 IP 地址和浏览器信息，详见我们的《隐私政策》。如果您选择“使用 Google 账号继续”，您将前往 Google 自己的页面，Google 会在该页面根据其自身政策使用其 Cookie。",
-          "我们的这三个 Cookie 均为提供您所请求的服务所必需。如果我们今后引入并非严格必要的 Cookie，我们将更新本政策，并在设置之前征得您的同意。",
+          "我们确实会统计访问，但不使用 Cookie：通过我们自己的统计以及我们的托管服务商提供的 Vercel Web Analytics。我们的《隐私政策》说明了它们记录的内容。",
+          "我们的这三个 Cookie 均为提供您所请求的服务所必需，因此我们不显示 Cookie 横幅。如果我们今后引入并非严格必要的 Cookie，我们将更新本政策，并在设置之前征得您的同意。",
         ],
       },
       {

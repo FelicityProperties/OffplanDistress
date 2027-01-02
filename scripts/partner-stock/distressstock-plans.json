@@ -3720,6 +3720,33 @@
    "totalCosts": 3508278,
    "notes": "10% at 90% construction (378,889) and 20% on handover (757,776) of an original price of 3,788,888 (the 10% row is a whole percent of it and the handover row is within AED 2 of 20%; the page's Original Price + DLD 4% 3,940,444 is that price x 1.04 and the DLD line 151,596 is 4% of it + 40, rounded). Neither remaining instalment has a date. DLD registers Greenspoint (Emaar South; the page spells it Greenpoint) and Greenspoint 2 for completion on 31 Mar 2029, 43% and 40% built in Dec 2026, in line with the page's Q1 2029. DLD records one townhouse sale in Greenspoint 2 and no 3-bed sale in Greenspoint 1 over the last 12 months, too few for a median. DLD spells the project Greenspoint and the page Greenpoint; our import uses DLD's spelling, so if the listing in review still shows Greenpoint, correct it there. All checks pass."
   },
+  "g4uZBA": {
+   "image": "https://distressonly.deals/media/units/494/a2bba3f1a0bd.webp",
+   "transcribedAt": "2027-01-02",
+   "legible": true,
+   "unitPrice": 1580000,
+   "paymentToSeller": 1248424,
+   "dldFee": 66356,
+   "trusteeFee": 5250,
+   "commission": 33180,
+   "otherOnTransfer": [],
+   "instalments": [
+    {
+     "label": "21-JAN-2027",
+     "dueDate": "2027-01-21",
+     "amount": 165789
+    },
+    {
+     "label": "On Handover",
+     "dueDate": null,
+     "amount": 165787
+    }
+   ],
+   "totalOnTransfer": 1353210,
+   "totalRemaining": 331576,
+   "totalCosts": 1684786,
+   "notes": "All checks pass. Two instalments of 10% left, 21 Jan 2027 and on handover, the last one printed 2 dirhams under the exact share. They are 10% of 1,657,888, the page's 'Original Price + DLD 4%' 1,724,204 / 1.04; the DLD line (66,356 = 4% + 40, rounded) gives 1,657,900. DLD registers Bayline for completion on 31 Dec 2027, 61% built: the page's Q4 2027 stands."
+  },
   "gYihWw": {
    "image": "https://distressonly.deals/media/units/434/86fef3113be9.webp",
    "transcribedAt": "2026-11-12",
